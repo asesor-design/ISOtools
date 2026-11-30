@@ -398,9 +398,59 @@ CARGOS = {
     "Supervisor de campo": ["supervisor de campo", "supervisores de campo"],
     "Técnicos de campo": ["tecnicos de campo", "tecnico de campo", "personal operativo"],
     "Contabilidad": ["contabilidad"],
+    "Asistente contable": ["asistente contable"],
     "Gestión y Control": ["gestion y control"],
+    "Oficial de cumplimiento": ["oficial de cumplimiento"],
 }
 TODOS = ["todo el personal", "dueno del proceso", "duenos de cada proceso", "colaboradores"]
+
+
+def organigrama(repo: "Repositorio") -> list[dict]:
+    """Filas de la tabla «Organigrama» del Manual del SGC (EST-SGC-MAN-001)."""
+    man = repo.docs.get("EST-SGC-MAN-001")
+    if not man:
+        return []
+    for _, _, head, filas in tablas_con_seccion(man):
+        if head[:2] == ["Cargo", "Reporta a"]:
+            return filas
+    return []
+
+
+def transversales(repo: "Repositorio") -> dict[str, dict]:
+    """Funciones transversales por cargo (calidad, seguridad, infraestructura digital)."""
+    man = repo.docs.get("EST-SGC-MAN-001")
+    if not man:
+        return {}
+    for _, _, head, filas in tablas_con_seccion(man):
+        if head and head[0] == "Cargo" and "Control y seguridad (BASC)" in head:
+            return {f["Cargo"]: {k: v for k, v in f.items() if k != "Cargo"} for f in filas}
+    return {}
+
+
+def organigrama_dot(filas: list[dict], resaltar: str = "") -> str:
+    """Código DOT (Graphviz) del organigrama, con los colores de cada macroproceso."""
+    colores = {"EST": ("#EEEDFC", "#4B3FB4"), "MIS": ("#E1F3EC", "#0E6B4F"), "APO": ("#FAECE7", "#A8401A")}
+    def q(t):
+        return str(t).replace('"', "'")
+    lineas = ['digraph G {', 'graph [rankdir=TB, splines=ortho, nodesep=0.35, ranksep=0.45, bgcolor="transparent"];',
+              'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, margin="0.18,0.08"];',
+              'edge [arrowhead=none, color="#9AA3AD"];']
+    for f in filas:
+        relleno, borde = colores.get(f.get("Macroproceso", ""), ("#FFFFFF", "#77818B"))
+        cargo = f["Cargo"]
+        personas = f.get("Personas", "")
+        extra = f" ({personas})" if personas and personas not in ("—", "1") else ""
+        estilo = '"rounded,filled,dashed"' if "designar" in norm(personas) or "cumplimiento" in norm(cargo) else '"rounded,filled"'
+        grosor = 3 if cargo == resaltar else 1.2
+        lineas.append(f'"{q(cargo)}" [label=<<b>{q(cargo)}</b>{q(extra)}<br/><font point-size="9">{q(f.get("Función principal", ""))}</font>>, '
+                      f'fillcolor="{relleno}", color="{borde}", fontcolor="{borde}", style={estilo}, penwidth={grosor}];')
+    for f in filas:
+        jefe = f.get("Reporta a", "")
+        if jefe and jefe != "—":
+            punteada = ', style=dashed' if "cumplimiento" in norm(f["Cargo"]) else ""
+            lineas.append(f'"{q(jefe)}" -> "{q(f["Cargo"])}" [{punteada.strip(", ")}];' if punteada else f'"{q(jefe)}" -> "{q(f["Cargo"])}";')
+    lineas.append("}")
+    return "\n".join(lineas)
 
 
 def _menciona(texto: str, claves: list[str]) -> bool:

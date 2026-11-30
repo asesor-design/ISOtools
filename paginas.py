@@ -672,6 +672,61 @@ def indicadores() -> None:
     st.caption("Incluye: " + ", ".join(hojas) + ".")
 
 
+# ------------------------------------------------------------------------------ ORGANIGRAMA
+COLUMNAS_TRANSVERSALES = [("Calidad (ISO 9001)", ":material/verified:"),
+                          ("Control y seguridad (BASC)", ":material/shield:"),
+                          ("Infraestructura digital", ":material/devices:")]
+
+
+def funciones_transversales(funciones: dict) -> None:
+    """Tres tarjetas: calidad, seguridad e infraestructura digital de un cargo."""
+    cols = st.columns(3)
+    for col, (nombre, icono) in zip(cols, COLUMNAS_TRANSVERSALES):
+        with col.container(border=True):
+            st.markdown(f"{icono} **{nombre}**")
+            st.markdown(enlazar(html.escape(funciones.get(nombre, "—"))), unsafe_allow_html=True)
+
+
+def organigrama() -> None:
+    r = repo()
+    encabezado("Cláusula 5.3 · ISO 9001 y BASC", "Organigrama y funciones transversales",
+               "Quién reporta a quién y qué hace cada cargo, además de su función principal, en calidad, "
+               "en control y seguridad y en la infraestructura digital. Todo se lee del Manual del SGC (EST-SGC-MAN-001).",
+               ["Elija un cargo: se resalta en el organigrama y abajo aparecen sus funciones transversales.",
+                "La línea punteada marca un rol de control que reporta directo a la Gerencia General.",
+                "Para cambiar el organigrama, edite las tablas «Organigrama» y «Funciones transversales» de EST-SGC-MAN-001.",
+                "En «Mi cargo» verá además las políticas, tareas, registros y riesgos de cada cargo."])
+    filas = sgc.organigrama(r)
+    if not filas:
+        st.warning("El Manual del SGC (EST-SGC-MAN-001) no tiene la tabla «Organigrama».")
+        return
+    funciones = sgc.transversales(r)
+    cargos = [f["Cargo"] for f in filas]
+    cargo = st.pills("Cargo", cargos, selection_mode="single", key="org_cargo")
+    st.graphviz_chart(sgc.organigrama_dot(filas, cargo or ""), width="stretch")
+    st.caption("Color morado: dirección (EST) · verde: cadena misional (MIS) · naranja: apoyo (APO).")
+
+    if cargo:
+        fila = next(f for f in filas if f["Cargo"] == cargo)
+        st.subheader(cargo, anchor=False)
+        st.markdown(f"Reporta a **{fila.get('Reporta a', '—')}** · personas: **{fila.get('Personas', '—')}** · "
+                    f"{html.escape(fila.get('Función principal', ''))}")
+        if cargo in funciones:
+            funciones_transversales(funciones[cargo])
+        else:
+            st.caption("Este cargo no tiene fila en la tabla de funciones transversales.")
+        if cargo in sgc.CARGOS:
+            st.page_link(P["cargo"], label=f"Ver todo lo que el sistema le asigna a {cargo} →",
+                         query_params={"cargo": cargo}, icon=":material/badge:")
+
+    if funciones:
+        with st.expander("Tabla completa de funciones transversales"):
+            df = pd.DataFrame([{"Cargo": c, **v} for c, v in funciones.items()])
+            st.dataframe(df, hide_index=True, width="stretch")
+            st.download_button("Descargar en Excel", data=a_excel({"Funciones transversales": df}),
+                               file_name="funciones_transversales_STARTEC.xlsx", icon=":material/download:")
+
+
 # ------------------------------------------------------------------------------ MI CARGO
 def mi_cargo() -> None:
     r = repo()
@@ -683,12 +738,18 @@ def mi_cargo() -> None:
                 "Recorra las pestañas: cada una muestra una parte de sus responsabilidades.",
                 "Toque un código para abrir el documento y leer el detalle.",
                 "Descargue su ficha para la inducción o para tenerla a mano."])
-    cargo = st.pills("Cargo", list(sgc.CARGOS), default="Supervisor de campo", selection_mode="single")
+    pedido = st.query_params.get("cargo")
+    inicial = pedido if pedido in sgc.CARGOS else "Supervisor de campo"
+    cargo = st.pills("Cargo", list(sgc.CARGOS), default=inicial, selection_mode="single")
     if not cargo:
         return
     x = sgc.responsabilidades(r, cargo)
     if x["rol"]:
         st.info(f"**Rol en el SGC:** {x['rol']}")
+    transv = sgc.transversales(r).get(cargo)
+    if transv:
+        with st.expander("Funciones transversales (calidad, seguridad e infraestructura digital)", expanded=True):
+            funciones_transversales(transv)
 
     nc_df, _ = nc_resumen()
     mias = nc_df[(nc_df["Responsable"] == cargo) & nc_df["Abierta"]] if nc_df is not None and not nc_df.empty else None

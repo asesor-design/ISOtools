@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-MAN-001
 titulo: Manual del Sistema de Gestión de Calidad
-version: 1.0
+version: 1.1
 fecha: 01/09/2026
 drive: 12G2Knm69zTNsdO4c_zdVZx_SGWy7yIdf
 formato: docx
@@ -56,17 +56,51 @@ El SGC de STARTEC S.A. se organiza en tres macroprocesos:
 
 ## Estructura organizacional y responsabilidades
 
-El organigrama vigente de STARTEC S.A. tiene cuatro líneas de reporte. La cláusula 5.3 de ISO 9001 no exige una estructura departamental determinada: exige que cada responsabilidad esté asignada, comunicada y comprendida. La siguiente tabla es la referencia única de responsabilidades del SGC; todos los manuales, procedimientos e instructivos usan estos mismos nombres de cargo.
+La cláusula 5.3 de ISO 9001 no exige una estructura departamental determinada: exige que cada responsabilidad esté asignada, comunicada y comprendida. BASC pide lo mismo para el control y la seguridad. Por eso STARTEC S.A. tiene **un solo organigrama y una sola tabla de responsabilidades para los dos sistemas**; todos los manuales, procedimientos e instructivos usan estos mismos nombres de cargo. La app ISOtools dibuja el organigrama a partir de la tabla siguiente.
+
+### Organigrama
+
+| Cargo | Reporta a | Macroproceso | Personas | Función principal |
+|---|---|---|---|---|
+| Gerencia General | — | EST | 1 | Aprueba y decide |
+| Jefa de Operaciones | Gerencia General | MIS | 1 | Cadena misional |
+| Gestión y Control | Gerencia General | APO | 1 | Coordina el sistema integrado |
+| Contabilidad | Gerencia General | APO | 1 | Finanzas y facturación |
+| Supervisor de campo | Jefa de Operaciones | MIS | 3 | Checklist previo y supervisión en sitio |
+| Técnicos de campo | Supervisor de campo | MIS | — | Ejecución del servicio |
+| Asistente contable | Contabilidad | APO | 1 | Registro, facturación y archivo |
+| Oficial de cumplimiento | Gerencia General | EST | Por designar | Ética, prevención y debida diligencia (rol de control) |
+
+El Representante Legal no figura como un cargo aparte del organigrama: las funciones que los documentos le asignan las ejerce quien tenga la representación legal de la compañía, que forma la alta dirección junto con la Gerencia General. El oficial de cumplimiento es un rol de control que reporta directamente a la Gerencia General (o a la Junta de Accionistas si la alerta involucra a la alta dirección); su designación está pendiente (EST-SGC-INT-MAT-001).
+
+### Rol de cada cargo en el sistema
 
 | Cargo real | Rol dentro del SGC |
 |---|---|
-| Representante Legal | Aprueba la Política de Calidad y los documentos de mayor jerarquía; responde por el SGC ante las partes interesadas externas. |
-| Gerencia General | Aprueba presupuestos, proveedores nuevos y pagos; lidera la revisión por la dirección; decide sobre riesgos estratégicos. |
-| Jefa de Operaciones | Dueña del proceso misional: evaluación técnica, ejecución del servicio, y supervisión de Supervisores de campo y Técnicos de campo. |
-| Supervisor de campo | Verifica el checklist previo y supervisa la ejecución en sitio. |
-| Técnicos de campo | Ejecutan el servicio de mantenimiento preventivo y correctivo. |
-| Contabilidad | Dueña del proceso financiero-contable: registro, pagos a proveedores y facturación. |
-| Gestión y Control | Coordina el SGC, el control documental, la matriz de riesgos, compras y contratación, talento humano, comunicación y reputación corporativa, y ejerce el rol de auditor interno con la salvedad de independencia descrita en EST-SGC-AUD-PRO-001. |
+| Representante Legal | Aprueba la política integrada y los documentos de mayor jerarquía; responde por el sistema ante las partes interesadas externas. |
+| Gerencia General | Alta dirección: aprueba presupuestos, proveedores nuevos, contrataciones y pagos; lidera la revisión por la dirección; decide sobre los riesgos de calidad y de seguridad. |
+| Jefa de Operaciones | Dueña del proceso misional: requisitos del cliente, ejecución del servicio, satisfacción del cliente y supervisión de Supervisores de campo y Técnicos de campo. |
+| Supervisor de campo | Verifica el checklist previo, la habilitación del personal propio y de terceros, y supervisa la ejecución en sitio. |
+| Técnicos de campo | Ejecutan el servicio de mantenimiento y adecuación conforme a los procedimientos y registran la evidencia. |
+| Contabilidad | Dueña del proceso financiero-contable: registro, pagos a proveedores, facturación y control de pagos. |
+| Asistente contable | Registra, factura y archiva los soportes contables; no aprueba pagos. |
+| Gestión y Control | Coordinador del Sistema Integrado (ISO 9001 y BASC): control documental, matriz de riesgos, no conformidades, indicadores, talento humano y compras; ejerce de auditor interno con la salvedad de independencia de EST-SGC-AUD-PRO-001. |
+| Oficial de cumplimiento | Debida diligencia de clientes, proveedores, terceros y personal; canal de denuncias; reporte de actividades sospechosas. Por designar. |
+
+### Funciones transversales
+
+Además de su función principal, cada cargo cumple funciones que atraviesan todos los procesos: de calidad (ISO 9001), de control y seguridad (BASC) y sobre la infraestructura digital (Iristrace, ISOtools y demás apps de Streamlit, Google Drive y el sistema contable).
+
+| Cargo | Calidad (ISO 9001) | Control y seguridad (BASC) | Infraestructura digital |
+|---|---|---|---|
+| Gerencia General | Aprueba la política y los objetivos, asigna recursos, lidera la revisión por la dirección y decide sobre los riesgos ALTO. | Firma el compromiso de seguridad, designa al oficial de cumplimiento, decide ante las alertas de debida diligencia y aprueba el plan de crisis. | Aprueba las altas y bajas de acceso a los sistemas y firma la conciliación mensual entre Iristrace y contabilidad. |
+| Jefa de Operaciones | Revisa los requisitos del cliente, planifica los servicios, mide la satisfacción del cliente, controla las salidas no conformes, la garantía, la propiedad del cliente y los equipos de medición, y evalúa a los terceros en campo. | Controla el acceso del personal propio y de terceros a los sitios de los clientes, la custodia de herramientas, materiales y llaves, y reporta los incidentes de seguridad. | Administra Iristrace: formularios, usuarios de campo y exportación mensual de registros. |
+| Supervisor de campo | Firma el checklist previo, supervisa en sitio, obtiene la firma de conformidad del cliente y reporta las no conformidades. | Verifica la identidad y la habilitación del personal propio y de terceros en sitio, controla herramientas y materiales a la salida y al regreso, y reporta actividades sospechosas. | Llena y cierra en Iristrace el checklist y la orden de trabajo; consulta la habilitación del personal en ISOtools. |
+| Técnicos de campo | Ejecutan según el procedimiento, cuidan la propiedad del cliente, mantienen vigentes sus certificados y reportan las novedades. | Portan identificación, respetan las normas de acceso del cliente, no aceptan regalos ni pagos y reportan situaciones sospechosas. | Registran en Iristrace las fotos, evidencias y novedades de cada trabajo. |
+| Gestión y Control | Controla los documentos, la matriz de riesgos, las no conformidades, los indicadores y la auditoría interna; prepara la revisión por la dirección; gestiona selección, capacitación, evaluación del desempeño y proveedores. | Responsable del sistema de control y seguridad: evaluación de riesgos de seguridad, capacitación en seguridad, verificación de antecedentes y visitas domiciliarias, comunicación y reputación. | Administra ISOtools, las apps de Streamlit, el repositorio en GitHub y la carpeta iso de Drive, y hace el respaldo mensual. |
+| Contabilidad | Factura solo con orden de trabajo, informe técnico y conformidad del cliente; paga según los niveles de aprobación; aporta los datos de desempeño de proveedores. | Paga solo a cuentas de proveedores aprobados, evita el efectivo y alerta al oficial de cumplimiento sobre transacciones inusuales. | Administra el sistema contable, hace la conciliación mensual con Iristrace y archiva el cierre mensual sin posibilidad de edición. |
+| Asistente contable | Registra y archiva los soportes contables y factura con el número de orden de trabajo. | Verifica los datos bancarios de cada proveedor contra la lista de aprobados antes de preparar un pago y guarda la confidencialidad de la información financiera. | Trabaja en el sistema contable con usuario propio y prepara la conciliación mensual. |
+| Oficial de cumplimiento | Revisa los documentos de ética y gobierno. | Hace la debida diligencia de clientes, proveedores, terceros y personal; atiende el canal de denuncias; reporta actividades sospechosas; capacita en ética y prevención de lavado de activos. | Consulta, sin poder modificar, los registros de proveedores y pagos. |
 
 ## Documentos relacionados
 
@@ -104,3 +138,4 @@ El incumplimiento de este manual se trata como no conformidad y se gestiona seg�
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | 01/09/2026 |
+| 1.1 | Estructura organizacional y responsabilidades | Organigrama vigente con Supervisores de campo y Asistente contable; rol de oficial de cumplimiento; funciones transversales de calidad, seguridad e infraestructura digital (borrador, pendiente de aprobación). | 30/11/2026 |
