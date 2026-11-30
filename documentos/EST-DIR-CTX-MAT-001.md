@@ -1,7 +1,7 @@
 ---
 codigo: EST-DIR-CTX-MAT-001
 titulo: Análisis de contexto y FODA
-version: 0.3
+version: 0.4
 fecha: 
 drive: 
 formato: docx
@@ -55,7 +55,7 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 
 | N° | Debilidad | Evidencia | Qué riesgo crea |
 |---|---|---|---|
-| D1 | Concentración de funciones en Gestión y Control: coordina el SGC, controla documentos, compras, talento humano, comunicación, reputación y además es auditor interno. | EST-SGC-MAN-001 (tabla de responsabilidades) | Persona clave; sobrecarga; falta de independencia en auditoría y en compras. |
+| D1 | Concentración de funciones en una sola persona: Gestión y Control coordina el sistema integrado, lleva las certificaciones, controla documentos, compras, talento humano, comunicación y reputación, administra las apps, es auditor interno y además oficial de cumplimiento. | EST-SGC-MAN-001 (organigrama y salvaguardas) | Persona clave; sobrecarga; falta de independencia. Se mitiga con las salvaguardas de EST-SGC-MAN-001 y un suplente designado. |
 | D2 | El sistema documental no refleja dónde vive la evidencia real: 8 documentos sin fecha de aprobación; la orden de trabajo, el informe técnico, el acta de entrega y el checklist figuran como formatos que no existen, aunque es probable que ya se generen en Iristrace **(validar qué formularios hay)**; listas de proveedores y de capacitación con filas de ejemplo; acta de revisión por la dirección en blanco. | Listado maestro; APO-COM-EVP-REG-001; APO-THU-CAP-REG-001; EST-DIR-PLA-REG-001 | Si el SGC no dice que el registro está en Iristrace, el auditor no lo encuentra o lo considera fuera de control; y sin registros de un período de operación no se certifica. |
 | D3 | No hay objetivos de calidad definidos ni medición de la satisfacción del cliente (no existe encuesta ni método). | Ningún documento contiene objetivos de calidad (6.2) ni método de 9.1.2 | No conformidad mayor probable en 6.2 y 9.1.2. |
 | D4 | Alcance escrito distinto del real: la Política de Calidad habla de decoración, habilitación, acabados y climatización; el manual de operaciones solo de mantenimiento. El alcance decidido es **mantenimiento y adecuaciones de interiores**, ejecutados según especificación del cliente, y ninguno de los dos documentos lo dice así. La exclusión de 8.3 se sostiene porque STARTEC no diseña, pero debe redactarse con ese argumento. | EST-SGC-POL-001; MIS-OPS-MAN-001; EST-SGC-MAN-001 | Observación en la etapa 1 si el alcance no coincide entre documentos. |
@@ -107,7 +107,7 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | FA | Extender la regla de personal habilitado a la seguridad BASC: verificación de antecedentes, visita domiciliaria al ingreso y actualización periódica. | F3 + A3, A6 |
 | FA | Sumar a la evaluación de proveedores criterios de seguridad y de prevención de lavado de activos. | F5, F6 + A7 |
 | FA | Extender la habilitación de personal (F3, F8) a los terceros: ningún técnico de un contratista entra a sitio sin certificados vigentes y verificación de seguridad. | F3, F8 + A7, D10 |
-| DA | Repartir funciones de Gestión y Control: compras o talento humano a otro cargo, y auditor interno externo o de otra área para el proceso de Gestión y Control. | D1 + A6 |
+| DA | Mantener a Gestión y Control como oficial de cumplimiento con salvaguardas (compras en cuatro manos, doble firma de la Gerencia General, segunda vía de denuncias, auditoría externa del cargo) y designar un suplente. | D1 + A6 |
 | DA | Canal de denuncias anónimo de verdad (formulario sin identificación o buzón) y política de seguridad de la información con usuarios individuales. | D8, D9 + A3 |
 | DA | Unificar el alcance en la Política, el Manual y el manual de Operaciones: mantenimiento y adecuaciones de interiores según especificación del cliente, con la exclusión de 8.3 justificada. | D4 + A1 |
 | DA | Confirmar si STARTEC es sujeto obligado ante la UAFE antes de definir el cargo de oficial de cumplimiento. | A9 + D7 |
@@ -148,3 +148,4 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | 0.1 | — | Borrador inicial para validación con Gerencia General | 30/11/2026 |
 | 0.2 | Fortalezas, Debilidades, Oportunidades, Amenazas, Estrategias | Datos de Gerencia: personal, terceros, alcance y mercado. Nuevos F9, D10 y A9. | 30/11/2026 |
 | 0.3 | Fortalezas, Debilidades, Oportunidades, Amenazas, Estrategias | Infraestructura digital (Iristrace, Streamlit, sistema contable): F2 y O6 reescritos; nuevos D11, D12 y A10. | 30/11/2026 |
+| 0.4 | Debilidades, Estrategias | D1 y su estrategia: Gestión y Control es también oficial de cumplimiento. | 30/11/2026 |
