@@ -1,0 +1,145 @@
+---
+codigo: EST-SGC-INT-MAT-001
+titulo: Matriz de integración ISO 9001 – BASC, roles y aprobaciones
+version: 0.1
+fecha: 
+drive: 
+formato: docx
+dueno: Gestión y Control
+padre: EST-SGC-MAN-001
+relacion: Desarrolla
+revision: Anual (antes de la revisión por la dirección)
+resumen: Una sola estructura de mando para ISO 9001 y BASC (alta dirección, coordinador del sistema y oficial de cumplimiento), quién aprueba cada tipo de documento y decisión, y qué documentos se comparten, se amplían o se crean.
+---
+
+# Matriz de integración ISO 9001 – BASC, roles y aprobaciones
+
+> **Borrador 0.1 para decisión de Gerencia General.** Hay una decisión pendiente, marcada **(decidir)**: quién ocupa el rol de oficial de cumplimiento.
+
+## Objetivo
+
+Evitar que STARTEC tenga dos sistemas paralelos. ISO 9001:2015 y la Norma BASC V6-2022 tienen la misma estructura de alto nivel: contexto, liderazgo, planificación, apoyo, operación, evaluación y mejora. Este documento establece:
+
+1. una sola estructura de roles para los dos sistemas,
+2. quién elabora, revisa y aprueba cada documento y cada decisión sensible, y
+3. qué documentos son comunes, cuáles se amplían y cuáles son propios de cada norma.
+
+## Aclaración: Representante Legal y oficial de cumplimiento no compiten
+
+- **ISO 9001:2015 no exige que el Representante Legal maneje el sistema.** La versión 2015 eliminó la figura del "representante de la dirección". Lo que exige es que la **alta dirección** (quien dirige la empresa al más alto nivel) se responsabilice del sistema y asigne roles (5.1 y 5.3). En STARTEC, la alta dirección son el Representante Legal y la Gerencia General.
+- **BASC tampoco crea un segundo jefe.** Pide que la misma alta dirección lidere el Sistema de Gestión en Control y Seguridad (SGCS) y asigne responsabilidades y autoridades.
+- **El oficial de cumplimiento es un rol de control, no de mando.** Vigila la ética, el antisoborno, la prevención de lavado de activos y la debida diligencia de las personas y empresas con que STARTEC trabaja. No aprueba compras, contrataciones ni pagos: **alerta y puede objetar**, y quien decide sigue siendo la alta dirección.
+- **Obligación legal aparte de BASC.** Si STARTEC resulta ser sujeto obligado ante la UAFE (la ley incluye la construcción), el oficial de cumplimiento titular y suplente deben calificarse ante el organismo de control. Eso es ley, no BASC, y se confirma con el RUC y un abogado (ver EST-DIR-CTX-MAT-001, A9).
+
+## Estructura de roles única
+
+| Nivel | Cargo | Rol en ISO 9001 | Rol en BASC |
+|---|---|---|---|
+| Alta dirección | Representante Legal | Aprueba la política integrada y los manuales; responde ante terceros. | Firma el compromiso de seguridad; recibe los reportes del oficial de cumplimiento. |
+| Alta dirección | Gerencia General | Lidera la revisión por la dirección; aprueba procedimientos, presupuestos, proveedores y pagos. | Asigna recursos al SGCS; decide sobre riesgos de seguridad. |
+| Coordinación | Gestión y Control, como **Coordinador del Sistema Integrado** | Mantiene el sistema, el control documental, la matriz de riesgos y los indicadores. | Responsable del SGCS en el día a día: evaluaciones de riesgo, capacitación, auditorías. |
+| Control | **Oficial de cumplimiento (decidir)** | Revisa los documentos de ética y gobierno. | Debida diligencia de clientes, proveedores, terceros y personal; canal de denuncias; reporte de actividades sospechosas. |
+| Procesos | Jefa de Operaciones, Contabilidad | Dueños de su proceso, objetivos e indicadores. | Aplican los controles de seguridad de su proceso (acceso a sitio, pagos, terceros en campo). |
+| Todos | Colaboradores y terceros en sitio | Cumplir los procedimientos y reportar desviaciones. | Reportar actividades sospechosas e incidentes de seguridad. |
+
+### Reglas de independencia
+
+1. El oficial de cumplimiento **no puede** aprobar ni ejecutar compras, pagos ni contrataciones, porque son justamente lo que revisa.
+2. Si una alerta involucra al Representante Legal o a la Gerencia General, el oficial reporta a la **Junta de Accionistas**.
+3. Nadie audita su propio proceso (ya establecido en EST-SGC-AUD-PRO-001).
+
+### Decisión pendiente: quién es el oficial de cumplimiento
+
+Hoy Gestión y Control hace las compras y la selección de personal, que son lo que el oficial de cumplimiento debe revisar. Por eso no puede ocupar los dos roles tal como está. Opciones:
+
+| Opción | Ventaja | Condición |
+|---|---|---|
+| A. Gestión y Control es el oficial de cumplimiento | Conoce el sistema; sin costo adicional. | Las compras pasan a otro cargo (por ejemplo, la Jefa de Operaciones o un asistente) y la decisión de contratar personal queda en Gerencia General. |
+| B. Oficial de cumplimiento externo a tiempo parcial | Independencia total; útil si la empresa es sujeto obligado UAFE. | Costo mensual y contrato con confidencialidad. |
+| C. Otra persona interna sin funciones de compras ni pagos | Independencia razonable. | Necesita capacitación en prevención de lavado de activos y en BASC. |
+
+Contabilidad no es buena opción porque ejecuta los pagos.
+
+## Matriz de aprobación de documentos
+
+| Tipo de documento | Elabora | Revisa | Visto bueno del oficial de cumplimiento | Aprueba |
+|---|---|---|---|---|
+| Políticas (POL) | Coordinador del Sistema Integrado | Gerencia General | Sí, en las de ética, antisoborno, lavado de activos y seguridad | Representante Legal |
+| Manuales (MAN) | Dueño del proceso | Coordinador del Sistema Integrado y Gerencia General | Solo si tocan seguridad o terceros | Representante Legal |
+| Procedimientos e instructivos (PRO, INS) | Dueño del proceso | Coordinador del Sistema Integrado | Sí, en selección, proveedores, clientes, denuncias y seguridad | Gerencia General |
+| Matrices (MAT) | Coordinador del Sistema Integrado | Dueños de proceso | Sí, en la de riesgos de seguridad | Gerencia General |
+| Formatos y registros (FOR, REG) | Dueño del proceso | Coordinador del Sistema Integrado | No | Dueño del proceso |
+
+Esta tabla debe incorporarse a EST-SGC-DOC-PRO-001, sección 5.3.
+
+## Matriz de decisiones sensibles
+
+| Decisión | Prepara | Verifica | Aprueba |
+|---|---|---|---|
+| Ingreso de un proveedor o tercero nuevo | Quien compra | Oficial de cumplimiento: debida diligencia (existencia legal, listas restrictivas, referencias y seguridad) | Gerencia General |
+| Contratación de un colaborador | Gestión y Control | Oficial de cumplimiento: antecedentes, visita domiciliaria y referencias | Gerencia General |
+| Cliente nuevo | Jefa de Operaciones | Oficial de cumplimiento: conocimiento del cliente, si aplica la obligación UAFE | Gerencia General |
+| Pago a proveedor | Contabilidad | Orden de trabajo e informe técnico (ya vigente) | Gerencia General según niveles |
+| Alerta de actividad sospechosa | Cualquier persona | Oficial de cumplimiento | Representante Legal (o Junta de Accionistas) |
+
+## Mapa de documentos
+
+**Común** = un solo documento para ISO y BASC. **Ampliar** = el documento existe y se le agregan los requisitos BASC. **Crear** = no existe.
+
+### Documentos comunes (se comparten o se amplían)
+
+| Documento | Cláusula ISO | Requisito BASC | Acción |
+|---|---|---|---|
+| EST-SGC-POL-001 Política de Calidad | 5.2 | Política de control y seguridad | Ampliar: pasa a **Política del Sistema Integrado de Calidad, Control y Seguridad** (una sola política) |
+| EST-SGC-MAN-001 Manual del SGC | 4.3, 4.4, 5.3 | Alcance, procesos, roles | Ampliar: pasa a **Manual del Sistema Integrado**, con el alcance unificado y la estructura de roles de este documento |
+| EST-DIR-CTX-MAT-001 Contexto y FODA | 4.1, 4.2 | Contexto y partes interesadas | Común (ya incluye el entorno de seguridad) |
+| EST-SGC-RIE-MAT-001 Matriz de riesgos | 6.1 | Gestión de riesgos de seguridad | Ampliar: sección de riesgos de seguridad (lavado de activos, narcotráfico, extorsión, infiltración, robo) y sección de oportunidades |
+| EST-SGC-DOC-PRO-001 Control de información documentada | 7.5 | Control de documentos y registros | Ampliar: matriz de aprobación y nivel de confidencialidad |
+| EST-SGC-NCF-PRO-001 No conformidades | 10.2 | Acciones correctivas | Ampliar: incidentes de seguridad como fuente de no conformidad |
+| EST-SGC-AUD-PRO-001 Auditoría interna | 9.2 | Auditoría interna | Ampliar: auditor con formación BASC; programa único |
+| EST-DIR-PLA-REG-001 Revisión por la dirección | 9.3 | Revisión por la dirección | Ampliar: entradas de seguridad (incidentes, denuncias, debida diligencia) |
+| APO-THU-SEL-PRO-001 Selección e inducción | 7.2 | Seguridad del personal | Ampliar: antecedentes, visita domiciliaria al ingreso y actualización periódica |
+| APO-THU-CAP-PRO-001 Capacitación | 7.2, 7.3 | Capacitación y concientización en seguridad | Ampliar: tema anual BASC obligatorio para todos |
+| APO-COM-EVP-PRO-001 y FOR-001 Proveedores | 8.4 | Asociados de negocio | Ampliar: criterios de seguridad y lavado de activos; aplica a los terceros que ejecutan servicios |
+| APO-THU-GDR-MAT-001 Habilitantes por cargo | 7.2 | Seguridad del personal | Ampliar: incluye al personal de terceros |
+| EST-DIR-GOB-POL-001 Antisoborno y Código de Conducta | 5.1 | Ética, antisoborno y prevención de lavado de activos | Ampliar: pasa a **Código de Ética y Política de Prevención**; canal de denuncias realmente anónimo |
+| EST-DIR-RSE-POL-001 Responsabilidad social | 4.2 | Responsabilidad social | Común |
+| APO-ADM-MAN-001 Administración | 7.5 | Confidencialidad | Común; base de la política de seguridad de la información |
+
+### Documentos que solo pide BASC (crear)
+
+| Documento propuesto | Contenido |
+|---|---|
+| Procedimiento de debida diligencia de asociados de negocio | Cómo se verifica a clientes, proveedores y terceros antes de trabajar con ellos y cada cuánto se actualiza. |
+| Formato de visita domiciliaria y verificación de antecedentes | Evidencia de la verificación de cada colaborador. |
+| Procedimiento de seguridad física y control de acceso | Oficina, bodega, herramientas, llaves, uniformes, carnés y visitantes. |
+| Política y procedimiento de seguridad de la información | Usuarios individuales, contraseñas, respaldos, acceso a Drive e ISOtools. |
+| Plan de emergencias y gestión de crisis | Qué hacer ante extorsión, robo, accidente grave o ataque informático. |
+| Procedimiento de reporte de actividades sospechosas | Quién reporta, a quién, en qué plazo y con qué confidencialidad. |
+
+### Documentos que solo pide ISO 9001 (crear)
+
+| Documento propuesto | Cláusula |
+|---|---|
+| Procedimiento y encuesta de satisfacción del cliente | 9.1.2 |
+| Objetivos de calidad y seguridad (dentro del acta de revisión) | 6.2 |
+| Control de equipos de medición (manómetros, multímetros y otros) | 7.1.5 |
+| Control de salidas no conformes y garantía del servicio | 8.7, 8.5.5 |
+| Matriz de comunicación interna y externa | 7.4 |
+| Formatos faltantes: orden de trabajo, informe técnico, acta de entrega y conformidad | 8.5, 8.6 |
+
+## Resultado
+
+Con este esquema STARTEC tendría **una política, un manual, una matriz de riesgos, una auditoría y una revisión por la dirección** para los dos sistemas. Se crean unos 6 documentos propios de BASC y unos 6 propios de ISO.
+
+## Registros generados
+
+| Código del registro | Nombre del registro | Responsable del archivo | Retención |
+|---|---|---|---|
+| EST-SGC-INT-MAT-001 | Matriz de integración, roles y aprobaciones (una versión por cambio) | Gestión y Control | 5 años |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 0.1 | — | Borrador inicial para decisión de Gerencia General | 30/11/2026 |
