@@ -34,7 +34,7 @@ Alcanza a los procesos estratégicos (Dirección y Gobierno, Sistema de Gestión
 
 **Cuestiones externas:** naturaleza crítica de los servicios para la continuidad operativa de los clientes, exigencias normativas de seguridad industrial y ambientales aplicables a los servicios de refrigeración y climatización, y un mercado de proveedores y contratistas que debe evaluarse bajo criterios de calidad y cumplimiento.
 
-Este análisis se revisa junto con la Política de Calidad, con la misma frecuencia anual, o antes si ocurre un cambio relevante en el mercado, la normativa o la estructura de la organización.
+El detalle de estas cuestiones, con su análisis FODA y las estrategias que se derivan, está en EST-DIR-CTX-MAT-001 (Análisis de contexto y FODA). Este análisis se revisa junto con la Política de Calidad, con la misma frecuencia anual, o antes si ocurre un cambio relevante en el mercado, la normativa o la estructura de la organización.
 
 ## Partes interesadas
 
@@ -77,6 +77,7 @@ El organigrama vigente de STARTEC S.A. tiene cuatro líneas de reporte. La cláu
 | EST-SGC-NCF-PRO-001 | Procedimiento de no conformidades y acciones correctivas | Procedimiento |
 | EST-SGC-AUD-PRO-001 | Procedimiento de auditoría interna | Procedimiento |
 | EST-SGC-RIE-MAT-001 | Matriz de riesgos y oportunidades | Matriz |
+| EST-DIR-CTX-MAT-001 | Análisis de contexto y FODA | Matriz |
 | EST-DIR-PLA-REG-001 | Acta de revisión por la dirección | Registro |
 | EST-DIR-GOB-POL-001 | Política Antisoborno y Código de Conducta | Política |
 | EST-DIR-RSE-POL-001 | Política de Responsabilidad Social Corporativa | Política |
