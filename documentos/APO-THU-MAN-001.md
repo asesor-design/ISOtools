@@ -104,4 +104,4 @@ El incumplimiento de estas políticas se trata como no conformidad y se gestiona
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | |
 | 2.0 | 5, 10 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas. | 01/09/2026 |
-| 2.1 | Documentos relacionados | Código inexistente APO-THU-CAP-PLA-001 corregido; se agregan el procedimiento de capacitación y la matriz de cargos críticos. Pendiente de aprobación. | 30/11/2026 |
+| 2.1 | Documentos relacionados | Código inexistente del plan de capacitación corregido; se agregan el procedimiento de capacitación y la matriz de cargos críticos. Pendiente de aprobación. | 30/11/2026 |

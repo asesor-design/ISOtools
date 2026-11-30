@@ -30,7 +30,7 @@ PROCS = {
 PROC_MACRO = {"SGC": "EST", "DIR": "EST", "OPS": "MIS", "COM": "APO", "ADM": "APO", "FIN": "APO", "THU": "APO"}
 SUBS = {
     "DOC": "Información documentada", "NCF": "No conformidades", "AUD": "Auditoría interna",
-    "RIE": "Riesgos y oportunidades", "CTX": "Contexto de la organización", "INT": "Sistema integrado ISO 9001 – BASC", "PLA": "Planificación / revisión por la dirección",
+    "RIE": "Riesgos y oportunidades", "CTX": "Contexto de la organización", "DIF": "Difusión y comunicación", "IMP": "Plan de implementación", "INT": "Sistema integrado ISO 9001 – BASC", "PLA": "Planificación / revisión por la dirección",
     "GOB": "Gobierno y ética", "RSE": "Responsabilidad social", "REP": "Reputación corporativa",
     "EJE": "Ejecución del servicio", "CHK": "Checklist previo", "ENT": "Entrega al cliente",
     "EVP": "Evaluación de proveedores", "COT": "Cotización", "PRE": "Presupuesto",

@@ -1,0 +1,160 @@
+---
+codigo: EST-SGC-IMP-MAT-001
+titulo: Plan de implementación ISO 9001 y BASC
+version: 0.1
+fecha: 
+drive: 
+formato: xlsx
+dueno: Gestión y Control
+padre: EST-SGC-MAN-001
+relacion: Desarrolla
+revision: Cada semana, en la reunión de seguimiento con la Gerencia General
+resumen: Qué falta para certificar, en qué orden, quién lo hace y para cuándo: difusión de la política, aprobación de borradores, objetivos, documentos por crear, período de operación, auditoría interna y certificación.
+---
+
+# Plan de implementación ISO 9001 y BASC
+
+> **Fechas meta tentativas.** El camino más corto a la certificación depende de algo que no se puede acelerar: la certificadora pedirá ver el sistema **funcionando con registros reales**, normalmente de unos tres meses. Por eso la prioridad es empezar a generar evidencia cuanto antes. Las fechas se ajustan en la reunión semanal.
+
+## Objetivo
+
+Llevar a STARTEC S.A. a la auditoría de certificación ISO 9001:2015 y a la certificación BASC V6-2022 con un sistema aprobado, difundido, operando y auditado internamente.
+
+## Responsables
+
+- **Gestión y Control:** ejecuta y actualiza este plan cada semana.
+- **Gerencia General:** aprueba los documentos, asigna los recursos y revisa el avance cada semana.
+- **Representante Legal:** firma la política y los manuales.
+- **Jefa de Operaciones y Contabilidad:** entregan lo que corresponde a su proceso.
+
+## Ruta general
+
+| Fase | Qué se logra | Fechas meta |
+|---|---|---|
+| 0. Arranque | Política firmada y difundida a todos | 1 al 4 de diciembre de 2026 |
+| 1. Aprobar lo escrito | Los borradores aprobados y los registros existentes declarados | 7 al 18 de diciembre de 2026 |
+| 2. Medir | Objetivos de calidad y seguridad, encuesta de satisfacción, inventario digital | 7 al 18 de diciembre de 2026 |
+| 3. Completar | Documentos que faltan para ISO 9001 y BASC | 4 al 29 de enero de 2027 |
+| 4. Operar | Al menos tres meses de registros reales | Diciembre de 2026 a marzo de 2027 |
+| 5. Verificar | Auditoría interna, acciones correctivas y revisión por la dirección | Marzo de 2027 |
+| 6. Certificar | Auditoría de etapa 1 y etapa 2 (ISO); auditoría BASC | Abril a mayo de 2027 |
+
+## Fase 0. Arranque: política firmada y difundida
+
+| N° | Actividad | Código | Responsable | Fecha meta | Estado |
+|---|---|---|---|---|---|
+| 0.1 | Revisar y firmar la Política del Sistema Integrado; poner la fecha de aprobación en el documento | EST-SGC-POL-001 | Representante Legal | Martes 1 de diciembre | Pendiente |
+| 0.2 | Imprimir la política y publicarla en la cartelera de cada sede | EST-SGC-POL-001 | Gestión y Control | Martes 1 de diciembre | Pendiente |
+| 0.3 | Sesión de difusión al personal administrativo | EST-SGC-DIF-REG-001 | Gestión y Control | Martes 1 de diciembre | Pendiente |
+| 0.4 | Sesiones de difusión al personal de campo, antes de salir a servicio | EST-SGC-DIF-REG-001 | Gestión y Control con los Supervisores de campo | Miércoles 2 y jueves 3 de diciembre | Pendiente |
+| 0.5 | Enviar la política a proveedores y contratistas con acuse de recibo | EST-SGC-POL-001 | Gestión y Control | Viernes 4 de diciembre | Pendiente |
+| 0.6 | Refuerzo individual a quien tuvo menos de 4 respuestas correctas; calcular la cobertura | EST-SGC-DIF-REG-001 | Gestión y Control | Viernes 4 de diciembre | Pendiente |
+| 0.7 | Designar por escrito al suplente del oficial de cumplimiento | EST-SGC-MAN-001 | Gerencia General | Viernes 4 de diciembre | Pendiente |
+
+## Fase 1. Aprobar lo que ya está escrito
+
+Orden sugerido: primero lo que gobierna a los demás.
+
+| N° | Documento | Código | Aprueba | Fecha meta | Estado |
+|---|---|---|---|---|---|
+| 1.1 | Manual del SGC 1.1 (organigrama, funciones, salvaguardas) | EST-SGC-MAN-001 | Representante Legal | 9 de diciembre | Pendiente |
+| 1.2 | Procedimiento de control de información documentada | EST-SGC-DOC-PRO-001 | Gerencia General | 9 de diciembre | Pendiente |
+| 1.3 | Matriz de integración ISO 9001 – BASC | EST-SGC-INT-MAT-001 | Gerencia General | 9 de diciembre | Pendiente |
+| 1.4 | Análisis de contexto y FODA (completar clientes y facturación) | EST-DIR-CTX-MAT-001 | Gerencia General | 11 de diciembre | Pendiente |
+| 1.5 | Procedimiento de no conformidades y acciones correctivas | EST-SGC-NCF-PRO-001 | Gerencia General | 11 de diciembre | Pendiente |
+| 1.6 | Procedimiento de auditoría interna | EST-SGC-AUD-PRO-001 | Gerencia General | 11 de diciembre | Pendiente |
+| 1.7 | Procedimiento de ejecución del servicio | MIS-OPS-EJE-PRO-001 | Gerencia General | 16 de diciembre | Pendiente |
+| 1.8 | Checklist previo al servicio (confirmar que el formulario de Iristrace tenga todos los campos) | MIS-OPS-CHK-FOR-001 | Jefa de Operaciones | 16 de diciembre | Pendiente |
+| 1.9 | Procedimiento y formato de evaluación de proveedores | APO-COM-EVP-PRO-001 / FOR-001 | Gerencia General | 16 de diciembre | Pendiente |
+| 1.10 | Matriz de cargos críticos (comparar frecuencias con el Estándar BASC) | APO-THU-CRI-MAT-001 | Gerencia General | 18 de diciembre | Pendiente |
+| 1.11 | Documentos 2.1 con cambios pendientes de aprobación (Compras, Operaciones, Talento Humano, Antisoborno, Responsabilidad social, Matriz de riesgos, Selección) | Varios | Representante Legal o Gerencia General | 18 de diciembre | Pendiente |
+
+## Fase 2. Medir
+
+| N° | Actividad | Código | Responsable | Fecha meta | Estado |
+|---|---|---|---|---|---|
+| 2.1 | Primera revisión por la dirección: fijar 4 a 6 objetivos de calidad y de seguridad con indicador, meta y responsable | EST-DIR-PLA-REG-001 | Gerencia General | 15 de diciembre | Pendiente |
+| 2.2 | Crear en Iristrace la encuesta de satisfacción al cierre de cada servicio (3 a 5 preguntas) | Por codificar | Jefa de Operaciones | 18 de diciembre | Pendiente |
+| 2.3 | Inventario de sistemas: usuarios individuales, cuentas a nombre de STARTEC, respaldo mensual | EST-SGC-INT-MAT-001 | Gestión y Control | 18 de diciembre | Pendiente |
+| 2.4 | Crear la carpeta restringida de confiabilidad y configurar `carpeta_confiabilidad_id` | APO-THU-CRI-MAT-001 | Gestión y Control | 11 de diciembre | Pendiente |
+| 2.5 | Marcar en ISOtools los documentos exigibles de cada persona según su nivel de criticidad | APO-THU-CRI-MAT-001 | Gestión y Control | 18 de diciembre | Pendiente |
+| 2.6 | Confirmar con un abogado si STARTEC es sujeto obligado ante la UAFE | EST-DIR-CTX-MAT-001 (A9) | Gerencia General | 18 de diciembre | Pendiente |
+
+## Fase 3. Completar los documentos que faltan
+
+| N° | Documento por crear | Norma | Responsable | Fecha meta | Estado |
+|---|---|---|---|---|---|
+| 3.1 | Matriz de riesgos: sección de riesgos de seguridad y sección de oportunidades | ISO 6.1 y BASC | Gestión y Control | 8 de enero | Pendiente |
+| 3.2 | Procedimiento de satisfacción del cliente | ISO 9.1.2 | Jefa de Operaciones | 8 de enero | Pendiente |
+| 3.3 | Formatos de consentimiento informado, visita domiciliaria y declaración anual de confiabilidad | BASC | Gestión y Control | 8 de enero | Pendiente |
+| 3.4 | Procedimiento de debida diligencia de clientes y personal (los proveedores ya están en APO-COM-EVP-PRO-001) | BASC | Gestión y Control | 15 de enero | Pendiente |
+| 3.5 | Procedimiento de seguridad física y control de acceso (oficina, bodega, herramientas, llaves, visitantes) | BASC | Gestión y Control | 15 de enero | Pendiente |
+| 3.6 | Política y procedimiento de seguridad de la información | BASC | Gestión y Control | 15 de enero | Pendiente |
+| 3.7 | Control de equipos de medición (manómetros, multímetros y otros) | ISO 7.1.5 | Jefa de Operaciones | 22 de enero | Pendiente |
+| 3.8 | Control de salidas no conformes y garantía del servicio | ISO 8.7 y 8.5.5 | Jefa de Operaciones | 22 de enero | Pendiente |
+| 3.9 | Plan de emergencias y gestión de crisis (extorsión, robo, accidente grave, ataque informático) | BASC | Gestión y Control | 22 de enero | Pendiente |
+| 3.10 | Procedimiento de reporte de actividades sospechosas | BASC | Gestión y Control | 22 de enero | Pendiente |
+| 3.11 | Matriz de comunicación interna y externa | ISO 7.4 | Gestión y Control | 29 de enero | Pendiente |
+| 3.12 | Formatos de acta de inducción y de evaluación del desempeño | ISO 7.2 | Gestión y Control | 29 de enero | Pendiente |
+| 3.13 | Acta de disposición final de documentos | ISO 7.5.3 | Gestión y Control | 29 de enero | Pendiente |
+
+## Fase 4. Operar y generar evidencia
+
+Desde la difusión de la política y durante al menos tres meses, cada proceso genera sus registros reales. Es lo que más pesa en la auditoría.
+
+| N° | Evidencia | Responsable | Frecuencia |
+|---|---|---|---|
+| 4.1 | Órdenes de trabajo, checklists, informes técnicos y actas de conformidad en Iristrace | Jefa de Operaciones y Supervisores | Cada servicio |
+| 4.2 | Encuestas de satisfacción respondidas | Jefa de Operaciones | Cada servicio |
+| 4.3 | No conformidades registradas y cerradas en ISOtools | Todos; Gestión y Control da seguimiento | Cuando ocurran |
+| 4.4 | Indicadores calculados | Dueños de proceso | Cada mes |
+| 4.5 | Evaluaciones de proveedores y debida diligencia | Gestión y Control; firma Gerencia General | Cada proveedor nuevo |
+| 4.6 | Visitas domiciliarias y declaraciones anuales de los cargos críticos | Gestión y Control; las suyas, Gerencia General | Enero y febrero de 2027 |
+| 4.7 | Capacitación en seguridad BASC para todo el personal | Gestión y Control | Una vez antes de la auditoría |
+| 4.8 | Conciliación mensual entre Iristrace y contabilidad | Contabilidad; firma Gerencia General | Cada mes |
+
+## Fase 5. Verificar
+
+| N° | Actividad | Código | Responsable | Fecha meta | Estado |
+|---|---|---|---|---|---|
+| 5.1 | Programa anual de auditoría interna | EST-SGC-AUD-REG-001 | Gestión y Control | 29 de enero | Pendiente |
+| 5.2 | Auditoría interna completa; el proceso de Gestión y Control lo audita la Gerencia General o un auditor externo | EST-SGC-AUD-REG-002 | Auditor interno | 1 al 12 de marzo | Pendiente |
+| 5.3 | Acciones correctivas de los hallazgos | EST-SGC-NCF-REG-001 | Dueños de proceso | 26 de marzo | Pendiente |
+| 5.4 | Revisión por la dirección completa (todas las entradas de 9.3) | EST-DIR-PLA-REG-001 | Gerencia General | 31 de marzo | Pendiente |
+
+## Fase 6. Certificar
+
+| N° | Actividad | Responsable | Fecha meta | Estado |
+|---|---|---|---|---|
+| 6.1 | Contactar al capítulo BASC de la ciudad: requisitos de afiliación, Estándar vigente y costos | Gestión y Control | 15 de enero | Pendiente |
+| 6.2 | Pedir cotización a dos o tres organismos certificadores ISO 9001 acreditados | Gestión y Control | 15 de febrero | Pendiente |
+| 6.3 | Contratar la certificadora y fijar fechas | Gerencia General | 1 de marzo | Pendiente |
+| 6.4 | Auditoría de etapa 1 (revisión documental y preparación) | Certificadora | Abril de 2027 | Pendiente |
+| 6.5 | Auditoría de etapa 2 (certificación) | Certificadora | Mayo de 2027 | Pendiente |
+| 6.6 | Auditoría BASC según el calendario del capítulo | Capítulo BASC | Por definir | Pendiente |
+
+## Registros que ya existen fuera del sistema documental
+
+El sistema cita 27 registros que no son documentos sino evidencia que ya vive en otro lugar. Basta con confirmar dónde está cada uno; no hay que crearlos en Word.
+
+| Registro | Código | Dónde vive | Acción |
+|---|---|---|---|
+| Orden de trabajo, informe técnico, acta de entrega y conformidad | MIS-OPS-EJE-REG-001, MIS-OPS-EJE-REG-002, MIS-OPS-ENT-FOR-001 | Iristrace | Confirmar que existen los tres formularios (Fase 1.8) |
+| Base de personal, certificados y control de habilitantes | APO-THU-CER-REG-001, APO-THU-CER-REG-002, APO-THU-GDR-REG-001 | ISOtools (hoja de Google y Drive) | Ninguna |
+| Expediente del colaborador y de confiabilidad | APO-THU-SEL-REG-001, APO-THU-CRI-REG-001 | Drive (expediente general y carpeta restringida) | Fase 2.4 |
+| Listado maestro y registro de no conformidades | EST-SGC-DOC-REG-001, EST-SGC-NCF-REG-001 | ISOtools | Ninguna |
+| Cotizaciones y presupuestos aprobados | APO-COM-COT-REG-001, APO-COM-PRE-REG-001 | Por confirmar (correo, Drive o sistema contable) | Definir carpeta única |
+| Libros, estados financieros, facturas y comprobantes de egreso | APO-FIN-CTB-REG-001, APO-FIN-CTB-REG-002, APO-FIN-FAD-REG-001, APO-FIN-TES-REG-001 | Sistema contable | Exportar el cierre mensual (Fase 4.8) |
+| Inventario del archivo y recepción de documentos | APO-ADM-CLA-REG-001, APO-ADM-RDO-REG-001 | Por confirmar | Definir dónde se llevan |
+| Lista de verificación de datos, incidentes reputacionales y auditoría muestral | EST-DIR-REP-FOR-001, EST-DIR-REP-REG-001, EST-DIR-REP-REG-003 | Por confirmar | Definir dónde se llevan |
+| Programa e informe de auditoría interna | EST-SGC-AUD-REG-001, EST-SGC-AUD-REG-002 | Se crean en la Fase 5 | Fase 5 |
+
+## Indicadores de gestión
+
+- **Avance del plan:** (Actividades cumplidas a tiempo / Actividades con fecha meta vencida) × 100. Meta: 90% o más.
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 0.1 | — | Plan inicial | 30/11/2026 |
