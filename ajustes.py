@@ -18,6 +18,20 @@ HOJA_BITACORA = "Bitácora"
 CARPETA_RAIZ_ID = "1jkpGgoGuhIvn9GdkYLl_Bt1iYvXCPfTy"
 CARPETA_LOGO_ID = "1qBrt2L2j6f1b2DQklxW3Ty382uCt8Wqi"
 
+# Carpeta RESTRINGIDA para los documentos de confiabilidad (APO-THU-CRI-MAT-001).
+# Compártala solo con Gerencia General, Gestión y Control y la cuenta de servicio.
+# Vacía = esos documentos siguen yendo a la carpeta normal del colaborador.
+# También se puede definir en los secretos como carpeta_confiabilidad_id.
+CARPETA_CONFIABILIDAD_ID = ""
+NOMBRE_CONFIABILIDAD = "Confiabilidad (restringido)"
+TIPOS_CONFIDENCIALES = ["Antecedentes Penales", "Fiscalía", "Visita Domiciliaria",
+                        "Declaración Anual de Confiabilidad"]
+
+# Subcarpetas que se crean en el expediente de cada colaborador nuevo. Los
+# certificados que carga la app quedan en la raíz de su carpeta; estas
+# subcarpetas son para el resto del expediente, que se archiva a mano.
+SUBCARPETAS_EXPEDIENTE = ["01 Ingreso y contrato", "02 Capacitación y desempeño", "03 Salida"]
+
 # Subcarpeta para documentos que cubren a varios colaboradores (planillas IESS)
 NOMBRE_COMPARTIDOS = "Documentos compartidos"
 NOMBRE_HISTORICO = "Histórico"
@@ -57,6 +71,8 @@ VIGENCIAS = {
     # Confiabilidad de cargos sensibles y críticos (APO-THU-CRI-MAT-001, BASC)
     "Visita Domiciliaria": (2, "anios"),
     "Declaración Anual de Confiabilidad": (1, "anios"),
+    # Quien presta servicios por factura (sin afiliación IESS)
+    "Contrato de Servicios Profesionales": (1, "anios"),
     "Otros": None,                        # sin vigencia fija: fecha manual
     "Competencias": (1, "anios"),         # tipo heredado
 }
@@ -72,6 +88,7 @@ TIPOS_DOCUMENTO = [
     "Afiliación IESS",
     "Visita Domiciliaria",
     "Declaración Anual de Confiabilidad",
+    "Contrato de Servicios Profesionales",
     "Otros",
 ]
 
@@ -221,6 +238,7 @@ ABREVIATURAS_TIPO = {
     "Afiliación IESS": "AFILIACION_IESS",
     "Visita Domiciliaria": "VISITA_DOMICILIARIA",
     "Declaración Anual de Confiabilidad": "DECLARACION_ANUAL",
+    "Contrato de Servicios Profesionales": "CONTRATO_SERVICIOS",
     "Competencias": "COMPETENCIAS",
     "Otros": "OTROS",
 }
@@ -247,6 +265,8 @@ CLAVES_TIPO = {
         (["VISITA", "DOMICILI"], ["VD"]),
     "Declaración Anual de Confiabilidad":
         (["DECLARACION", "CONFLICTO", "ORIGEN_LICITO", "CONFIABILIDAD"], ["DAC"]),
+    "Contrato de Servicios Profesionales":
+        (["SERVICIOS_PROFESIONALES", "CONTRATO_SERVICIO", "HONORARIO"], ["CSP"]),
 }
 
 SIN_TIPO = "⚠ Elegir tipo"

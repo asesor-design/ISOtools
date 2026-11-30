@@ -242,12 +242,22 @@ def _crear_carpeta(nombre, padre):
 
 
 @st.cache_data(ttl=cfg.TTL_CACHE, show_spinner=False)
-def carpeta_colaborador(cedula, nombre, rol):
+def raiz_confiabilidad():
+    """Carpeta restringida de confiabilidad, o cadena vacía si no está configurada."""
+    return str(ident("carpeta_confiabilidad_id", cfg.CARPETA_CONFIABILIDAD_ID) or "").strip()
+
+
+def carpeta_colaborador(cedula, nombre, rol, tipo=None):
     """
     Subcarpeta del colaborador. La CÉDULA es la llave: si el nombre se escribe
     distinto en otra carga, el archivo cae igual en la carpeta correcta.
+
+    Los documentos de confiabilidad (antecedentes, Fiscalía, visita domiciliaria,
+    declaración anual) van a la carpeta restringida cuando está configurada, para
+    que no queden a la vista de quien tenga acceso al expediente general.
     """
-    raiz = ident("carpeta_raiz_id", cfg.CARPETA_RAIZ_ID)
+    restringida = raiz_confiabilidad() if tipo in cfg.TIPOS_CONFIDENCIALES else ""
+    raiz = restringida or ident("carpeta_raiz_id", cfg.CARPETA_RAIZ_ID)
     cedula = str(cedula).strip()
     hallada = _buscar_carpeta(raiz, empieza_por=cedula)
     if hallada:
@@ -257,6 +267,12 @@ def carpeta_colaborador(cedula, nombre, rol):
     if rol:
         nombre_carpeta += f" ({str(rol).strip()})"
     nueva = _crear_carpeta(nombre_carpeta, raiz)
+    if not restringida:
+        for sub in cfg.SUBCARPETAS_EXPEDIENTE:   # estructura estándar del expediente
+            try:
+                _crear_carpeta(sub, nueva["id"])
+            except Exception:
+                pass
     return nueva["id"], nueva["name"]
 
 
@@ -369,7 +385,7 @@ def _fila(cedula, nombre, rol, etiquetado, tipo, emision, caducidad, revision,
 def cargar_documento(cedula, nombre, rol, etiquetado, tipo, contenido, nombre_original,
                      mime, emision, caducidad, observaciones=""):
     """Sube un documento individual. Devuelve (fila, nombre de la carpeta)."""
-    carpeta_id, carpeta_nombre = carpeta_colaborador(cedula, nombre, rol)
+    carpeta_id, carpeta_nombre = carpeta_colaborador(cedula, nombre, rol, tipo)
     extension = os.path.splitext(nombre_original)[1].lower() or ".pdf"
     archivo = _nombre_archivo(tipo, cedula, rol, emision, extension)
     archivo_id, enlace = subir_archivo(contenido, archivo, mime, carpeta_id)

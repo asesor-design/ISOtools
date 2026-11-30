@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-CRI-MAT-001
 titulo: Matriz de cargos críticos y seguimiento de confiabilidad
-version: 0.1
+version: 0.2
 fecha: 
 drive: 
 formato: xlsx
@@ -97,6 +97,47 @@ Una señal no prueba nada: abre una revisión discreta que lidera el oficial de 
 
 La visita domiciliaria, la consulta de antecedentes y la declaración anual tratan datos personales. Antes de aplicarlas, el colaborador firma un consentimiento informado que dice qué se verifica, para qué, quién lo ve y cuánto tiempo se guarda. La información se guarda con acceso restringido y solo la ven Gestión y Control y la Gerencia General.
 
+## Personas que prestan servicios por factura
+
+Un cargo puede ejercerlo una persona que factura sus servicios y no está afiliada al IESS por STARTEC (hoy, Gestión y Control). ISO 9001 y BASC no exigen que sea empleado: exigen que trabaje **bajo el control de la organización**, con funciones, autoridad y competencia definidas, y que reciba los mismos controles de confiabilidad que su cargo exige. Para eso:
+
+| Requisito | Cómo se cumple |
+|---|---|
+| Funciones y autoridad por escrito | Contrato de servicios profesionales que nombre el cargo, las funciones del Manual del SGC (EST-SGC-MAN-001) y la autoridad que se le delega (por ejemplo, oficial de cumplimiento). |
+| Confidencialidad y propiedad de la información | Cláusulas de confidencialidad, de devolución de la información y de entrega de accesos al terminar el contrato. Las cuentas de los sistemas quedan a nombre de STARTEC. |
+| Mismos controles de confiabilidad | Antecedentes, visita domiciliaria y declaración anual, según el nivel del cargo. En lugar de la afiliación IESS se exige el contrato vigente y el RUC activo. |
+| Continuidad | Suplente designado, y documentación y accesos que la Gerencia General pueda recuperar si el contrato termina. |
+
+**Por confirmar con un abogado:** que la relación de servicios profesionales esté bien sustentada frente a la normativa laboral y, si STARTEC resulta sujeto obligado ante la UAFE, que una persona externa pueda calificarse como oficial de cumplimiento.
+
+## Expediente digital de cada persona
+
+Cada persona tiene **dos carpetas** en Google Drive, que ISOtools crea sola la primera vez que se le carga un documento. La llave es la cédula: aunque el nombre se escriba distinto, el archivo cae en la carpeta correcta.
+
+| Carpeta | Contenido | Quién tiene acceso |
+|---|---|---|
+| **Expediente general** · `CÉDULA - NOMBRE (Cargo)` | En la raíz: certificados habilitantes que carga la app (médico, riesgos de trabajo, IESS o contrato de servicios). Subcarpetas: **01 Ingreso y contrato** (hoja de vida, títulos, referencias, contrato, acuerdo de confidencialidad), **02 Capacitación y desempeño**, **03 Salida**. **Histórico:** versiones reemplazadas (la crea la app). | Gestión y Control, Gerencia General y la cuenta de servicio |
+| **Confiabilidad (restringido)** · `CÉDULA - NOMBRE (Cargo)` | Antecedentes penales, Fiscalía, visitas domiciliarias, declaraciones anuales, consultas en listas y consentimiento informado. | Solo Gerencia General, Gestión y Control y la cuenta de servicio. El expediente de Gestión y Control lo custodia la Gerencia General. |
+
+ISOtools envía automáticamente los documentos de confiabilidad a la carpeta restringida cuando está configurada (`carpeta_confiabilidad_id` en los secretos de la app). Los demás documentos del expediente (hoja de vida, contrato, evaluaciones) se archivan a mano en su subcarpeta.
+
+## Organización de los controles
+
+Todo control con vencimiento se lleva en ISOtools (Personal habilitado). Ahí tiene semáforo, avisos por correo 30, 15, 7 y 1 día antes, y cuenta para el indicador de cumplimiento. Los controles sin vencimiento quedan en el expediente.
+
+| Control | Frecuencia | Lo ejecuta | Dónde queda | Aviso automático |
+|---|---|---|---|---|
+| Antecedentes penales y Fiscalía | Cada 3 meses | Gestión y Control (los de Gestión y Control, la Gerencia General) | ISOtools · carpeta restringida | Sí |
+| Visita domiciliaria | Ingreso y cada 2 años (sensibles y críticos) | Gestión y Control o proveedor externo | ISOtools · carpeta restringida | Sí |
+| Declaración anual de confiabilidad | Cada año (críticos) | El colaborador la firma; la revisa Gestión y Control (la de Gestión y Control, la Gerencia General) | ISOtools · carpeta restringida | Sí |
+| Contrato de servicios profesionales | Cada año, o al renovarse | Gerencia General | ISOtools · expediente general | Sí |
+| Certificados habilitantes (médico, riesgos de trabajo) | Según su vigencia | Gestión y Control | ISOtools · expediente general | Sí |
+| Consulta en listas restrictivas | Ingreso y cada año (críticos) | Gestión y Control | Carpeta restringida | No: va en el calendario anual |
+| Revisión de accesos a sistemas | Cada 3 meses (críticos) | Gestión y Control; la Gerencia General revisa los de Gestión y Control | Inventario de infraestructura digital | No: va en el calendario anual |
+| Vacaciones con reemplazo | Cada año (críticos) | Gerencia General | Registro de vacaciones | No: va en el calendario anual |
+
+**Cómo configurarlo en ISOtools:** en **Equipo**, abra la ficha de cada persona y marque como exigibles los documentos de su nivel. Por ejemplo, para un cargo crítico: Visita Domiciliaria y Declaración Anual de Confiabilidad; para quien factura: Contrato de Servicios Profesionales en lugar de Afiliación IESS. Desde ese momento, si falta o vence alguno, aparece en el panel y en los correos.
+
 ## Indicadores de gestión
 
 - **Cargos críticos con controles al día:** (Colaboradores en cargos críticos con todos sus controles vigentes / Total de colaboradores en cargos críticos) × 100. Meta: 100%.
@@ -114,3 +155,4 @@ La visita domiciliaria, la consulta de antecedentes y la declaración anual trat
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 0.1 | — | Borrador inicial | 30/11/2026 |
+| 0.2 | Personas que prestan servicios por factura; Expediente digital; Organización de los controles | Personas sin afiliación IESS, carpetas general y restringida, y calendario de controles. | 30/11/2026 |
