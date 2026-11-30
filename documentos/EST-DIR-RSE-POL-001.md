@@ -1,7 +1,7 @@
 ---
 codigo: EST-DIR-RSE-POL-001
 titulo: Política de Responsabilidad Social Corporativa
-version: 2.0
+version: 2.1
 fecha: 01/09/2026
 drive: 15uBiRDOBWa_SqBmVvVl41BZnXhmgLVw3
 formato: docx
@@ -16,7 +16,7 @@ resumen: Derechos humanos y laborales: trabajo infantil y forzado, no discrimina
 
 ## Declaración
 
-STARTEC S.A. presta servicios de mantenimiento preventivo y correctivo a grandes establecimientos, industrias y pymes en todo el país. Contamos con un equipo humano y tecnológico que nos permite ofrecer un servicio de excelencia.
+STARTEC S.A. presta servicios de mantenimiento preventivo y correctivo de instalaciones y de sistemas de refrigeración y aire acondicionado, y de adecuaciones de interiores (acabados, decoración y habilitación de espacios), ejecutados según las especificaciones técnicas del cliente, a grandes establecimientos, industrias y pymes en todo el país. Contamos con un equipo humano y tecnológico que nos permite ofrecer un servicio de excelencia.
 
 Somos conscientes de la responsabilidad que tenemos hacia nuestros clientes, accionistas, colaboradores y las comunidades en las que trabajamos, y asumimos el compromiso de actuar de forma ética y con integridad en todas nuestras operaciones.
 
@@ -30,7 +30,7 @@ Se extiende a proveedores, contratistas y subcontratistas, cuyo cumplimiento de 
 
 ## Compromisos
 
-- **Trabajo infantil.** STARTEC S.A. prohíbe el trabajo infantil. Aun cuando los reglamentos o leyes nacionales permitan el empleo de personas de trece a quince años en trabajos ligeros, el empleo no debe impedir al menor cumplir sus estudios obligatorios ni sus requisitos de formación, ni ser perjudicial para su salud o su desarrollo.
+- **Trabajo infantil.** STARTEC S.A. prohíbe el trabajo infantil y no emplea a menores de 18 años, porque sus servicios incluyen trabajos de riesgo (alturas, electricidad). Exige lo mismo a sus proveedores y contratistas.
 - **Trabajo forzado.** Ni STARTEC S.A. ni sus proveedores harán uso de trabajo forzado u obligatorio en ninguna de sus formas.
 - **No discriminación.** Se promueve la diversidad y la heterogeneidad de las personas en la compañía, sin distinción por raza, religión, discapacidad, orientación sexual, género u otra condición. Esta exigencia alcanza también a los proveedores.
 - **Prohibición del acoso.** Se prohíbe el acoso laboral en cualquiera de sus manifestaciones, en apego a los derechos humanos de las personas y del entorno.
@@ -51,7 +51,7 @@ Se extiende a proveedores, contratistas y subcontratistas, cuyo cumplimiento de 
 
 ## Seguimiento y revisión
 
-Para la recepción anónima de quejas, denuncias y sugerencias, STARTEC S.A. pone a disposición el siguiente canal: **Ec. Fernando Zapatier, fzapatier@startec.com.ec, teléfono 0969424471.**
+Para quejas, denuncias y sugerencias, STARTEC S.A. pone a disposición el canal de denuncias, atendido por el oficial de cumplimiento: **Ec. Fernando Zapatier, fzapatier@startec.com.ec, teléfono 0969424471.** Quien denuncia puede identificarse o no. Si la denuncia involucra a quien atiende el canal, se presenta directamente a la Gerencia General.
 
 Toda denuncia recibida se registra, se investiga y se responde. La identidad de quien denuncia se protege y no puede ser motivo de represalia.
 
@@ -77,3 +77,4 @@ Esta política se comunica a todos los colaboradores durante la inducción, se d
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | |
 | 2.0 | 6 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas. | 01/09/2026 |
+| 2.1 | Declaración; Compromisos; Seguimiento | Alcance unificado; trabajo infantil sin la referencia a 13–15 años (se fija mayoría de edad por los trabajos de riesgo); canal de denuncias con vía alterna a la Gerencia General. Pendiente de aprobación del Representante Legal. | 30/11/2026 |

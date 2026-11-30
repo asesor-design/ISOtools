@@ -1,7 +1,7 @@
 ---
 codigo: MIS-OPS-MAN-001
 titulo: Manual de Políticas de Operaciones y Servicios
-version: 2.0
+version: 2.1
 fecha: 01/09/2026
 drive: 1NPlFho22l-z0TsOJLdq5DmQ93qOy21iv
 formato: docx
@@ -16,7 +16,7 @@ resumen: Políticas del proceso misional, desde la solicitud del cliente hasta e
 
 ## Propósito
 
-Establecer los lineamientos que garanticen la correcta planificación, ejecución, supervisión, control y reporte de los servicios de mantenimiento preventivo y correctivo que presta STARTEC S.A., asegurando la conformidad con los requisitos del cliente, con los estándares del Sistema de Gestión de la Calidad y con la normativa técnica aplicable.
+Establecer los lineamientos que garanticen la correcta planificación, ejecución, supervisión, control y reporte de los servicios de mantenimiento preventivo y correctivo y de adecuaciones de interiores que presta STARTEC S.A., asegurando la conformidad con los requisitos del cliente, con los estándares del Sistema de Gestión de la Calidad y con la normativa técnica aplicable.
 
 Estas políticas buscan asegurar la eficiencia operativa, la seguridad en la ejecución de los trabajos, la trazabilidad de las actividades, la optimización de los recursos y la mejora continua del desempeño, con el fin de sostener la satisfacción del cliente y la fiabilidad del servicio.
 
@@ -103,3 +103,4 @@ El incumplimiento de estas políticas se trata como no conformidad y se gestiona
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | |
 | 2.0 | 5, 10, 11 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas. | 01/09/2026 |
+| 2.1 | Propósito | Alcance unificado: incluye las adecuaciones de interiores. Pendiente de aprobación. | 30/11/2026 |

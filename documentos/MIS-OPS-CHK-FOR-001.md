@@ -1,7 +1,7 @@
 ---
 codigo: MIS-OPS-CHK-FOR-001
 titulo: Checklist previo al servicio
-version: 1.0
+version: 1.1
 fecha: 
 drive: 1VWTv_89nFPZzpWZWDC2uJxoY7aShTGJI
 formato: docx
@@ -20,9 +20,9 @@ Verificar, antes de iniciar cualquier intervención, que el personal está habil
 
 ## Alcance
 
-Aplica a todo servicio de mantenimiento preventivo o correctivo ejecutado por personal propio o subcontratado de STARTEC S.A., en instalaciones propias o del cliente.
+Aplica a todo servicio de mantenimiento preventivo o correctivo, o de adecuación de interiores, ejecutado por personal propio o subcontratado de STARTEC S.A., en instalaciones propias o del cliente.
 
-Este formato puede diligenciarse en papel o a través del sistema digital de trazabilidad de servicios que STARTEC S.A. tenga implementado; el contenido y los campos mínimos no dependen de la herramienta utilizada.
+Este formato se diligencia en **Iristrace**, desde el celular, con fotos y firma del Supervisor de campo. Solo si no hay acceso a Iristrace se usa en papel y se carga a Iristrace el mismo día. El contenido y los campos mínimos no dependen de la herramienta.
 
 ## Responsable
 

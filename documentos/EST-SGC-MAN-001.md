@@ -22,11 +22,11 @@ Este manual desarrolla lo declarado en la Política de Calidad (EST-SGC-POL-001)
 
 ## Alcance del SGC
 
-El Sistema de Gestión de Calidad de STARTEC S.A. aplica a la prestación de servicios de decoración de interiores, habilitación de edificaciones, acabados interiores e instalación y mantenimiento de sistemas de refrigeración y aire acondicionado, para clientes industriales y corporativos en Ecuador.
+El Sistema de Gestión de Calidad de STARTEC S.A. aplica a la prestación de servicios de mantenimiento preventivo y correctivo de instalaciones y de sistemas de refrigeración y aire acondicionado, y de adecuaciones de interiores (acabados, decoración y habilitación de espacios), ejecutados según las especificaciones técnicas del cliente, para clientes industriales y corporativos en Ecuador.
 
 Alcanza a los procesos estratégicos (Dirección y Gobierno, Sistema de Gestión de Calidad), al proceso misional (Operaciones y Servicios) y a los procesos de apoyo (Compras y Contratación, Talento Humano, Administración, Contabilidad, y Gestión y Control).
 
-**Exclusiones:** no aplica el requisito de diseño y desarrollo (cláusula 8.3 en su componente de diseño de producto) porque STARTEC S.A. ejecuta servicios de mantenimiento e instalación conforme a especificaciones técnicas del cliente y de fabricantes de equipos, sin actividad propia de diseño de producto. Esta exclusión no afecta la capacidad ni la responsabilidad de la organización de asegurar la conformidad de sus servicios.
+**Exclusiones:** no aplica el requisito de diseño y desarrollo (cláusula 8.3 en su componente de diseño de producto) porque STARTEC S.A. ejecuta servicios de mantenimiento y adecuaciones conforme a las especificaciones técnicas del cliente y de los fabricantes de equipos, sin actividad propia de diseño: los diseños, planos y especificaciones de las adecuaciones los entrega el cliente. Si en algún proyecto STARTEC diseñara, esta exclusión se revisa. Esta exclusión no afecta la capacidad ni la responsabilidad de la organización de asegurar la conformidad de sus servicios.
 
 ## Contexto de la organización
 
@@ -146,4 +146,4 @@ El incumplimiento de este manual se trata como no conformidad y se gestiona seg�
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | 01/09/2026 |
-| 1.1 | Estructura organizacional y responsabilidades | Organigrama vigente con Supervisores de campo y Asistente contable; Gestión y Control como oficial de cumplimiento, con salvaguardas de independencia; funciones transversales de calidad, seguridad e infraestructura digital (borrador, pendiente de aprobación). | 30/11/2026 |
+| 1.1 | Estructura organizacional y responsabilidades | Organigrama vigente con Supervisores de campo y Asistente contable; Gestión y Control como oficial de cumplimiento, con salvaguardas de independencia; funciones transversales de calidad, seguridad e infraestructura digital; alcance unificado (mantenimiento y adecuaciones de interiores) y exclusión de 8.3 justificada (borrador, pendiente de aprobación). | 30/11/2026 |

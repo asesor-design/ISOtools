@@ -1,7 +1,7 @@
 ---
 codigo: MIS-OPS-EJE-PRO-001
 titulo: Procedimiento de ejecución del servicio
-version: 1.0
+version: 1.1
 fecha: 
 drive: 1xxjl4c2JACRPFnAhUo1SOkpPmlvNG5ux
 formato: docx
@@ -16,7 +16,7 @@ resumen: Paso a paso del servicio en campo: orden de trabajo, verificación de c
 
 ## Objetivo
 
-Establecer el paso a paso para la ejecución del servicio de mantenimiento preventivo y correctivo, desde la recepción de la orden de trabajo hasta la entrega y firma de conformidad del cliente, asegurando la conformidad técnica, la trazabilidad y la seguridad de la intervención.
+Establecer el paso a paso para la ejecución del servicio de mantenimiento preventivo y correctivo y de adecuaciones de interiores, desde la recepción de la orden de trabajo hasta la entrega y firma de conformidad del cliente, asegurando la conformidad técnica, la trazabilidad y la seguridad de la intervención.
 
 ## Alcance
 
@@ -33,7 +33,7 @@ Aplica a todo servicio ejecutado por personal propio o subcontratado de STARTEC 
 
 - MIS-OPS-MAN-001: Manual de Políticas de Operaciones y Servicios.
 - MIS-OPS-CHK-FOR-001: Checklist previo al servicio.
-- APO-THU-CER-INS-001: Instructivo de Control de Certificados (Streamlit).
+- APO-THU-CER-INS-001: Instructivo de control de certificados (ISOtools).
 - EST-DIR-GOB-POL-001: Política Antisoborno y Código de Conducta.
 
 ## Descripción del procedimiento
@@ -44,9 +44,11 @@ La Jefa de Operaciones recibe la orden de trabajo con el presupuesto y la cotiza
 
 ### 5.2 Verificación de habilitación del personal
 
-Antes de confirmar la asignación, se verifica en el sistema Streamlit que el personal asignado tenga sus certificaciones de riesgo (alturas, riesgo eléctrico, certificado médico) en estado "Vigente". El sistema bloquea automáticamente la asignación si el estado es "Vencido".
+Antes de confirmar la asignación, la Jefa de Operaciones verifica en ISOtools (Personal habilitado ▸ Panel de control) que cada persona asignada, propia o de un tercero, tenga sus certificaciones de riesgo (alturas, riesgo eléctrico, certificado médico, según la tarea) en estado «Vigente». Si alguna está vencida, falta o dice «Renovar por etiqueta» para un cliente que lo exige, esa persona no se asigna.
 
 ### 5.3 Checklist previo al servicio
+
+La orden de trabajo, el checklist previo, el informe técnico y el acta de conformidad se registran en Iristrace, que es su soporte oficial (EST-SGC-INT-MAT-001).
 
 El Supervisor de campo completa el checklist previo (herramientas, insumos, equipos de protección personal, condiciones del sitio) antes de iniciar la intervención. **Sin checklist firmado, el trabajo no se inicia.**
 
@@ -82,7 +84,7 @@ El informe técnico y el acta de conformidad firmada se remiten a Contabilidad, 
 
 | Código del registro | Nombre del registro | Responsable del archivo | Retención |
 |---|---|---|---|
-| MIS-OPS-EJE-REG-001 | Orden de trabajo | Jefa de Operaciones | 5 años |
+| MIS-OPS-EJE-REG-001 | Orden de trabajo (Iristrace) | Jefa de Operaciones | 5 años |
 | MIS-OPS-CHK-FOR-001 | Checklist previo al servicio | Supervisor de campo | 3 años |
-| MIS-OPS-ENT-FOR-001 | Acta de entrega y conformidad del cliente | Jefa de Operaciones | 5 años |
-| MIS-OPS-EJE-REG-002 | Informe técnico de servicio | Jefa de Operaciones | 5 años |
+| MIS-OPS-ENT-FOR-001 | Acta de entrega y conformidad del cliente (Iristrace) | Jefa de Operaciones | 5 años |
+| MIS-OPS-EJE-REG-002 | Informe técnico de servicio (Iristrace) | Jefa de Operaciones | 5 años |

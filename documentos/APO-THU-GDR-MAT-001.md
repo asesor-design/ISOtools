@@ -16,7 +16,7 @@ resumen: Qué certificado exige cada cargo antes de asignarle trabajo: médico, 
 
 ## Uso
 
-Referencia para el instructivo APO-THU-CER-INS-001 (Streamlit): define qué certificado exige cada cargo antes de asignar trabajo.
+Referencia para el instructivo APO-THU-CER-INS-001 (ISOtools): define qué certificado exige cada cargo antes de asignar trabajo.
 
 Elaboró: Gestión y Control · Aprobó: Gerencia General.
 

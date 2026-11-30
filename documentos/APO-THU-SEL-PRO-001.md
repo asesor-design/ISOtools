@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-SEL-PRO-001
 titulo: Procedimiento de reclutamiento, selección e inducción
-version: 2.1
+version: 2.2
 fecha: 01/09/2026
 drive: 1M-2i5U2AOtMS3MfdHN1sKM-eJwmd6VWB
 formato: docx
@@ -39,7 +39,7 @@ Aplica a todas las solicitudes de cobertura de vacantes y contratación de perso
 
 ### 5.1 Identificación y solicitud de la vacante
 
-Cuando surge la necesidad de cubrir una posición (vacante por salida o creación de nuevo puesto), el Jefe de Área llena el formulario de Requerimiento de Personal y lo envía a Gestión y Control junto con la justificación operativa. Gestión y Control valida el Perfil de Puesto vigente.
+Cuando surge la necesidad de cubrir una posición (vacante por salida o creación de nuevo puesto), el cargo que necesita la persona (normalmente la Jefa de Operaciones) llena el formulario de Requerimiento de Personal y lo envía a Gestión y Control junto con la justificación operativa. Gestión y Control valida el Perfil de Puesto vigente.
 
 ### 5.2 Reclutamiento y atracción de talento
 
@@ -49,12 +49,13 @@ Gestión y Control publica la oferta laboral en los canales oficiales corporativ
 
 - **Filtro curricular:** comprobación de requisitos mínimos de educación y experiencia.
 - **Entrevista por competencias y evaluación psicotécnica:** realizada por Gestión y Control.
-- **Entrevista técnica:** realizada por el Jefe de Área solicitante para validar conocimientos prácticos.
+- **Entrevista técnica:** realizada por la Jefa de Operaciones o el cargo solicitante para validar conocimientos prácticos.
 - **Verificación de referencias y documentos habilitantes:** validación de títulos, certificaciones y referencias laborales.
+- **Verificación de confiabilidad:** antecedentes penales, consulta en Fiscalía y, para cargos sensibles y críticos, visita domiciliaria y consulta en listas restrictivas, con consentimiento informado del candidato (APO-THU-CRI-MAT-001).
 
 ### 5.4 Selección y contratación
 
-Gestión y Control presenta la terna de candidatos finalistas con sus correspondientes informes al Jefe de Área y Gerencia para la selección final. Se elabora la oferta formal de trabajo, se solicitan exámenes médicos ocupacionales de ingreso y se suscribe el contrato de trabajo.
+Gestión y Control presenta la terna de candidatos finalistas con sus correspondientes informes al cargo solicitante y a la Gerencia General para la selección final. Se elabora la oferta formal de trabajo, se solicitan exámenes médicos ocupacionales de ingreso y se suscribe el contrato de trabajo o, para quien presta servicios por factura, el contrato de servicios profesionales con funciones, autoridad y confidencialidad.
 
 ### 5.5 Inducción corporativa y específica
 
@@ -65,7 +66,7 @@ Gestión y Control presenta la terna de candidatos finalistas con sus correspond
 
 | Código riesgo | Riesgo identificado | Nivel inherente | Control aplicado | Nivel residual |
 |---|---|---|---|---|
-| APO-THU-SEL-R-001 | Contratación de personal no competente o con documentación falsa/incompleta. | ALTO (12) | Validación rigurosa de perfil, verificación de antecedentes/títulos y entrevista técnica estructurada. | BAJO (4) |
+| APO-THU-SEL-R-001 | Contratación de personal no competente o con documentación falsa/incompleta. | ALTO (15) | Validación rigurosa de perfil, verificación de antecedentes/títulos y entrevista técnica estructurada. | BAJO (3) |
 
 ## Indicadores de gestión
 
@@ -79,4 +80,4 @@ Gestión y Control presenta la terna de candidatos finalistas con sus correspond
 | APO-THU-SEL-REG-001 | Expediente del colaborador (hojas de vida, títulos, contrato) | Gestión y Control | Permanente |
 | APO-THU-IND-FOR-001 | Acta de inducción general y específica | Gestión y Control | 5 años |
 
-Nota de revisión (01/09/2026): se actualizaron los dueños de control y las referencias de cargo conforme al organigrama vigente.
+Nota de revisión (30/11/2026): cargo solicitante en lugar de «Jefe de Área» (no existe en el organigrama); verificación de confiabilidad (BASC); contrato de servicios profesionales; puntajes de riesgo ajustados a la escala 1-3-5. Pendiente de aprobación.

@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-RIE-MAT-001
 titulo: Matriz de riesgos y oportunidades
-version: 2.0
+version: 2.1
 fecha: 01/09/2026
 drive: 12J8Neck6jDougaPP74N9H-Y36Fpg6c4h
 formato: xlsx
@@ -16,7 +16,7 @@ resumen: Matriz unificada de 33 riesgos por proceso y etapa, con probabilidad ×
 
 ## Cómo leer esta matriz
 
-Cada riesgo se califica con **Probabilidad × Impacto** (escala 1, 3, 5). El producto define el nivel: **ALTO** (15), **MEDIO** (5 a 9) y **BAJO** (3). La columna "Ejecutor" usa los cargos reales del organigrama vigente; la versión anterior usaba otros nombres de cargo, que se conservan en el archivo Excel original para trazabilidad.
+Cada riesgo se califica con **Probabilidad × Impacto** (escala 1, 3, 5). El producto define el nivel: **ALTO** (15 a 25), **MEDIO** (5 a 9) y **BAJO** (1 a 3). Con esta escala los únicos productos posibles son 1, 3, 5, 9, 15 y 25, y todos tienen nivel. La columna "Ejecutor" usa los cargos reales del organigrama vigente; la versión anterior usaba otros nombres de cargo, que se conservan en el archivo Excel original para trazabilidad.
 
 Elaboró: Gestión y Control · Aprobó: Gerencia General.
 
@@ -86,3 +86,10 @@ Elaboró: Gestión y Control · Aprobó: Gerencia General.
 | Etapa | Riesgo identificado | Tipo | P × I | Nivel | Control / prevención | Ejecutor | Frecuencia |
 |---|---|---|---|---|---|---|---|
 | Control de versiones | Uso de formatos o procedimientos obsoletos | Legal / Cumplimiento / Calidad | 3 × 3 = 9 | MEDIO | Codificación y numeración ISO 9001; eliminación de copias no controladas | Gestión y Control | Mensual |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 2.0 | — | Matriz unificada de 33 riesgos con ejecutores del organigrama vigente. | 01/09/2026 |
+| 2.1 | Cómo leer esta matriz | Escala completa: se asignan los puntajes 1 y 25, que antes no tenían nivel. Pendiente de aprobación. | 30/11/2026 |

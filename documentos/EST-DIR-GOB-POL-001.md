@@ -1,7 +1,7 @@
 ---
 codigo: EST-DIR-GOB-POL-001
 titulo: Política Antisoborno y Código de Conducta
-version: 2.0
+version: 2.1
 fecha: 01/09/2026
 drive: 1i-LQmX3lutxCoHW75wlTKs-mShR7-zLH
 formato: docx
@@ -33,7 +33,7 @@ STARTEC S.A. establece las siguientes prohibiciones y obligaciones de conducta:
 - Queda prohibido solicitar o recibir obsequios, donaciones, gratificaciones, contribuciones, comisiones o recompensas de cualquier clase, de clientes, proveedores o terceros en general.
 - Queda prohibido recibir regalías, invitaciones o donaciones, así como desviar los procedimientos establecidos en beneficio propio o de terceros.
 - Queda prohibido ofrecer, prometer o entregar cualquier beneficio indebido a funcionarios públicos o a representantes de clientes con el fin de obtener o conservar un negocio.
-- Todo colaborador debe denunciar ante su jefe superior inmediato cualquier incorrección, falta o delito que cometa otro trabajador en contra o en perjuicio de los trabajadores, de sus superiores o de las instalaciones de la empresa.
+- Todo colaborador debe denunciar, por el canal de denuncias o ante la Gerencia General, cualquier incorrección, falta o delito que cometa otro trabajador en contra o en perjuicio de los trabajadores, de sus superiores o de las instalaciones de la empresa.
 - Todo colaborador debe declarar cualquier conflicto de interés, real o aparente, que pueda afectar su objetividad en una decisión de compra, contratación o evaluación.
 - Toda contratación de proveedores debe seguir el proceso de evaluación y aprobación establecido, sin excepciones ni contrataciones directas no autorizadas.
 - Los colaboradores deben tratar a superiores, compañeros, subordinados, clientes y público en general con la debida consideración y cortesía.
@@ -51,7 +51,7 @@ STARTEC S.A. establece las siguientes prohibiciones y obligaciones de conducta:
 
 ## Seguimiento y revisión
 
-Las denuncias se reciben de forma anónima a través del canal establecido: **Ec. Fernando Zapatier, fzapatier@startec.com.ec, teléfono 0969424471.**
+Las denuncias se reciben en el canal de denuncias, atendido por el oficial de cumplimiento: **Ec. Fernando Zapatier, fzapatier@startec.com.ec, teléfono 0969424471.** Quien denuncia puede identificarse o no, y su identidad se protege. Si la denuncia involucra a quien atiende el canal, se presenta directamente a la Gerencia General; si involucra a la alta dirección, a la Junta de Accionistas.
 
 El incumplimiento de esta política constituye falta grave conforme al Reglamento Interno de Trabajo, sin perjuicio de las acciones legales que correspondan.
 
@@ -77,3 +77,4 @@ Esta política se comunica en la inducción de todo colaborador y se refuerza an
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | |
 | 2.0 | 6 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas de codificación y de forma. | 01/09/2026 |
+| 2.1 | Compromisos; Seguimiento | La denuncia ya no va al jefe inmediato (podía ser el denunciado) sino al canal; vías alternas a la Gerencia General y a la Junta. Pendiente de aprobación del Representante Legal. | 30/11/2026 |
