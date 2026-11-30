@@ -9,3 +9,4 @@ google-api-python-client==2.198.0
 pandas>=2.2,<3.0
 tzdata==2025.2
 openpyxl==3.1.5
+pypdfium2==5.14.0

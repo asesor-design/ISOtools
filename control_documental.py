@@ -987,6 +987,9 @@ def panel_expediente(tabla, fichas):
                          column_config={"Documento": st.column_config.LinkColumn(
                              "Archivo", display_text="Abrir ↗")})
 
+    import originales as og
+    og.visor(docs, f"exp_{cedula}")
+
 
 def panel_dashboard():
     fichas = pe.colaboradores()
@@ -1129,6 +1132,9 @@ def panel_vencimientos(tabla):
             "Documento": st.column_config.LinkColumn("Documento", display_text="Abrir ↗",
                                                      width="small"),
         })
+
+    import originales as og
+    og.visor(vista, "panel")
 
     izq, der = st.columns([1, 4])
     with izq:
