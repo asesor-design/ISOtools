@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-INT-MAT-001
 titulo: Matriz de integración ISO 9001 – BASC, roles y aprobaciones
-version: 0.1
+version: 0.2
 fecha: 
 drive: 
 formato: docx
@@ -121,12 +121,41 @@ Esta tabla debe incorporarse a EST-SGC-DOC-PRO-001, sección 5.3.
 
 | Documento propuesto | Cláusula |
 |---|---|
-| Procedimiento y encuesta de satisfacción del cliente | 9.1.2 |
+| Procedimiento y encuesta de satisfacción del cliente (la encuesta puede ser un formulario de Iristrace al cierre del servicio) | 9.1.2 |
 | Objetivos de calidad y seguridad (dentro del acta de revisión) | 6.2 |
 | Control de equipos de medición (manómetros, multímetros y otros) | 7.1.5 |
 | Control de salidas no conformes y garantía del servicio | 8.7, 8.5.5 |
 | Matriz de comunicación interna y externa | 7.4 |
-| Formatos faltantes: orden de trabajo, informe técnico, acta de entrega y conformidad | 8.5, 8.6 |
+| Orden de trabajo, informe técnico y acta de entrega y conformidad: si ya existen como formularios de Iristrace, **no se crean en Word**; se codifican y se declara a Iristrace como su soporte | 8.5, 8.6 |
+
+## Infraestructura digital y dónde vive cada registro
+
+ISO 9001 (7.1.3 y 7.5) no exige un software certificado: exige que cada registro esté identificado, protegido, disponible y se pueda recuperar durante su tiempo de retención. BASC pide además controlar quién accede y respaldar la información. Por eso cada sistema necesita los mismos controles mínimos.
+
+| Sistema | Para qué se usa | Registros del sistema integrado que guarda | Dueño |
+|---|---|---|---|
+| Iristrace | Checklists, inspecciones y gestión de trabajos en campo | Checklist previo (MIS-OPS-CHK-FOR-001), orden de trabajo, informe técnico y acta de conformidad **(validar cuáles existen)**; encuesta de satisfacción (por crear) | Jefa de Operaciones |
+| ISOtools (Streamlit) | Sistema documental, no conformidades, riesgos, indicadores, personal habilitado | Listado maestro, registro de no conformidades, certificados del personal | Gestión y Control |
+| Otras apps Streamlit (informes de inspección, gestión de datos) **(validar uso actual)** | Apoyo operativo | Por definir | Gestión y Control |
+| Google Drive (carpeta iso y carpetas de certificados) | Originales controlados y archivos de soporte | Documentos aprobados y certificados | Gestión y Control |
+| Sistema contable | Facturación, pagos y estados financieros | Facturas, pagos y cierres mensuales | Contabilidad |
+
+### Controles mínimos para todos los sistemas
+
+1. **Usuarios individuales:** nada de cuentas ni contraseñas compartidas, para saber quién hizo cada cosa.
+2. **Alta y baja de accesos:** al ingreso y el mismo día de la salida de un colaborador o tercero.
+3. **Respaldo fuera de la plataforma:** exportación mensual a una carpeta controlada de la empresa, para no perder registros si se cae el servicio o se cierra la cuenta.
+4. **Cuentas de la empresa, no personales:** las cuentas de administración de cada sistema deben estar a nombre de STARTEC.
+5. **Continuidad de las apps propias:** el código en GitHub de la empresa, con instrucciones de despliegue y una segunda persona que sepa publicarlas.
+
+### Controles que compensan el sistema contable no auditable
+
+1. Cada factura y cada pago lleva el número de la orden de trabajo de Iristrace.
+2. Conciliación mensual entre los trabajos cerrados en Iristrace y lo facturado, revisada y firmada por Gerencia General.
+3. El cierre mensual se exporta (PDF o Excel) y se guarda en una carpeta en la que nadie puede editarlo.
+4. Quien registra en contabilidad no es quien aprueba los pagos (ya vigente en APO-FIN-CTB-MAN-001).
+
+Estos controles deben pasar a EST-SGC-DOC-PRO-001 (registros digitales) y a la futura política de seguridad de la información.
 
 ## Resultado
 
@@ -143,3 +172,4 @@ Con este esquema STARTEC tendría **una política, un manual, una matriz de ries
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 0.1 | — | Borrador inicial para decisión de Gerencia General | 30/11/2026 |
+| 0.2 | Infraestructura digital; Documentos que solo pide ISO | Inventario de sistemas (Iristrace, Streamlit, Drive, contabilidad), controles mínimos y controles compensatorios contables. | 30/11/2026 |

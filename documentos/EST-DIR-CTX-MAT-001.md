@@ -1,7 +1,7 @@
 ---
 codigo: EST-DIR-CTX-MAT-001
 titulo: Análisis de contexto y FODA
-version: 0.2
+version: 0.3
 fecha: 
 drive: 
 formato: docx
@@ -42,7 +42,7 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | N° | Fortaleza | Evidencia |
 |---|---|---|
 | F1 | Sistema documental completo y ordenado: 26 documentos con código, jerarquía política → manual → procedimiento → registro, dueño, versión y cláusula ISO de cada política. | Listado maestro en ISOtools; EST-SGC-DOC-PRO-001 |
-| F2 | Herramienta digital propia (ISOtools) que controla documentos, no conformidades con plazos, riesgos, indicadores y certificados del personal, con recordatorios automáticos por correo. | App ISOtools; APO-THU-CER-INS-001 |
+| F2 | Infraestructura digital ya en uso que cubre el flujo de trabajo: **Iristrace** para checklists, inspecciones y gestión de trabajos en campo (en el celular, con fotos, adjuntos y sin conexión); **apps propias en Streamlit** (ISOtools: documentos, no conformidades, riesgos, indicadores y certificados del personal con recordatorios automáticos); y el **sistema contable** para el orden de facturación y pagos. Pocas empresas de 15 personas tienen este nivel de trazabilidad. | Iristrace; ISOtools; APO-THU-CER-INS-001; sistema contable |
 | F3 | Regla clara de personal habilitado: nadie trabaja con certificados vencidos (médico, alturas, eléctrico, HSE). La matriz de habilitantes por cargo ya existe. | APO-THU-GDR-MAT-001; APO-THU-MAN-001 |
 | F4 | Controles operativos que cortan el error antes de que llegue al cliente o a caja: checklist previo firmado, firma de conformidad del cliente antes de facturar y ningún pago sin orden de trabajo e informe técnico. | MIS-OPS-CHK-FOR-001; MIS-OPS-MAN-001; APO-FIN-CTB-MAN-001 |
 | F5 | Base ética ya escrita: política antisoborno y código de conducta, responsabilidad social y reputación corporativa, que también se aplican a proveedores. Es la base de los requisitos de ética de BASC. | EST-DIR-GOB-POL-001; EST-DIR-RSE-POL-001; EST-DIR-REP-MAN-001 |
@@ -56,7 +56,7 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | N° | Debilidad | Evidencia | Qué riesgo crea |
 |---|---|---|---|
 | D1 | Concentración de funciones en Gestión y Control: coordina el SGC, controla documentos, compras, talento humano, comunicación, reputación y además es auditor interno. | EST-SGC-MAN-001 (tabla de responsabilidades) | Persona clave; sobrecarga; falta de independencia en auditoría y en compras. |
-| D2 | El sistema está escrito pero aún no tiene evidencia de funcionamiento: 8 documentos sin fecha de aprobación, registros citados que todavía no existen (orden de trabajo, informe técnico, acta de entrega), listas de proveedores y de capacitación con filas de ejemplo y acta de revisión por la dirección en blanco. | Listado maestro; APO-COM-EVP-REG-001; APO-THU-CAP-REG-001; EST-DIR-PLA-REG-001 | La auditoría de certificación pide registros reales de un período de operación; sin ellos no se certifica. |
+| D2 | El sistema documental no refleja dónde vive la evidencia real: 8 documentos sin fecha de aprobación; la orden de trabajo, el informe técnico, el acta de entrega y el checklist figuran como formatos que no existen, aunque es probable que ya se generen en Iristrace **(validar qué formularios hay)**; listas de proveedores y de capacitación con filas de ejemplo; acta de revisión por la dirección en blanco. | Listado maestro; APO-COM-EVP-REG-001; APO-THU-CAP-REG-001; EST-DIR-PLA-REG-001 | Si el SGC no dice que el registro está en Iristrace, el auditor no lo encuentra o lo considera fuera de control; y sin registros de un período de operación no se certifica. |
 | D3 | No hay objetivos de calidad definidos ni medición de la satisfacción del cliente (no existe encuesta ni método). | Ningún documento contiene objetivos de calidad (6.2) ni método de 9.1.2 | No conformidad mayor probable en 6.2 y 9.1.2. |
 | D4 | Alcance escrito distinto del real: la Política de Calidad habla de decoración, habilitación, acabados y climatización; el manual de operaciones solo de mantenimiento. El alcance decidido es **mantenimiento y adecuaciones de interiores**, ejecutados según especificación del cliente, y ninguno de los dos documentos lo dice así. La exclusión de 8.3 se sostiene porque STARTEC no diseña, pero debe redactarse con ese argumento. | EST-SGC-POL-001; MIS-OPS-MAN-001; EST-SGC-MAN-001 | Observación en la etapa 1 si el alcance no coincide entre documentos. |
 | D5 | Requisitos ISO aún sin cubrir: calibración de instrumentos de medición (7.1.5), comunicación interna y externa (7.4), conocimientos de la organización (7.1.6), propiedad del cliente (8.5.3), garantía y postventa (8.5.5), control de cambios (6.3 y 8.5.6) y salidas no conformes (8.7). | Búsqueda en los 26 documentos | No conformidades en la auditoría de etapa 1 y 2. |
@@ -65,6 +65,8 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | D8 | El canal de denuncias no es anónimo: es una persona con nombre, correo y teléfono. | EST-DIR-GOB-POL-001; EST-DIR-RSE-POL-001 | Pocas denuncias reales; observación en BASC y en antisoborno. |
 | D10 | Gran parte de la operación la hacen terceros, pero el control de proveedores solo mira calidad y precio: no evalúa seguridad, antecedentes, origen de fondos ni la habilitación del personal del tercero. | APO-COM-EVP-PRO-001; APO-COM-EVP-FOR-001 | La calidad final depende de quien no controlamos (8.4); en BASC los terceros son asociados de negocio y deben evaluarse en seguridad. |
 | D9 | Información crítica en una carpeta de Drive de una cuenta personal y app con una sola contraseña compartida por todos. | README de ISOtools | Pérdida o filtración de información; no hay trazabilidad de quién hizo qué (requisito de seguridad de la información en BASC). |
+| D11 | La información está repartida en varias plataformas (Iristrace, apps Streamlit, Drive, sistema contable) sin un inventario que diga qué guarda cada una, quién la administra, quién tiene acceso y cómo se respalda. Las apps propias dependen de una sola persona que las desarrolla. | Sin documento que lo defina | Registros perdidos o no recuperables (7.5.3); persona clave; observación BASC en seguridad de la información. |
+| D12 | El sistema contable no deja rastro de quién cambió qué ni cuándo. | Dato de Gerencia, 30/11/2026 | ISO no exige un software certificado, pero sí que el registro esté protegido y sea trazable. Para BASC y la prevención de lavado de activos se necesita poder seguir cada pago hasta su orden de trabajo. Se compensa con controles manuales (ver estrategias). |
 
 ## Oportunidades
 
@@ -75,7 +77,7 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | O3 | Licitaciones y concursos privados donde la certificación suma puntaje o es requisito. **(validar)** | Mapear licitaciones del sector y sus requisitos. |
 | O4 | Contratos de mantenimiento preventivo programado: ingreso recurrente y predecible frente a trabajos sueltos. | Ofrecer planes anuales de mantenimiento de climatización y refrigeración. |
 | O5 | Cambio tecnológico en climatización: equipos más eficientes y sustitución gradual de refrigerantes con mayor impacto ambiental generan demanda de recambio, adecuación y técnicos capacitados. | Capacitar técnicos y ofrecer diagnóstico de eficiencia. |
-| O6 | ISOtools puede crecer a orden de trabajo, checklist y encuesta de satisfacción desde el celular. Eso genera los registros que hoy faltan sin papel. | Desarrollar esos módulos en la app. |
+| O6 | Iristrace ya puede generar en campo los registros que el SGC exige (checklist previo, orden de trabajo, informe técnico, acta de conformidad) y además una encuesta breve de satisfacción al cierre de cada servicio. ISOtools puede consolidar los indicadores. | Declarar Iristrace como soporte oficial de esos registros y no rehacerlos en papel o Word. |
 
 ## Amenazas
 
@@ -88,6 +90,7 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | A5 | Dependencia de pocos clientes grandes. **(validar: % de facturación de los 3 principales)** | La pérdida de un cliente afecta la continuidad. |
 | A6 | Rotación y escasez de técnicos certificados. | Servicios sin personal habilitado; costo de formar reemplazos. |
 | A7 | Proveedores y contratistas sin control de calidad, de cumplimiento legal o de origen de fondos. Pesa más porque buena parte del servicio la ejecutan terceros. | Trabajos defectuosos, sanciones solidarias y riesgo de lavado de activos. |
+| A10 | Dependencia de proveedores de software y de servicios en la nube: cambios de precio, fin del servicio, caída o pérdida de la cuenta. | Pérdida de registros que deben conservarse 3 a 5 años. |
 | A9 | Obligaciones legales de prevención de lavado de activos: la ley ecuatoriana incluye la construcción entre los sujetos obligados no financieros. Si la actividad registrada de STARTEC (adecuaciones, habilitación de edificaciones) encaja ahí, debe tener oficial de cumplimiento calificado y reportar a la UAFE. **(validar con el RUC y un abogado)** | Sanciones si la empresa es sujeto obligado y no cumple. |
 | A8 | Pagos tardíos de clientes. | Problemas de liquidez para comprar insumos y pagar a tiempo. |
 
@@ -96,7 +99,9 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | Tipo | Estrategia | Combina |
 |---|---|---|
 | FO | Certificar ISO 9001 y BASC y usarlo como argumento comercial con clientes corporativos y financieros. | F1, F2, F5 + O1, O2, O3 |
-| FO | Ampliar ISOtools a orden de trabajo, checklist y encuesta de satisfacción en el celular. | F2, F4 + O6 |
+| FO | Usar Iristrace como soporte oficial de los registros de campo (checklist, orden de trabajo, informe técnico, acta de conformidad y encuesta de satisfacción) y alimentar con sus datos los indicadores de ISOtools. | F2, F4 + O6 |
+| DA | Crear un inventario de infraestructura digital: qué guarda cada sistema, dueño, accesos individuales y respaldo periódico exportado fuera de cada plataforma. | D9, D11 + A10 |
+| DA | Compensar el sistema contable no auditable: número de orden de trabajo obligatorio en cada factura y pago, conciliación mensual entre Iristrace y contabilidad revisada por Gerencia, y cierre mensual exportado y guardado sin posibilidad de edición. | D12 + A7, A9 |
 | DO | Fijar 4 a 6 objetivos de calidad medibles y una encuesta de satisfacción breve después de cada servicio o cada mes. | D3 + O1, O6 |
 | DO | Operar el sistema al menos 3 meses antes de la auditoría: aprobar documentos, llenar registros reales y hacer la primera auditoría interna y la primera revisión por la dirección. | D2 + O1 |
 | FA | Extender la regla de personal habilitado a la seguridad BASC: verificación de antecedentes, visita domiciliaria al ingreso y actualización periódica. | F3 + A3, A6 |
@@ -111,8 +116,8 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 
 | Punto FODA | Va a | Acción |
 |---|---|---|
-| D1, D2, D3, D5, D6, D10 | EST-SGC-RIE-MAT-001 | Agregar como riesgos del proceso Sistema de Gestión de Calidad. |
-| D7, D8, D9, A3, A7, A9 | EST-SGC-RIE-MAT-001 (nueva sección de seguridad BASC) | Crear la evaluación de riesgos de seguridad de la cadena de suministro. |
+| D1, D2, D3, D5, D6, D10, D11, D12 | EST-SGC-RIE-MAT-001 | Agregar como riesgos del proceso Sistema de Gestión de Calidad. |
+| D7, D8, D9, A3, A7, A9, A10 | EST-SGC-RIE-MAT-001 (nueva sección de seguridad BASC) | Crear la evaluación de riesgos de seguridad de la cadena de suministro. |
 | A2, A6 | EST-SGC-RIE-MAT-001 | Revisar la calificación de los riesgos de ejecución y selección. |
 | O1 a O6 | EST-SGC-RIE-MAT-001 (nueva sección de oportunidades) | Registrar con responsable, acción y fecha. |
 | Estrategias DO y FO | EST-DIR-PLA-REG-001 | Convertirlas en objetivos de calidad con indicador, meta y responsable. |
@@ -127,6 +132,8 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | Clientes principales y % de facturación | Pendiente **(validar)** | Contabilidad |
 | Actividad económica (CIIU) del RUC, para saber si es sujeto obligado UAFE | Pendiente **(validar)** | Contabilidad / abogado |
 | Quejas, reclamos y accidentes de los últimos 12 meses | Pendiente | Jefa de Operaciones |
+| Formularios que hoy existen en Iristrace y desde cuándo se usan | Pendiente **(validar)** | Jefa de Operaciones |
+| Nombre del sistema contable y si permite exportar el cierre mensual | Pendiente | Contabilidad |
 
 ## Registros generados
 
@@ -140,3 +147,4 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 |---|---|---|---|
 | 0.1 | — | Borrador inicial para validación con Gerencia General | 30/11/2026 |
 | 0.2 | Fortalezas, Debilidades, Oportunidades, Amenazas, Estrategias | Datos de Gerencia: personal, terceros, alcance y mercado. Nuevos F9, D10 y A9. | 30/11/2026 |
+| 0.3 | Fortalezas, Debilidades, Oportunidades, Amenazas, Estrategias | Infraestructura digital (Iristrace, Streamlit, sistema contable): F2 y O6 reescritos; nuevos D11, D12 y A10. | 30/11/2026 |
