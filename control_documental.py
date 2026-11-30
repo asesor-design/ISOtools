@@ -1245,6 +1245,61 @@ def titular_riesgo():
     return True
 
 
+def _correo_servicio():
+    try:
+        return str(st.secrets["gcp_service_account"]["client_email"])
+    except Exception:
+        return ""
+
+
+def explicar_error(diag):
+    """Traduce el error de conexión con Google a una causa y pasos concretos."""
+    texto = str(diag.get("error", ""))
+    t = texto.lower()
+    correo = _correo_servicio()
+    hoja = f"https://docs.google.com/spreadsheets/d/{nu.ident('sheet_id', cfg.SHEET_ID)}"
+    carpeta = f"https://drive.google.com/drive/folders/{nu.ident('carpeta_raiz_id', cfg.CARPETA_RAIZ_ID)}"
+    if diag.get("transitorio"):
+        return ("La conexión con Google se cortó un momento",
+                ["Pulse **Reintentar** en la barra lateral.",
+                 "Si sigue igual después de unos minutos, recargue la página."])
+    if "falta el bloque" in t or "gcp_service_account" in t:
+        return ("Falta la credencial de Google en los secretos de la app",
+                ["Abra la app **gestion-de-datos** en share.streamlit.io ▸ **Settings ▸ Secrets** y copie el "
+                 "bloque completo que empieza con `[gcp_service_account]` (todas sus líneas).",
+                 "Abra **ISOtools** ▸ **Settings ▸ Secrets** y péguelo debajo del bloque `[acceso]`, sin borrar este.",
+                 "Pulse **Save changes**. La app se reinicia sola en menos de un minuto.",
+                 "Si no tiene la otra app, descargue una clave nueva (JSON) de la cuenta de servicio en "
+                 "Google Cloud ▸ IAM ▸ Cuentas de servicio, y copie cada campo del JSON al bloque."])
+    if any(k in t for k in ("private key", "deserialize", "pem", "invalid_grant", "no key could be detected",
+                            "invalid jwt", "malformed")):
+        return ("La credencial de Google está mal copiada",
+                ["En **Settings ▸ Secrets**, revise la línea `private_key`: debe ir entre comillas, en una sola "
+                 "línea, empezar con `-----BEGIN PRIVATE KEY-----` y conservar los `\\n` tal como vienen en el JSON.",
+                 "Lo más seguro es volver a copiar el bloque completo desde la app gestion-de-datos.",
+                 "Guarde los cambios y espere a que la app se reinicie."])
+    if any(k in t for k in ("has not been used", "accessnotconfigured", "service_disabled", "is disabled")):
+        return ("La API de Google no está activada en el proyecto",
+                ["En Google Cloud Console, abra el proyecto de la cuenta de servicio.",
+                 "En **APIs y servicios ▸ Biblioteca**, active **Google Drive API** y **Google Sheets API**.",
+                 "Espere un par de minutos y pulse **Reintentar**."])
+    if texto.startswith("Drive") and any(k in t for k in ("404", "notfound", "not found", "403", "insufficient")):
+        return ("La cuenta de la app no tiene acceso a la carpeta de certificados",
+                [f"Abra la [carpeta de certificados]({carpeta}) ▸ **Compartir**.",
+                 f"Agregue `{correo or 'el client_email de la cuenta de servicio'}` como **Editor** "
+                 "(o Administrador de contenido si es una unidad compartida), sin notificar.",
+                 "Pulse **Reintentar** en la barra lateral."])
+    if texto.startswith("Sheets") and any(k in t for k in ("403", "permission", "404", "not found")):
+        return ("La cuenta de la app no tiene acceso a la hoja de control",
+                [f"Abra la [hoja de control]({hoja}) ▸ **Compartir**.",
+                 f"Agregue `{correo or 'el client_email de la cuenta de servicio'}` como **Editor**, sin notificar.",
+                 "Pulse **Reintentar** en la barra lateral."])
+    return ("No se pudo conectar con Google",
+            ["Abra «Detalle técnico del error» aquí abajo y envíe ese texto a quien mantiene la app.",
+             "Mientras tanto, revise que el bloque `[gcp_service_account]` esté en **Settings ▸ Secrets** y que "
+             "la carpeta y la hoja estén compartidas con la cuenta de servicio."])
+
+
 def preparar():
     """
     Arranque común de las páginas de Personal habilitado: estado de la conexión
@@ -1253,10 +1308,12 @@ def preparar():
     """
     diag = barra_lateral()
     if diag["error"]:
-        aviso("error", "Esta sección necesita acceso a Google",
-              "Configura el bloque [gcp_service_account] en los secretos de la app "
-              "(Settings ▸ Secrets) y revisa el detalle en la barra lateral. "
-              "Las secciones del sistema documental funcionan sin esta conexión.")
+        titulo, pasos = explicar_error(diag)
+        aviso("error", titulo, "Las secciones del sistema documental siguen funcionando sin esta conexión.")
+        st.markdown("**Cómo resolverlo**")
+        st.markdown("\n".join(f"{i}. {p}" for i, p in enumerate(pasos, 1)))
+        with st.expander("Detalle técnico del error"):
+            st.code(str(diag["error"])[:800], language=None)
         st.stop()
 
     resultado = migracion_inicial()
