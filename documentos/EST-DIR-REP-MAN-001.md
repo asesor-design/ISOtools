@@ -3,6 +3,9 @@ codigo: EST-DIR-REP-MAN-001
 titulo: Manual de Políticas de Reputación Corporativa
 version: 3.0
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1RdOyF8PwfnIMM7SJttHRiSmJbKjXzztZ
 formato: docx
 dueno: Gestión y Control

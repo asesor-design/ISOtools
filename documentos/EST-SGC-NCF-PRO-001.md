@@ -3,6 +3,9 @@ codigo: EST-SGC-NCF-PRO-001
 titulo: Procedimiento de no conformidades y acciones correctivas
 version: 1.0
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1R4qH7_EQsasZ2OERvXsrPPyewidt4y5e
 formato: docx
 dueno: Gestión y Control
@@ -77,3 +80,9 @@ La no conformidad se cierra formalmente solo tras verificar la eficacia de la ac
 | Código del registro | Nombre del registro | Responsable del archivo | Retención |
 |---|---|---|---|
 | EST-SGC-NCF-REG-001 | Registro de no conformidades y acciones correctivas | Gestión y Control | 5 años |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | |

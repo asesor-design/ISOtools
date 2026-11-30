@@ -3,6 +3,9 @@ codigo: EST-SGC-POL-001
 titulo: Política del Sistema Integrado de Calidad, Control y Seguridad
 version: 3.0
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1xCrQaSRc4q84KsS16325nOSZlDV7HHtS
 formato: docx
 dueno: Representante Legal

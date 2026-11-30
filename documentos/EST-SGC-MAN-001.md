@@ -3,6 +3,9 @@ codigo: EST-SGC-MAN-001
 titulo: Manual del Sistema de Gestión de Calidad
 version: 1.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 12G2Knm69zTNsdO4c_zdVZx_SGWy7yIdf
 formato: docx
 dueno: Gestión y Control

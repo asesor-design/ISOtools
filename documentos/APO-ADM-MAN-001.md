@@ -3,6 +3,9 @@ codigo: APO-ADM-MAN-001
 titulo: Manual de Políticas de Administración
 version: 2.0
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1Oeb-7MfuvcFAsMaZG5zlRPTf0Wkwb6QP
 formato: docx
 dueno: Gestión y Control

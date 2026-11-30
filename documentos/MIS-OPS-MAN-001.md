@@ -3,6 +3,9 @@ codigo: MIS-OPS-MAN-001
 titulo: Manual de Políticas de Operaciones y Servicios
 version: 2.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1NPlFho22l-z0TsOJLdq5DmQ93qOy21iv
 formato: docx
 dueno: Jefa de Operaciones

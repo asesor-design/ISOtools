@@ -3,6 +3,9 @@ codigo: APO-THU-MAN-001
 titulo: Manual de Políticas de Talento Humano
 version: 2.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 15QcHkSGJRLbUQ9_uZqvfzpRe6pHCqu0L
 formato: docx
 dueno: Gestión y Control

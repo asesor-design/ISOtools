@@ -3,6 +3,9 @@ codigo: APO-THU-SEL-PRO-001
 titulo: Procedimiento de reclutamiento, selección e inducción
 version: 2.2
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1M-2i5U2AOtMS3MfdHN1sKM-eJwmd6VWB
 formato: docx
 dueno: Gestión y Control
@@ -81,3 +84,10 @@ Gestión y Control presenta la terna de candidatos finalistas con sus correspond
 | APO-THU-IND-FOR-001 | Acta de inducción general y específica | Gestión y Control | 5 años |
 
 Nota de revisión (30/11/2026): cargo solicitante en lugar de «Jefe de Área» (no existe en el organigrama); verificación de confiabilidad (BASC); contrato de servicios profesionales; puntajes de riesgo ajustados a la escala 1-3-5. Pendiente de aprobación.
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 2.1 | — | Revisión conforme al organigrama vigente | 01/09/2026 |
+| 2.2 | Varias | Cargo solicitante, verificación de confiabilidad, contrato de servicios profesionales y puntajes de riesgo (ver nota de revisión). Pendiente de aprobación. | 30/11/2026 |

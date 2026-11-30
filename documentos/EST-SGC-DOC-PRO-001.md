@@ -1,8 +1,11 @@
 ---
 codigo: EST-SGC-DOC-PRO-001
 titulo: Procedimiento de control de información documentada
-version: 1.2
+version: 1.3
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1MzOCA0hZYhpyYd-irwU5fuNatontwi6i
 formato: docx
 dueno: Gestión y Control
@@ -50,6 +53,14 @@ La versión inicial (1.0) y todo cambio mayor de una política o manual requiere
 
 Un documento sin fecha de aprobación es un borrador: no se aplica ni se audita hasta tenerla.
 
+**Registro de la firma.** Las políticas, manuales, procedimientos, instructivos y matrices se aprueban con la firma de quien corresponde en la copia impresa. Una vez firmada:
+
+1. Se escanea en PDF y se sube a la carpeta iso de Drive, en la subcarpeta del documento, con el nombre `CÓDIGO_vVERSIÓN_firmado.pdf`.
+2. En el encabezado del documento se completan `fecha` (fecha de aprobación), `firma_fecha` (fecha de la firma), `firma_version` (la versión firmada) y `firma_drive` (el ID del PDF en Drive).
+3. ISOtools muestra entonces 🟢 Firmado en el árbol, en la ficha y en el Listado maestro, con el botón «Ver copia firmada».
+
+La firma vale solo para la versión firmada. Si el documento cambia de versión, ISOtools lo marca 🟠 «Firma de versión anterior» hasta que se firme la nueva. Los formatos y registros (⚪) no se firman como documento: se firman cada vez que se llenan.
+
 ### 5.4 Publicación y distribución
 
 Solo existe un repositorio controlado, administrado por Gestión y Control: la carpeta **iso** de Google Drive para los originales aprobados y **ISOtools** para su consulta. Toda copia impresa se considera automáticamente "no controlada" y pierde validez frente a la versión digital vigente.
@@ -85,3 +96,10 @@ Las versiones reemplazadas se retiran de circulación y se archivan por Gestión
 | Código del registro | Nombre del registro | Responsable del archivo | Retención |
 |---|---|---|---|
 | EST-SGC-DOC-REG-001 | Listado maestro de documentos del SGC | Gestión y Control | Permanente |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.2 | 5.3, 5.4, 5.6, 5.7 | Aprobación por tipo de documento, repositorio real y registros en sistemas digitales. | 30/11/2026 |
+| 1.3 | 5.3 | Registro de la firma de los documentos y su indicador en ISOtools. | 30/11/2026 |

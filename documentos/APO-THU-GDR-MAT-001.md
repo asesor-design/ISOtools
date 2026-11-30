@@ -1,8 +1,11 @@
 ---
 codigo: APO-THU-GDR-MAT-001
 titulo: Matriz de documentos habilitantes por cargo
-version: 1.0
+version: 1.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 19s3ckT7zU6fzs_hZJwQ8UbHdHnP4drYz
 formato: xlsx
 dueno: Gestión y Control
@@ -33,3 +36,10 @@ Elaboró: Gestión y Control · Aprobó: Gerencia General.
 | Asistente contable | Sí | No | No | No | Sí | Sí | | Crítico | Sí | Sí |
 | Gestión y Control | Sí | No | No | No | Sí | Sí | | Crítico | Sí | Sí |
 | Terceros / Contratistas de riesgo | Sí | Sí | Sí | Sí | Sí | Sí | Según lo exigido por APO-COM-EVP-PRO-001. | Según su empresa | Lo exige APO-COM-EVP-PRO-001 | No |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | 01/09/2026 |
+| 1.1 | Matriz | Nivel de criticidad, visita domiciliaria y declaración anual por cargo; fila de Asistente contable. Pendiente de aprobación. | 30/11/2026 |

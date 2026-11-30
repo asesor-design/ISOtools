@@ -3,6 +3,9 @@ codigo: APO-THU-CAP-PRO-001
 titulo: Procedimiento de capacitación y formación
 version: 2.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1QkOpSjPCNK7FkgQIjFdq3DRIRKA1KB4j
 formato: docx
 dueno: Gestión y Control
@@ -72,3 +75,9 @@ Gestión y Control coordina las sesiones de capacitación. Durante los eventos s
 | APO-THU-GDR-REG-001 | Control de documentos habilitantes y certificaciones | Gestión y Control | Vigencia + 3 años |
 
 Nota de revisión (01/09/2026): se actualizaron los dueños de control y las referencias de cargo conforme al organigrama vigente.
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 2.1 | — | Revisión conforme al organigrama vigente (ver nota de revisión) | 01/09/2026 |

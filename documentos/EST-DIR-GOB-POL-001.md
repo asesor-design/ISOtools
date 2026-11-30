@@ -3,6 +3,9 @@ codigo: EST-DIR-GOB-POL-001
 titulo: Política Antisoborno y Código de Conducta
 version: 2.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1i-LQmX3lutxCoHW75wlTKs-mShR7-zLH
 formato: docx
 dueno: Representante Legal

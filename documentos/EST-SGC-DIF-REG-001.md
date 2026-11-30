@@ -3,6 +3,9 @@ codigo: EST-SGC-DIF-REG-001
 titulo: Registro de difusión y comprensión de la política
 version: 1.0
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 
 formato: docx
 dueno: Gestión y Control
