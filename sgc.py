@@ -442,7 +442,9 @@ def organigrama_dot(filas: list[dict], resaltar: str = "") -> str:
         extra = f" ({personas})" if personas and personas not in ("—", "1") else ""
         estilo = '"rounded,filled,dashed"' if "designar" in norm(personas) or "cumplimiento" in norm(cargo) else '"rounded,filled"'
         grosor = 3 if cargo == resaltar else 1.2
-        lineas.append(f'"{q(cargo)}" [label=<<b>{q(cargo)}</b>{q(extra)}<br/><font point-size="9">{q(f.get("Función principal", ""))}</font>>, '
+        texto_personas = f"{personas} personas" if str(personas).isdigit() else str(personas)
+        sub = f'<br/><font point-size="9">{q(texto_personas)}</font>' if extra else ""
+        lineas.append(f'"{q(cargo)}" [label=<<b>{q(cargo)}</b>{sub}<br/><font point-size="9">{q(f.get("Función principal", ""))}</font>>, '
                       f'fillcolor="{relleno}", color="{borde}", fontcolor="{borde}", style={estilo}, penwidth={grosor}];')
     for f in filas:
         jefe = f.get("Reporta a", "")

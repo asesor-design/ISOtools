@@ -388,7 +388,7 @@ def documentos() -> None:
         for d, snip in hits:
             with st.container(border=True):
                 st.markdown(f'<span class="mac {d.macro}">{d.codigo}</span> '
-                            f'<a href="documentos?doc={d.codigo}" target="_self"><b>{html.escape(d.titulo)}</b></a>'
+                            f'<a class="doc-link" href="documentos?doc={d.codigo}" target="_self"><b>{html.escape(d.titulo)}</b></a>'
                             f'<br><span class="muted">{html.escape(snip)}</span>', unsafe_allow_html=True)
         return
 
@@ -403,7 +403,7 @@ def documentos() -> None:
                 d = r.docs[code]
                 a, b = st.columns([0.9, 5], vertical_alignment="top")
                 a.markdown(f'<span class="tipo">{d.tipo_nombre}</span>', unsafe_allow_html=True)
-                b.markdown(f'{"&emsp;" * nivel}{"└ " if nivel else ""}<a href="documentos?doc={code}" target="_self">'
+                b.markdown(f'{"&emsp;" * nivel}{"└ " if nivel else ""}<a class="doc-link" href="documentos?doc={code}" target="_self">'
                            f'<b>{html.escape(d.titulo)}</b></a> <span class="mono muted">{code} · v{d.version}</span>'
                            f'<br>{"&emsp;" * nivel}<span class="muted">{html.escape(d.resumen)}</span>',
                            unsafe_allow_html=True)
@@ -691,7 +691,7 @@ def organigrama() -> None:
     r = repo()
     encabezado("Cláusula 5.3 · ISO 9001 y BASC", "Organigrama y funciones transversales",
                "Quién reporta a quién y qué hace cada cargo, además de su función principal, en calidad, "
-               "en control y seguridad y en la infraestructura digital. Todo se lee del Manual del SGC (EST-SGC-MAN-001).",
+               "en control y seguridad y en la infraestructura digital. Todo se lee del Manual del SGC, EST-SGC-MAN-001.",
                ["Elija un cargo: se resalta en el organigrama y abajo aparecen sus funciones transversales.",
                 "La línea punteada marca un rol de control que reporta directo a la Gerencia General.",
                 "Para cambiar el organigrama, edite las tablas «Organigrama» y «Funciones transversales» de EST-SGC-MAN-001.",
