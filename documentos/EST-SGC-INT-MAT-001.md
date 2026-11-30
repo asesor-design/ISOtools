@@ -113,7 +113,7 @@ Esta tabla debe incorporarse a EST-SGC-DOC-PRO-001, sección 5.3.
 | Documento propuesto | Contenido |
 |---|---|
 | Procedimiento de debida diligencia de asociados de negocio | Cómo se verifica a clientes, proveedores y terceros antes de trabajar con ellos y cada cuánto se actualiza. |
-| Formato de visita domiciliaria y verificación de antecedentes | Evidencia de la verificación de cada colaborador. |
+| Matriz de cargos críticos y seguimiento de confiabilidad (**creada: APO-THU-CRI-MAT-001**) | Cargos críticos, controles por nivel, visita domiciliaria, declaración anual y quién verifica a quién. Se sigue en ISOtools. |
 | Procedimiento de seguridad física y control de acceso | Oficina, bodega, herramientas, llaves, uniformes, carnés y visitantes. |
 | Política y procedimiento de seguridad de la información | Usuarios individuales, contraseñas, respaldos, acceso a Drive e ISOtools. |
 | Plan de emergencias y gestión de crisis | Qué hacer ante extorsión, robo, accidente grave o ataque informático. |

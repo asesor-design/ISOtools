@@ -22,13 +22,14 @@ Elaboró: Gestión y Control · Aprobó: Gerencia General.
 
 ## Matriz
 
-| Cargo | Cédula | Médico ocupacional | Riesgo en alturas | Riesgo eléctrico | Inducción HSE | Inducción STARTEC | Otro habilitante |
-|---|---|---|---|---|---|---|---|
-| Gerencia General | Sí | No | No | No | Sí | Sí | |
-| Representante Legal | Sí | No | No | No | No | No | |
-| Jefa de Operaciones | Sí | Sí | Si aplica visita a sitio | Si aplica visita a sitio | Sí | Sí | |
-| Supervisor de campo | Sí | Sí | Sí | Sí | Sí | Sí | |
-| Técnicos de campo | Sí | Sí | Sí | Sí | Sí | Sí | Certificación técnica específica del equipo intervenido (según especialidad). |
-| Contabilidad | Sí | No | No | No | Sí | Sí | |
-| Gestión y Control | Sí | No | No | No | Sí | Sí | |
-| Terceros / Contratistas de riesgo | Sí | Sí | Sí | Sí | Sí | Sí | Según lo exigido por APO-COM-EVP-PRO-001. |
+| Cargo | Cédula | Médico ocupacional | Riesgo en alturas | Riesgo eléctrico | Inducción HSE | Inducción STARTEC | Otro habilitante | Nivel de criticidad | Visita domiciliaria | Declaración anual |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Gerencia General | Sí | No | No | No | Sí | Sí | | Crítico | Sí | Sí |
+| Representante Legal | Sí | No | No | No | No | No | | Crítico (alta dirección) | Sí | Sí |
+| Jefa de Operaciones | Sí | Sí | Si aplica visita a sitio | Si aplica visita a sitio | Sí | Sí | | Crítico | Sí | Sí |
+| Supervisor de campo | Sí | Sí | Sí | Sí | Sí | Sí | | Sensible | Sí | No |
+| Técnicos de campo | Sí | Sí | Sí | Sí | Sí | Sí | Certificación técnica específica del equipo intervenido (según especialidad). | Sensible (Crítico en áreas restringidas) | Sí | Si es crítico |
+| Contabilidad | Sí | No | No | No | Sí | Sí | | Crítico | Sí | Sí |
+| Asistente contable | Sí | No | No | No | Sí | Sí | | Crítico | Sí | Sí |
+| Gestión y Control | Sí | No | No | No | Sí | Sí | | Crítico | Sí | Sí |
+| Terceros / Contratistas de riesgo | Sí | Sí | Sí | Sí | Sí | Sí | Según lo exigido por APO-COM-EVP-PRO-001. | Según su empresa | Lo exige APO-COM-EVP-PRO-001 | No |

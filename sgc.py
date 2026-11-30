@@ -36,7 +36,7 @@ SUBS = {
     "EVP": "Evaluación de proveedores", "COT": "Cotización", "PRE": "Presupuesto",
     "CTB": "Contabilidad y registro", "TES": "Tesorería", "FAD": "Facturación",
     "SEL": "Selección", "IND": "Inducción", "CAP": "Capacitación",
-    "EVD": "Evaluación del desempeño", "CER": "Certificados", "GDR": "Documentos habilitantes",
+    "EVD": "Evaluación del desempeño", "CER": "Certificados", "CRI": "Cargos críticos", "GDR": "Documentos habilitantes",
     "RDO": "Recepción de documentos", "CLA": "Clasificación y archivo",
 }
 TYPES = {

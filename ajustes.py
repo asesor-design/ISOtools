@@ -54,6 +54,9 @@ VIGENCIAS = {
     "Certificado de Riesgos de Trabajo en Caliente y Soldadura": (4, "anios"),
     "Certificado de Riesgos de Trabajo en Obra Gris y Construcción": (4, "anios"),
     "Afiliación IESS": (1, "meses"),      # planilla mensual
+    # Confiabilidad de cargos sensibles y críticos (APO-THU-CRI-MAT-001, BASC)
+    "Visita Domiciliaria": (2, "anios"),
+    "Declaración Anual de Confiabilidad": (1, "anios"),
     "Otros": None,                        # sin vigencia fija: fecha manual
     "Competencias": (1, "anios"),         # tipo heredado
 }
@@ -67,6 +70,8 @@ TIPOS_DOCUMENTO = [
     "Certificado de Riesgos de Trabajo en Caliente y Soldadura",
     "Certificado de Riesgos de Trabajo en Obra Gris y Construcción",
     "Afiliación IESS",
+    "Visita Domiciliaria",
+    "Declaración Anual de Confiabilidad",
     "Otros",
 ]
 
@@ -214,6 +219,8 @@ ABREVIATURAS_TIPO = {
     "Certificado de Riesgos de Trabajo en Caliente y Soldadura": "RT_CALIENTE_SOLDADURA",
     "Certificado de Riesgos de Trabajo en Obra Gris y Construcción": "RT_OBRA_GRIS",
     "Afiliación IESS": "AFILIACION_IESS",
+    "Visita Domiciliaria": "VISITA_DOMICILIARIA",
+    "Declaración Anual de Confiabilidad": "DECLARACION_ANUAL",
     "Competencias": "COMPETENCIAS",
     "Otros": "OTROS",
 }
@@ -236,6 +243,10 @@ CLAVES_TIPO = {
         (["OBRA_GRIS", "OBRAGRIS", "CONSTRUC", "ALBANIL", "CIVIL"], ["RTO", "OG"]),
     "Afiliación IESS":
         (["IESS", "AFILIA", "HISTORIAL_LABORAL", "PLANILLA", "PATRONAL"], ["IESS"]),
+    "Visita Domiciliaria":
+        (["VISITA", "DOMICILI"], ["VD"]),
+    "Declaración Anual de Confiabilidad":
+        (["DECLARACION", "CONFLICTO", "ORIGEN_LICITO", "CONFIABILIDAD"], ["DAC"]),
 }
 
 SIN_TIPO = "⚠ Elegir tipo"
