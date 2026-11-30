@@ -1,7 +1,7 @@
 ---
 codigo: APO-COM-EVP-PRO-001
 titulo: Procedimiento de evaluación y aprobación de proveedores
-version: 1.0
+version: 1.1
 fecha: 
 drive: 1Bvhj7_x16tGMoOYgPeKKNvWGFv_fXAw8
 formato: docx
@@ -24,7 +24,8 @@ Aplica a todo proveedor de materiales o equipos, y a todo contratista o subcontr
 
 ## Responsables
 
-- **Gestión y Control:** ejecuta la evaluación, mantiene la lista de proveedores aprobados y programa las reevaluaciones.
+- **Quien necesita el bien o servicio (normalmente la Jefa de Operaciones):** hace el pedido.
+- **Gestión y Control:** ejecuta la evaluación y, como oficial de cumplimiento, la debida diligencia; mantiene la lista de proveedores aprobados y programa las reevaluaciones.
 - **Jefa de Operaciones:** aporta el criterio técnico para proveedores y contratistas que participan directamente en la ejecución del servicio.
 - **Gerencia General:** aprueba el ingreso de un proveedor nuevo a la lista y cualquier excepción a este procedimiento.
 
@@ -52,7 +53,9 @@ Cada criterio se califica de 1 a 5.
 | 50% a 69% | Ningún criterio crítico en 1 | Aprobado condicional, con plan de subsanación y plazo |
 | < 50% | o algún criterio crítico en 1 | No aprobado |
 
-Criterios críticos: documentación legal y certificaciones de riesgo.
+Criterios críticos: documentación legal, certificaciones de riesgo y debida diligencia.
+
+**Debida diligencia:** existencia legal y RUC activo, consulta del proveedor y de sus representantes en listas restrictivas, referencias verificables, cuenta bancaria a nombre del propio proveedor y aceptación del Código de Conducta. La Gerencia General revisa y firma la debida diligencia antes de aprobar (salvaguarda de EST-SGC-MAN-001, porque quien la prepara también cotiza).
 
 ### 5.3 Aprobación
 

@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-AUD-PRO-001
 titulo: Procedimiento de auditoría interna
-version: 1.0
+version: 1.1
 fecha: 
 drive: 1ISwXN_SalU-apaCezAFnKTsA--GGCgQf
 formato: docx
@@ -26,6 +26,7 @@ Aplica a todos los procesos del SGC: los estratégicos, el proceso misional de o
 
 - **Gestión y Control:** elabora el programa anual de auditoría y ejecuta las auditorías de Operaciones, Compras y Contratación, Talento Humano, Administración y Contabilidad.
 - **Gerencia General:** aprueba el programa anual; audita (o designa a un auditor externo para) el proceso de Gestión y Control, conforme a la regla de independencia de la sección 5.2.
+- **Competencia del auditor:** quien audita acredita formación en auditoría interna ISO 9001 (y en la Norma BASC cuando audita el sistema de control y seguridad); la evidencia se guarda en su expediente.
 - **Dueños de cada proceso:** atienden la auditoría, entregan evidencia objetiva y ejecutan los planes de acción resultantes.
 
 ## Documentos de referencia

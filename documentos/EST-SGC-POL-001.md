@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-POL-001
 titulo: Política de Calidad
-version: 2.0
+version: 2.1
 fecha: 01/09/2026
 drive: 1xCrQaSRc4q84KsS16325nOSZlDV7HHtS
 formato: docx
@@ -16,7 +16,7 @@ resumen: Documento raíz del SGC. Declara el compromiso de la alta dirección co
 
 ## Declaración
 
-STARTEC S.A. es una empresa dedicada a la prestación de servicios de decoración de interiores, habilitación de edificaciones, acabados interiores e instalación y mantenimiento de sistemas de refrigeración y aire acondicionado, para clientes industriales y corporativos en todo el país.
+STARTEC S.A. es una empresa dedicada a la prestación de servicios de mantenimiento preventivo y correctivo de instalaciones y de sistemas de refrigeración y aire acondicionado, y de adecuaciones de interiores (acabados, decoración y habilitación de espacios), ejecutados según las especificaciones técnicas del cliente, para clientes industriales y corporativos en todo el país.
 
 Nuestros servicios son críticos para la continuidad operativa de quienes nos contratan. Por eso asumimos la calidad no como un atributo del resultado final, sino como una condición de cada intervención: la planificación, la competencia de quien ejecuta, la trazabilidad de lo realizado y la respuesta ante una desviación.
 
@@ -79,3 +79,4 @@ Esta política se comunica a todo el personal durante la inducción y en las jor
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | |
 | 2.0 | 6 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas de codificación y de forma detectadas en el análisis de brechas. | 01/09/2026 |
+| 2.1 | Declaración | Alcance unificado: mantenimiento y adecuaciones de interiores según especificación del cliente, igual que en el Manual del SGC. Pendiente de aprobación del Representante Legal. | 30/11/2026 |

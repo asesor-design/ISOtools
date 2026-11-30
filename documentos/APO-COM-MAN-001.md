@@ -1,7 +1,7 @@
 ---
 codigo: APO-COM-MAN-001
 titulo: Manual de Políticas de Compras y Contratación
-version: 2.0
+version: 2.1
 fecha: 01/09/2026
 drive: 1pvd1OuwfkDbMtAusx8x0chYcvkpjToOA
 formato: docx
@@ -59,8 +59,8 @@ Anual, o antes si cambian las condiciones del mercado de proveedores o la estruc
 
 | Cláusula | Objetivo |
 |---|---|
-| 8.2.2 | Revisar y confirmar los requisitos del cliente antes de elaborar la cotización. |
-| 8.3 | Evaluar la viabilidad técnica y económica de los proyectos a cotizar. |
+| 8.2.2 / 8.2.3 | Determinar, revisar y confirmar los requisitos del cliente antes de elaborar la cotización. |
+| 8.2.3 | Evaluar la viabilidad técnica y económica de los proyectos a cotizar. |
 | 8.4 | Verificar y seleccionar proveedores aprobados para la elaboración de presupuestos. |
 | 5.1.1 / 8.2.2 | Asegurar que los presupuestos cuenten con aprobación gerencial antes de su envío al cliente. |
 | 7.5 | Mantener registros completos, actualizados y controlados del proceso. |
@@ -71,8 +71,8 @@ Anual, o antes si cambian las condiciones del mercado de proveedores o la estruc
 | N° | Responsable | Política | Cláusula |
 |---|---|---|---|
 | 1 | Gerencia General | Aprobar los presupuestos elaborados, asegurando su alineación con los objetivos estratégicos y financieros de STARTEC S.A. Ningún presupuesto se envía al cliente sin esta aprobación. | 5.1.1 / 8.2.2 |
-| 2 | Gestión y Control | Asegurar que todas las cotizaciones se elaboren sobre requisitos del cliente verificados, análisis técnico y control de costos. | 8.2.2 / 8.3 |
-| 3 | Jefa de Operaciones | Evaluar la viabilidad técnica de los proyectos antes de su cotización y dejar constancia documentada de esa evaluación. | 8.3 |
+| 2 | Gestión y Control | Asegurar que todas las cotizaciones se elaboren sobre requisitos del cliente verificados, análisis técnico y control de costos. | 8.2.2 / 8.2.3 |
+| 3 | Jefa de Operaciones | Evaluar la viabilidad técnica de los proyectos antes de su cotización y dejar constancia documentada de esa evaluación. | 8.2.3 |
 | 4 | Gestión y Control | Verificar y negociar únicamente con proveedores aprobados para la estimación de costos. | 8.4 |
 | 5 | Gestión y Control | Mantener registros completos, actualizados y controlados del proceso de cotización, incluidas las versiones enviadas al cliente. | 7.5 |
 | 6 | Gerencia General | Identificar y gestionar los riesgos y oportunidades asociados al proceso de cotizaciones y contratación. | 6.1 |
@@ -100,3 +100,4 @@ El incumplimiento de estas políticas se trata como no conformidad y se gestiona
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | |
 | 2.0 | 1, 5, 10 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas. | 01/09/2026 |
+| 2.1 | Objetivos; Políticas 2 y 3 | Cláusula 8.3 (diseño y desarrollo, excluida del SGC) reemplazada por 8.2.3 (revisión de los requisitos). Pendiente de aprobación. | 30/11/2026 |

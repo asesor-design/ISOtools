@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-DOC-PRO-001
 titulo: Procedimiento de control de información documentada
-version: 1.1
+version: 1.2
 fecha: 
 drive: 1MzOCA0hZYhpyYd-irwU5fuNatontwi6i
 formato: docx
@@ -46,21 +46,27 @@ El dueño del proceso, con el apoyo de Gestión y Control, redacta el documento.
 
 ### 5.3 Aprobación
 
-La versión inicial (1.0) y todo cambio mayor de una política o manual requiere la aprobación del Representante Legal, con revisión previa de la Gerencia General. Los procedimientos e instructivos pueden aprobarse con la firma de la Gerencia General.
+La versión inicial (1.0) y todo cambio mayor de una política o manual requiere la aprobación del Representante Legal, con revisión previa de la Gerencia General. Los procedimientos, instructivos y matrices los aprueba la Gerencia General; los formatos y registros, el dueño del proceso. Los documentos de ética, selección, proveedores, clientes, denuncias y seguridad llevan además el visto bueno del oficial de cumplimiento (matriz completa en EST-SGC-INT-MAT-001).
+
+Un documento sin fecha de aprobación es un borrador: no se aplica ni se audita hasta tenerla.
 
 ### 5.4 Publicación y distribución
 
-Solo existe un repositorio controlado, administrado por Gestión y Control. Toda copia impresa se considera automáticamente "no controlada" y pierde validez frente a la versión digital vigente.
+Solo existe un repositorio controlado, administrado por Gestión y Control: la carpeta **iso** de Google Drive para los originales aprobados y **ISOtools** para su consulta. Toda copia impresa se considera automáticamente "no controlada" y pierde validez frente a la versión digital vigente.
 
 ### 5.5 Control de cambios
 
-Toda modificación se registra en la bitácora de cambios del propio documento (sección 2 de cada política o manual) antes de publicar la nueva versión, indicando sección modificada, descripción del cambio y fecha.
+Toda modificación se registra en la sección «Bitácora de cambios» del propio documento antes de publicar la nueva versión, indicando sección modificada, descripción del cambio y fecha.
 
 ### 5.6 Revisión periódica
 
 Las políticas y manuales (tipo POL/MAN) declaran su propia frecuencia en la sección "Frecuencia de revisión" de cada documento. Los procedimientos, instructivos, matrices, registros y formatos (tipo PRO/INS/MAT/REG/FOR) no incluyen esa sección: se revisan por defecto cada 2 años, o antes si cambia el proceso que documentan, la normativa aplicable, la estructura organizacional, o los resultados de una auditoría interna lo justifican.
 
-### 5.7 Disposición de versiones obsoletas
+### 5.7 Registros en sistemas digitales
+
+Los registros que se generan en sistemas (Iristrace, ISOtools, Google Drive, sistema contable) se controlan igual que los demás: cada registro declara su sistema de soporte, y cada sistema tiene dueño, usuarios individuales y respaldo mensual fuera de la plataforma, según EST-SGC-INT-MAT-001.
+
+### 5.8 Disposición de versiones obsoletas
 
 Las versiones reemplazadas se retiran de circulación y se archivan por Gestión y Control marcadas como "DOCUMENTO OBSOLETO – SOLO REFERENCIA HISTÓRICA".
 

@@ -1,7 +1,7 @@
 ---
 codigo: APO-COM-EVP-FOR-001
 titulo: Formato de evaluación de proveedor
-version: 1.0
+version: 1.1
 fecha: 
 drive: 1r9jACgwekMN8bF9rCTuX87AV0Xhu6oIq
 formato: docx
@@ -38,6 +38,7 @@ Registrar la evaluación de un proveedor, contratista o subcontratista conforme 
 | Capacidad técnica y financiera | Capacidad para el volumen y la complejidad requeridos. | | |
 | Certificaciones de personal (crítico si aplica) | Solo para trabajos de riesgo: certificaciones vigentes conforme a APO-THU-GDR-MAT-001. | | |
 | Código de Conducta | Aceptación expresa de EST-DIR-GOB-POL-001. | | |
+| Debida diligencia (crítico) | RUC activo, consulta en listas restrictivas del proveedor y sus representantes, cuenta bancaria a nombre del proveedor. | | |
 
 ## Resultado
 
@@ -50,4 +51,4 @@ Registrar la evaluación de un proveedor, contratista o subcontratista conforme 
 
 ## Aprobación
 
-Firmas: Gestión y Control (evaluó) · Gerencia General (aprueba).
+Firmas: Gestión y Control (evaluó y preparó la debida diligencia) · Gerencia General (revisó la debida diligencia y aprueba).

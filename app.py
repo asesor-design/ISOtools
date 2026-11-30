@@ -30,8 +30,22 @@ st.markdown("""
            color:#2F6DAA; margin-bottom:-6px; }
 .muted { color:#66717C; font-size:.92em; }
 .mono, a.code, span.code-miss { font-family:'IBM Plex Mono',ui-monospace,monospace; font-size:.88em; }
-a.code { text-decoration:none; border-bottom:1px solid currentColor; white-space:nowrap; color:#2F6DAA; }
-span.code-miss { border-bottom:1px dotted #9AA3AC; color:#77818B; white-space:nowrap; }
+/* Enlaces sin subrayado: se reconocen por el color y se subrayan solo al pasar el cursor */
+[data-testid="stMarkdownContainer"] a, [data-testid="stMarkdownContainer"] a:visited {
+  text-decoration:none !important; color:#2F6DAA; }
+[data-testid="stMarkdownContainer"] a:hover { text-decoration:underline !important; text-underline-offset:3px; }
+a.code { text-decoration:none !important; white-space:nowrap; color:#2F6DAA !important; background:#EEF3F8;
+         padding:1px 6px; border-radius:4px; }
+a.code:hover { background:#DCE7F2; text-decoration:none !important; }
+span.code-miss { color:#77818B; white-space:nowrap; background:#F1F2F4; padding:1px 6px; border-radius:4px; }
+/* Campos de texto visibles sobre el fondo gris */
+[data-testid="stTextInputRootElement"], [data-testid="stTextAreaRootElement"], [data-testid="stNumberInputContainer"],
+[data-testid="stDateInput"] [data-baseweb="input"], [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+[data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+  background:#FFFFFF !important; border:1px solid #CDD3D9 !important; border-radius:6px !important; }
+[data-testid="stTextInputRootElement"] input, [data-testid="stTextAreaRootElement"] textarea { background:#FFFFFF !important; }
+[data-testid="stTextInputRootElement"]:focus-within, [data-testid="stTextAreaRootElement"]:focus-within,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div:focus-within { border-color:#2F6DAA !important; }
 .mac { display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; padding:1px 7px; border-radius:3px; border:1px solid; }
 .mac.EST { color:#3C3489; background:#EEEDFE; border-color:#AFA9EC; }
 .mac.MIS { color:#0F6E56; background:#E1F5EE; border-color:#5DCAA5; }
@@ -39,8 +53,13 @@ span.code-miss { border-bottom:1px dotted #9AA3AC; color:#77818B; white-space:no
 .tipo { display:inline-block; font-size:10px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
         color:#66717C; border:1px solid #CED4DA; padding:0 5px; border-radius:2px; background:#FFFFFF; }
 .arbol { font-size:13.5px; line-height:2.0; }
-.arbol a { color:#25292D; text-decoration:none; } .arbol a:hover { color:#E8820C; }
-.raiz { display:block; background:#25292D; border-left:5px solid #E8820C; padding:14px 20px; margin:6px 0 14px; text-decoration:none; }
+.arbol a { color:#25292D !important; text-decoration:none !important; } .arbol a:hover { color:#E8820C !important; }
+[data-testid="stMarkdownContainer"] a.raiz, a.raiz:hover { display:block; background:#25292D; border-left:5px solid #E8820C;
+  padding:14px 20px; margin:6px 0 14px; text-decoration:none !important; }
+a.raiz:hover { background:#30363C; }
+a.raiz * { text-decoration:none !important; }
+[data-testid="stMarkdownContainer"] a.doc-link { color:#25292D !important; }
+[data-testid="stMarkdownContainer"] a.doc-link:hover { color:#E8820C !important; text-decoration:none !important; }
 .raiz span { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#E8820C; letter-spacing:.08em; }
 .raiz b { display:block; color:#FFFFFF; font-family:'Archivo',sans-serif; font-size:19px; margin:2px 0; }
 .raiz small { color:#C9CED3; }
@@ -106,6 +125,8 @@ ol.guia { margin:0; padding-left:20px; } ol.guia li { margin:4px 0; font-size:14
 [data-testid="stExpander"] details { background:#FFFFFF; }
 </style>""", unsafe_allow_html=True)
 
+acceso.restaurar_sesion()   # antes de la navegación: con sesión recordada el menú aparece de una vez
+
 P = pg.P
 P.update({
     "inicio": st.Page(pg.inicio, title="Inicio", icon=":material/home:", default=True),
@@ -116,6 +137,7 @@ P.update({
     "riesgos": st.Page(pg.riesgos, title="Riesgos", icon=":material/warning:", url_path="riesgos"),
     "indicadores": st.Page(pg.indicadores, title="Indicadores y revisión", icon=":material/monitoring:", url_path="indicadores"),
     "nc": st.Page(pm.no_conformidades, title="No conformidades", icon=":material/report:", url_path="no-conformidades"),
+    "organigrama": st.Page(pg.organigrama, title="Organigrama", icon=":material/account_tree:", url_path="organigrama"),
     "cargo": st.Page(pg.mi_cargo, title="Mi cargo", icon=":material/badge:", url_path="mi-cargo"),
     "hab_control": st.Page(cd.pagina_control, title="Panel de control", icon=":material/verified_user:", url_path="personal"),
     "hab_cargar": st.Page(cd.pagina_documentos, title="Cargar certificados", icon=":material/upload_file:", url_path="cargar"),
@@ -129,7 +151,7 @@ P.update({
 nav = st.navigation({
     "": [P["inicio"]],
     "Sistema documental": [P["documentos"], P["listado"], P["registros"], P["codigos"]],
-    "Gestión": [P["nc"], P["riesgos"], P["indicadores"], P["cargo"]],
+    "Gestión": [P["nc"], P["riesgos"], P["indicadores"], P["organigrama"], P["cargo"]],
     "Personal habilitado": [P["hab_control"], P["hab_cargar"], P["hab_equipo"]],
     "Aprende": [P["iso"], P["glosario"], P["prueba"]],
     "Soporte": [P["ayuda"]],
@@ -152,7 +174,7 @@ SECCIONES = {
     "Personal habilitado": (["hab_control", "hab_cargar", "hab_equipo"],
                             "Gestión de Talento Humano · APO-THU-CER-INS-001", "Personal habilitado",
                             "Certificados y documentos habilitantes de los colaboradores"),
-    "Gestión": (["nc", "riesgos", "indicadores", "cargo"], "Sistema de Gestión de Calidad · ISO 9001:2015",
+    "Gestión": (["nc", "riesgos", "indicadores", "organigrama", "cargo"], "Sistema de Gestión de Calidad · ISO 9001:2015",
                 "Gestión del SGC", "No conformidades, riesgos, indicadores y responsabilidades"),
     "Aprende": (["iso", "glosario", "prueba"], "Formación · ISO 9001:2015", "Aprende el SGC",
                 "La norma explicada con los documentos de STARTEC"),

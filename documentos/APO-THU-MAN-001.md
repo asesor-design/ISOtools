@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-MAN-001
 titulo: Manual de Políticas de Talento Humano
-version: 2.0
+version: 2.1
 fecha: 01/09/2026
 drive: 15QcHkSGJRLbUQ9_uZqvfzpRe6pHCqu0L
 formato: docx
@@ -50,8 +50,10 @@ Anual, o antes si cambia la legislación laboral aplicable o la estructura organ
 | Código | Documento | Relación |
 |---|---|---|
 | EST-SGC-POL-001 | Política de Calidad | Documento superior |
-| APO-THU-SEL-PRO-001 | Procedimiento de selección y contratación | Desarrolla |
-| APO-THU-CAP-PLA-001 | Plan anual de capacitación | Deriva |
+| APO-THU-SEL-PRO-001 | Procedimiento de reclutamiento, selección e inducción | Desarrolla |
+| APO-THU-CAP-PRO-001 | Procedimiento de capacitación y formación | Desarrolla |
+| APO-THU-CAP-REG-001 | Registro de asistencia y plan de capacitación | Deriva |
+| APO-THU-CRI-MAT-001 | Matriz de cargos críticos y seguimiento de confiabilidad | Deriva |
 | APO-THU-GDR-MAT-001 | Matriz de documentos habilitantes por cargo | Deriva |
 | EST-DIR-GOB-POL-001 | Política Antisoborno y Código de Conducta | Invoca |
 | EST-SGC-RIE-MAT-001 | Matriz de riesgos y oportunidades | Fuente de riesgos |
@@ -102,3 +104,4 @@ El incumplimiento de estas políticas se trata como no conformidad y se gestiona
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | |
 | 2.0 | 5, 10 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas. | 01/09/2026 |
+| 2.1 | Documentos relacionados | Código inexistente APO-THU-CAP-PLA-001 corregido; se agregan el procedimiento de capacitación y la matriz de cargos críticos. Pendiente de aprobación. | 30/11/2026 |
