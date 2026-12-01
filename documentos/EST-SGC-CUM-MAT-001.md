@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-CUM-MAT-001
 titulo: Matriz de cumplimiento ISO 9001 y BASC
-version: 1.1
+version: 2.0
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -32,23 +32,23 @@ Para certificar, cada fila debe estar en ✅ **y** tener registros reales del pe
 | Cláusula | Qué pide, en pocas palabras | Documento de STARTEC | Estado |
 |---|---|---|---|
 | 4.1 | Conocer los factores internos y externos que afectan a la empresa | EST-DIR-CTX-MAT-001 | ✅ |
-| 4.2 | Saber quiénes son las partes interesadas y qué esperan | EST-DIR-CTX-MAT-001 (falta la tabla de partes interesadas y sus requisitos) | 🟡 |
+| 4.2 | Saber quiénes son las partes interesadas y qué esperan | EST-SGC-MAN-001 (partes interesadas), EST-DIR-CTX-MAT-001 | ✅ |
 | 4.3 | Definir el alcance del sistema y justificar exclusiones | EST-SGC-MAN-001 | ✅ |
 | 4.4 | Definir los procesos y cómo se relacionan | EST-SGC-MAN-001 | ✅ |
 | 5.1 | La alta dirección lidera el sistema y se enfoca en el cliente | EST-SGC-POL-001, EST-DIR-PLA-REG-001 (evidencia: actas y revisiones) | ✅ |
 | 5.2 | Política de calidad escrita, comunicada y entendida | EST-SGC-POL-001, EST-SGC-DIF-REG-001 | ✅ |
 | 5.3 | Roles, responsabilidades y autoridades asignados | EST-SGC-MAN-001, EST-SGC-INT-REG-001 | ✅ |
-| 6.1 | Identificar riesgos y oportunidades y actuar sobre ellos | EST-SGC-RIE-MAT-001 (falta la sección de oportunidades) | 🟡 |
-| 6.2 | Objetivos de calidad medibles, con plan para lograrlos | EST-DIR-PLA-REG-001 (se fijan en la primera revisión por la dirección) | 🔴 |
-| 6.3 | Planificar los cambios del sistema | Ninguno | 🔴 |
+| 6.1 | Identificar riesgos y oportunidades y actuar sobre ellos | EST-SGC-RIE-MAT-001 (riesgos y oportunidades), EST-DIR-EME-PRO-001 | ✅ |
+| 6.2 | Objetivos de calidad medibles, con plan para lograrlos | EST-SGC-OBJ-MAT-001 (propuesta para aprobar en la revisión por la dirección) | ✅ |
+| 6.3 | Planificar los cambios del sistema | EST-SGC-MAN-001 (planificación de los cambios), EST-SGC-IMP-MAT-001 | ✅ |
 | 7.1.1 – 7.1.2 | Recursos y personas suficientes | EST-SGC-MAN-001, APO-THU-MAN-001 | ✅ |
-| 7.1.3 | Infraestructura: equipos, herramientas, sistemas | EST-SGC-INT-MAT-001 (falta el mantenimiento de herramientas y equipos propios) | 🟡 |
+| 7.1.3 | Infraestructura: equipos, herramientas, sistemas | MIS-OPS-EQM-PRO-001, EST-SGC-INT-MAT-001, APO-ADM-SIN-PRO-001 | ✅ |
 | 7.1.4 | Ambiente adecuado para trabajar | MIS-OPS-CHK-FOR-001 (condiciones del área) | ✅ |
-| 7.1.5 | Equipos de medición calibrados o verificados | Ninguno (manómetros, multímetros y otros) | 🔴 |
-| 7.1.6 | Conservar el conocimiento de la empresa | MIS-OPS-IRI-INS-001 (informes técnicos), APO-THU-CAP-PRO-001 | 🟡 |
+| 7.1.5 | Equipos de medición calibrados o verificados | MIS-OPS-EQM-PRO-001 | ✅ |
+| 7.1.6 | Conservar el conocimiento de la empresa | EST-SGC-MAN-001 (conocimientos de la organización), MIS-OPS-IRI-INS-001 | ✅ |
 | 7.2 | Personal competente, con evidencia | APO-THU-SEL-PRO-001, APO-THU-CAP-PRO-001, APO-THU-EVD-PRO-001, APO-THU-GDR-MAT-001, APO-THU-CER-INS-001 | ✅ |
 | 7.3 | Todos conocen la política, los objetivos y su aporte | EST-SGC-DIF-REG-001, APO-THU-CAP-PRO-001 | ✅ |
-| 7.4 | Qué se comunica, a quién, cuándo y cómo | Ninguno (matriz de comunicación) | 🔴 |
+| 7.4 | Qué se comunica, a quién, cuándo y cómo | EST-SGC-CMI-MAT-001 | ✅ |
 | 7.5 | Control de documentos y registros | EST-SGC-DOC-PRO-001 | ✅ |
 | 8.1 | Planificar y controlar la operación | MIS-OPS-MAN-001, MIS-OPS-EJE-PRO-001 | ✅ |
 | 8.2 | Requisitos del cliente: comunicación, determinación y revisión antes de aceptar | APO-COM-MAN-001, MIS-OPS-IRI-INS-001 | ✅ |
@@ -56,19 +56,19 @@ Para certificar, cada fila debe estar en ✅ **y** tener registros reales del pe
 | 8.4 | Control de proveedores y servicios externos (incluye terceros que ejecutan) | APO-COM-EVP-PRO-001, APO-COM-EVP-FOR-001 | ✅ |
 | 8.5.1 | Ejecutar el servicio en condiciones controladas | MIS-OPS-EJE-PRO-001, MIS-OPS-CHK-FOR-001, MIS-OPS-IRI-INS-001 | ✅ |
 | 8.5.2 | Identificación y trazabilidad | Número de orden de trabajo de Iristrace (MIS-OPS-IRI-INS-001) | ✅ |
-| 8.5.3 | Cuidar la propiedad del cliente | Ninguno (equipos, llaves, información y áreas del cliente) | 🔴 |
-| 8.5.4 | Preservación de materiales y repuestos | Ninguno específico | 🟡 |
-| 8.5.5 | Actividades posteriores a la entrega: garantía | Ninguno | 🔴 |
-| 8.5.6 | Control de cambios en el servicio | Ninguno (cambios de alcance pedidos por el cliente) | 🔴 |
+| 8.5.3 | Cuidar la propiedad del cliente | MIS-OPS-SNC-PRO-001 | ✅ |
+| 8.5.4 | Preservación de materiales y repuestos | MIS-OPS-SNC-PRO-001 | ✅ |
+| 8.5.5 | Actividades posteriores a la entrega: garantía | MIS-OPS-SNC-PRO-001 | ✅ |
+| 8.5.6 | Control de cambios en el servicio | MIS-OPS-SNC-PRO-001 | ✅ |
 | 8.6 | Liberar el servicio solo cuando está conforme | MIS-OPS-ENT-FOR-001 en Iristrace (conformidad antes de facturar) | ✅ |
-| 8.7 | Controlar el trabajo que salió mal | EST-SGC-NCF-PRO-001 (falta qué se hace con el trabajo mismo: rehacer, conceder, informar al cliente) | 🟡 |
+| 8.7 | Controlar el trabajo que salió mal | MIS-OPS-SNC-PRO-001, EST-SGC-NCF-PRO-001 | ✅ |
 | 9.1.1 | Seguimiento y medición | Indicadores de cada documento; ISOtools | ✅ |
 | 9.1.2 | Satisfacción del cliente | MIS-OPS-SAT-FOR-001, MIS-OPS-IRI-INS-001 | ✅ |
 | 9.1.3 | Analizar los datos | EST-DIR-PLA-REG-001 | ✅ |
 | 9.2 | Auditoría interna | EST-SGC-AUD-PRO-001 | ✅ |
 | 9.3 | Revisión por la dirección | EST-DIR-PLA-REG-001 | ✅ |
 | 10.1 – 10.3 | No conformidades, acción correctiva y mejora continua | EST-SGC-NCF-PRO-001 | ✅ |
-| Transversal | Requisitos legales y reglamentarios aplicables, identificados y al día | Ninguno (matriz de requisitos legales) | 🔴 |
+| Transversal | Requisitos legales y reglamentarios aplicables, identificados y al día | EST-SGC-LEG-MAT-001 (falta la confirmación de un abogado y las evidencias) | 🟡 |
 
 ## Norma y Estándares BASC V6-2022
 
@@ -78,34 +78,36 @@ Organizado por tema. El texto oficial y su numeración los entrega el capítulo 
 |---|---|---|---|
 | Contexto y alcance | Entender el entorno de seguridad y definir el alcance del sistema | EST-DIR-CTX-MAT-001, EST-SGC-MAN-001 | ✅ |
 | Liderazgo y política | Política de control y seguridad firmada por la alta dirección | EST-SGC-POL-001 | ✅ |
-| Objetivos | Objetivos de seguridad medibles | EST-DIR-PLA-REG-001 (por fijar) | 🔴 |
+| Objetivos | Objetivos de seguridad medibles | EST-SGC-OBJ-MAT-001 | ✅ |
 | Responsabilidad y autoridad | Responsable del sistema y roles asignados por escrito | EST-SGC-INT-MAT-001, EST-SGC-INT-REG-001 | ✅ |
-| Gestión de riesgos de seguridad | Evaluar los riesgos de actividades ilícitas en la cadena de suministro y tratarlos | EST-SGC-RIE-MAT-001 (falta la sección de seguridad) | 🔴 |
-| Requisitos legales | Identificar y cumplir las leyes aplicables | Ninguno (matriz de requisitos legales) | 🔴 |
-| Asociados de negocio | Conocer y evaluar a clientes, proveedores y contratistas | APO-COM-EVP-PRO-001 (proveedores sí; falta clientes) | 🟡 |
+| Gestión de riesgos de seguridad | Evaluar los riesgos de actividades ilícitas en la cadena de suministro y tratarlos | EST-SGC-RIE-MAT-001 (seguridad de la cadena de suministro) | ✅ |
+| Requisitos legales | Identificar y cumplir las leyes aplicables | EST-SGC-LEG-MAT-001 (falta la confirmación de un abogado y las evidencias) | 🟡 |
+| Asociados de negocio | Conocer y evaluar a clientes, proveedores y contratistas | APO-COM-EVP-PRO-001, EST-DIR-PAI-PRO-001 | ✅ |
 | Seguridad del personal | Verificar la confiabilidad al ingreso y periódicamente; cargos críticos | APO-THU-CRI-MAT-001, APO-THU-CRI-FOR-001, APO-THU-CRI-FOR-002, APO-THU-CRI-FOR-003, APO-THU-SEL-PRO-001 | ✅ |
-| Seguridad física y control de acceso | Proteger oficina, bodega, herramientas, llaves; controlar visitantes e identificación | Ninguno | 🔴 |
-| Seguridad de la información | Usuarios individuales, contraseñas, respaldos, confidencialidad | EST-SGC-INT-MAT-001 (controles), APO-ADM-MAN-001 (falta la política propia) | 🟡 |
-| Prevención de lavado de activos, soborno y corrupción | Políticas y controles para que la empresa no sea usada para delitos | EST-DIR-GOB-POL-001, EST-SGC-POL-001 (falta el procedimiento de prevención de lavado de activos) | 🟡 |
-| Reporte de actividades sospechosas e incidentes | Canal y procedimiento para reportar e investigar | EST-DIR-GOB-POL-001 (canal); falta el procedimiento | 🟡 |
-| Capacitación y concientización | Formar al personal en amenazas, ética y su rol en la seguridad | EST-SGC-DIF-REG-001, APO-THU-CAP-PRO-001 (falta el tema BASC en el plan anual) | 🟡 |
-| Emergencias y crisis | Prepararse para extorsión, robo, accidente grave o ataque informático | Ninguno | 🔴 |
+| Seguridad física y control de acceso | Proteger oficina, bodega, herramientas, llaves; controlar visitantes e identificación | APO-ADM-SEG-PRO-001 | ✅ |
+| Seguridad de la información | Usuarios individuales, contraseñas, respaldos, confidencialidad | APO-ADM-SIN-PRO-001, EST-SGC-INT-MAT-001 | ✅ |
+| Prevención de lavado de activos, soborno y corrupción | Políticas y controles para que la empresa no sea usada para delitos | EST-DIR-GOB-POL-001, EST-DIR-PAI-PRO-001 | ✅ |
+| Reporte de actividades sospechosas e incidentes | Canal y procedimiento para reportar e investigar | EST-DIR-GOB-POL-001, EST-DIR-PAI-PRO-001 | ✅ |
+| Capacitación y concientización | Formar al personal en amenazas, ética y su rol en la seguridad | APO-THU-CAP-PRO-001 (temas obligatorios BASC), EST-SGC-DIF-REG-001 | ✅ |
+| Emergencias y crisis | Prepararse para extorsión, robo, accidente grave o ataque informático | EST-DIR-EME-PRO-001 | ✅ |
 | Documentos y registros | Control de la información documentada | EST-SGC-DOC-PRO-001 | ✅ |
 | Auditoría, revisión y mejora | Auditoría interna, revisión por la dirección, acciones correctivas | EST-SGC-AUD-PRO-001, EST-DIR-PLA-REG-001, EST-SGC-NCF-PRO-001 | ✅ |
 | Seguridad de la carga y del comercio exterior | Controles sobre contenedores, carga y despacho | No aplica a un servicio de mantenimiento y adecuaciones (confirmar con el capítulo) | ⚪ |
 
 ## Resumen
 
-| Norma | ✅ Cubierto | 🟡 Parcial | 🔴 Falta | ⚪ No aplica |
+| Norma | ✅ Documentado | 🟡 Parcial | 🔴 Falta | ⚪ No aplica |
 |---|---|---|---|---|
-| ISO 9001:2015 (38 filas) | 23 | 6 | 8 | 1 |
-| BASC V6-2022 (17 temas) | 6 | 5 | 5 | 1 |
+| ISO 9001:2015 (38 filas) | 36 | 1 | 0 | 1 |
+| BASC V6-2022 (17 temas) | 15 | 1 | 0 | 1 |
+
+**Documentado no es certificado.** Todos los requisitos tienen ya un documento, pero ninguno está aprobado ni firmado, y el sistema aún no tiene registros de operación. Eso es lo que falta (ver la sección siguiente).
 
 ## Documentos compartidos entre ISO 9001 y BASC
 
 Un mismo documento sirve a las dos certificaciones cuando cubre un requisito que ambas normas piden. Así STARTEC no lleva dos políticas, dos manuales ni dos auditorías.
 
-### Sirven a las dos normas (22)
+### Sirven a las dos normas (22 más los 5 compartidos creados el 01/12/2026)
 
 | Código | Documento | Para ISO 9001 | Para BASC |
 |---|---|---|---|
@@ -158,32 +160,35 @@ Un mismo documento sirve a las dos certificaciones cuando cubre un requisito que
 | APO-THU-CRI-FOR-003 | Declaración anual de confiabilidad | Seguridad del personal |
 | EST-DIR-GOB-POL-001 | Política Antisoborno y Código de Conducta | Prevención de actividades ilícitas y ética |
 
-### Documentos por crear y a qué norma sirven
+### Documentos creados el 01/12/2026 para cerrar las brechas
 
-| Documento por crear | ISO 9001 | BASC |
-|---|---|---|
-| Tabla de partes interesadas y sus requisitos (en EST-DIR-CTX-MAT-001) | 4.2 | Sí |
-| Matriz de requisitos legales | Transversal | Sí |
-| Objetivos de calidad y de seguridad (en la revisión por la dirección) | 6.2 | Sí |
-| Sección de oportunidades y de riesgos de seguridad (en EST-SGC-RIE-MAT-001) | 6.1 | Sí |
-| Planificación de cambios | 6.3 | — |
-| Control de equipos de medición | 7.1.5 | — |
-| Matriz de comunicación interna y externa | 7.4 | Sí |
-| Propiedad del cliente, garantía, cambios de alcance y salidas no conformes | 8.5.3, 8.5.5, 8.5.6, 8.7 | — |
-| Seguridad física y control de acceso | — | Sí |
-| Política y procedimiento de seguridad de la información | 7.5 (apoyo) | Sí |
-| Procedimiento de prevención de actividades ilícitas y reporte de actividades sospechosas | — | Sí |
-| Debida diligencia de clientes | — | Sí |
-| Plan de emergencias y gestión de crisis | — | Sí |
+| Código | Documento | ISO 9001 | BASC |
+|---|---|---|---|
+| EST-SGC-LEG-MAT-001 | Matriz de requisitos legales | Transversal | Requisitos legales |
+| EST-SGC-OBJ-MAT-001 | Objetivos de calidad y de seguridad | 6.2 | Objetivos |
+| EST-SGC-CMI-MAT-001 | Matriz de comunicación interna y externa | 7.4 | Comunicación |
+| APO-ADM-SIN-PRO-001 | Seguridad de la información | 7.1.3, 7.5 | Seguridad de la información |
+| EST-DIR-EME-PRO-001 | Plan de emergencias y gestión de crisis | 6.1 | Emergencias y crisis |
+| APO-ADM-SEG-PRO-001 | Seguridad física y control de acceso | — | Seguridad física y control de acceso |
+| EST-DIR-PAI-PRO-001 | Prevención de actividades ilícitas y debida diligencia | — | Asociados de negocio, prevención y reporte |
+| MIS-OPS-EQM-PRO-001 | Control de equipos de medición y herramientas | 7.1.3, 7.1.5 | — |
+| MIS-OPS-SNC-PRO-001 | Trabajos no conformes, propiedad del cliente, garantía y cambios | 8.5.3 a 8.5.6, 8.7 | — |
+| EST-SGC-MAN-001 (1.3) | Partes interesadas, planificación de cambios, conocimiento | 4.2, 6.3, 7.1.6 | Partes interesadas |
+| EST-SGC-RIE-MAT-001 (2.2) | Riesgos de seguridad y oportunidades | 6.1 | Gestión de riesgos de seguridad |
+| APO-THU-CAP-PRO-001 (2.2) | Temas obligatorios, incluida la capacitación BASC | 7.2, 7.3 | Capacitación |
+| APO-THU-IND-FOR-001 | Acta de inducción general y específica | 7.2, 7.3 | Seguridad del personal |
+| APO-THU-EVD-FOR-001 | Formato de evaluación del desempeño | 7.2 | — |
+| APO-ADM-CLA-FOR-001 | Acta de disposición final de documentos | 7.5.3 | Documentos y registros |
+
+Con estos, los documentos que sirven a las dos normas pasan a 27, los propios de ISO a 13 y los propios de BASC a 7.
 
 ## Qué falta para certificar
 
-1. **Registros de operación.** Lo que más pesa: unos tres meses de órdenes de trabajo, checklists, conformidades y encuestas en Iristrace, no conformidades en ISOtools e indicadores mensuales.
-2. **Aprobar y firmar** los documentos (hoy ninguno tiene la firma de su versión vigente).
-3. **Objetivos** de calidad y de seguridad en la primera revisión por la dirección.
-4. **Documentos ISO por crear:** calibración, comunicación, propiedad del cliente, garantía y cambios, salidas no conformes, matriz legal, partes interesadas.
-5. **Documentos BASC por crear:** sección de riesgos de seguridad, seguridad física y control de acceso, política de seguridad de la información, prevención de lavado de activos, reporte de actividades sospechosas, plan de crisis, debida diligencia de clientes.
-6. **Auditoría interna completa y revisión por la dirección** antes de la auditoría externa.
+1. **Aprobar y firmar** los 50 documentos, empezando por la política, el manual, los procedimientos del sistema y los nuevos (EST-SGC-IMP-MAT-001, fase 1).
+2. **Confirmar la matriz legal** con un abogado o el técnico de seguridad y salud, y reunir las evidencias (registro en el SUT, reglamento de higiene y seguridad).
+3. **Operar y generar registros** durante unos tres meses: órdenes de trabajo, checklists, conformidades y encuestas en Iristrace; no conformidades e indicadores en ISOtools; visitas domiciliarias y declaraciones de los cargos críticos; inventario y calibración de equipos; simulacro; capacitación BASC.
+4. **Auditoría interna completa y revisión por la dirección**, con los objetivos aprobados.
+5. **Contratar la certificadora ISO y afiliarse al capítulo BASC**, y verificar esta matriz contra el texto oficial de cada norma.
 
 ## Bitácora de cambios
 
@@ -191,3 +196,4 @@ Un mismo documento sirve a las dos certificaciones cuando cubre un requisito que
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/12/2026 |
 | 1.1 | Documentos compartidos | Clasificación de los documentos por norma y lista de documentos por crear; requisitos legales sin referencia a la UAFE. | 01/12/2026 |
+| 2.0 | ISO 9001; BASC; Resumen; Documentos creados; Qué falta | Brechas documentales cerradas con 9 documentos nuevos y 3 ampliados; queda la aprobación, la confirmación legal y la operación con registros. | 01/12/2026 |

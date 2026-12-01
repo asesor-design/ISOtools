@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-IMP-MAT-001
 titulo: Plan de implementación ISO 9001 y BASC
-version: 0.3
+version: 0.4
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -70,13 +70,14 @@ Orden sugerido: primero lo que gobierna a los demás.
 | 1.8 | Checklist previo al servicio (confirmar que el formulario de Iristrace tenga todos los campos) | MIS-OPS-CHK-FOR-001 | Jefa de Operaciones | 16 de diciembre | Pendiente |
 | 1.9 | Procedimiento y formato de evaluación de proveedores | APO-COM-EVP-PRO-001 / FOR-001 | Gerencia General | 16 de diciembre | Pendiente |
 | 1.10 | Matriz de cargos críticos (comparar frecuencias con el Estándar BASC) | APO-THU-CRI-MAT-001 | Gerencia General | 18 de diciembre | Pendiente |
+| 1.12 | Aprobar los 9 documentos creados el 01/12/2026 (legales, objetivos, comunicación, seguridad de la información, seguridad física, actividades ilícitas, emergencias, equipos de medición, trabajos no conformes) | Varios | Gerencia General | 18 de diciembre | Pendiente |
 | 1.11 | Documentos 2.1 con cambios pendientes de aprobación (Compras, Operaciones, Talento Humano, Antisoborno, Responsabilidad social, Matriz de riesgos, Selección) | Varios | Representante Legal o Gerencia General | 18 de diciembre | Pendiente |
 
 ## Fase 2. Medir
 
 | N° | Actividad | Código | Responsable | Fecha meta | Estado |
 |---|---|---|---|---|---|
-| 2.1 | Primera revisión por la dirección: fijar 4 a 6 objetivos de calidad y de seguridad con indicador, meta y responsable | EST-DIR-PLA-REG-001 | Gerencia General | 15 de diciembre | Pendiente |
+| 2.1 | Primera revisión por la dirección: aprobar los objetivos propuestos en EST-SGC-OBJ-MAT-001 | EST-DIR-PLA-REG-001 | Gerencia General | 15 de diciembre | Pendiente |
 | 2.2 | Configurar en Iristrace los 5 formularios del instructivo (orden de trabajo, checklist, informe técnico, conformidad y encuesta) | MIS-OPS-IRI-INS-001 | Jefa de Operaciones | 11 de diciembre | Pendiente (formatos listos) |
 | 2.3 | Inventario de sistemas: usuarios individuales, cuentas a nombre de STARTEC, respaldo mensual | EST-SGC-INT-MAT-001 | Gestión y Control | 18 de diciembre | Pendiente |
 | 2.4 | Crear la carpeta restringida de confiabilidad y configurar `carpeta_confiabilidad_id` | APO-THU-CRI-MAT-001 | Gestión y Control | 11 de diciembre | Pendiente |
@@ -86,23 +87,23 @@ Orden sugerido: primero lo que gobierna a los demás.
 
 | N° | Documento por crear | Norma | Responsable | Fecha meta | Estado |
 |---|---|---|---|---|---|
-| 3.1 | Matriz de riesgos: sección de riesgos de seguridad y sección de oportunidades | ISO 6.1 y BASC | Gestión y Control | 8 de enero | Pendiente |
+| 3.1 | Matriz de riesgos: sección de riesgos de seguridad y sección de oportunidades | ISO 6.1 y BASC | Gestión y Control | 1 de diciembre | Hecho (EST-SGC-RIE-MAT-001 2.2) |
 | 3.2 | Encuesta de satisfacción e instructivo de Iristrace | ISO 9.1.2 | Jefa de Operaciones | 1 de diciembre | Hecho (MIS-OPS-SAT-FOR-001, MIS-OPS-IRI-INS-001) |
 | 3.3 | Formatos de consentimiento informado, visita domiciliaria y declaración anual de confiabilidad | BASC | Gestión y Control | 1 de diciembre | Hecho (APO-THU-CRI-FOR-001 a 003) |
-| 3.4 | Procedimiento de debida diligencia de clientes y personal (los proveedores ya están en APO-COM-EVP-PRO-001) | BASC | Gestión y Control | 15 de enero | Pendiente |
-| 3.5 | Procedimiento de seguridad física y control de acceso (oficina, bodega, herramientas, llaves, visitantes) | BASC | Gestión y Control | 15 de enero | Pendiente |
-| 3.6 | Política y procedimiento de seguridad de la información | BASC | Gestión y Control | 15 de enero | Pendiente |
-| 3.7 | Control de equipos de medición (manómetros, multímetros y otros) | ISO 7.1.5 | Jefa de Operaciones | 22 de enero | Pendiente |
-| 3.8 | Control de salidas no conformes, garantía, propiedad del cliente y cambios de alcance | ISO 8.7, 8.5.3, 8.5.5 y 8.5.6 | Jefa de Operaciones | 22 de enero | Pendiente |
-| 3.9 | Plan de emergencias y gestión de crisis (extorsión, robo, accidente grave, ataque informático) | BASC | Gestión y Control | 22 de enero | Pendiente |
-| 3.10 | Procedimiento de reporte de actividades sospechosas | BASC | Gestión y Control | 22 de enero | Pendiente |
-| 3.11 | Matriz de comunicación interna y externa | ISO 7.4 | Gestión y Control | 29 de enero | Pendiente |
-| 3.12 | Formatos de acta de inducción y de evaluación del desempeño | ISO 7.2 | Gestión y Control | 29 de enero | Pendiente |
-| 3.13 | Acta de disposición final de documentos | ISO 7.5.3 | Gestión y Control | 29 de enero | Pendiente |
-| 3.14 | Matriz de requisitos legales y otros requisitos | ISO y BASC | Gestión y Control | 15 de enero | Pendiente |
-| 3.15 | Tabla de partes interesadas y sus requisitos (en EST-DIR-CTX-MAT-001) | ISO 4.2 y BASC | Gestión y Control | 8 de enero | Pendiente |
-| 3.16 | Procedimiento de prevención de lavado de activos y debida diligencia de clientes | BASC | Gestión y Control | 15 de enero | Pendiente |
-| 3.17 | Planificación de cambios del sistema (en EST-SGC-DOC-PRO-001 o en el Manual) | ISO 6.3 | Gestión y Control | 29 de enero | Pendiente |
+| 3.4 | Procedimiento de debida diligencia de clientes y personal (los proveedores ya están en APO-COM-EVP-PRO-001) | BASC | Gestión y Control | 1 de diciembre | Hecho (EST-DIR-PAI-PRO-001) |
+| 3.5 | Procedimiento de seguridad física y control de acceso (oficina, bodega, herramientas, llaves, visitantes) | BASC | Gestión y Control | 1 de diciembre | Hecho (APO-ADM-SEG-PRO-001) |
+| 3.6 | Política y procedimiento de seguridad de la información | BASC | Gestión y Control | 1 de diciembre | Hecho (APO-ADM-SIN-PRO-001) |
+| 3.7 | Control de equipos de medición (manómetros, multímetros y otros) | ISO 7.1.5 | Jefa de Operaciones | 1 de diciembre | Hecho (MIS-OPS-EQM-PRO-001) |
+| 3.8 | Control de salidas no conformes, garantía, propiedad del cliente y cambios de alcance | ISO 8.7, 8.5.3, 8.5.5 y 8.5.6 | Jefa de Operaciones | 1 de diciembre | Hecho (MIS-OPS-SNC-PRO-001) |
+| 3.9 | Plan de emergencias y gestión de crisis (extorsión, robo, accidente grave, ataque informático) | BASC | Gestión y Control | 1 de diciembre | Hecho (EST-DIR-EME-PRO-001) |
+| 3.10 | Procedimiento de reporte de actividades sospechosas | BASC | Gestión y Control | 1 de diciembre | Hecho (EST-DIR-PAI-PRO-001) |
+| 3.11 | Matriz de comunicación interna y externa | ISO 7.4 | Gestión y Control | 1 de diciembre | Hecho (EST-SGC-CMI-MAT-001) |
+| 3.12 | Formatos de acta de inducción y de evaluación del desempeño | ISO 7.2 | Gestión y Control | 1 de diciembre | Hecho (APO-THU-IND-FOR-001, APO-THU-EVD-FOR-001) |
+| 3.13 | Acta de disposición final de documentos | ISO 7.5.3 | Gestión y Control | 1 de diciembre | Hecho (APO-ADM-CLA-FOR-001) |
+| 3.14 | Matriz de requisitos legales y otros requisitos | ISO y BASC | Gestión y Control | 1 de diciembre | Hecho (EST-SGC-LEG-MAT-001) |
+| 3.15 | Tabla de partes interesadas y sus requisitos (en EST-DIR-CTX-MAT-001) | ISO 4.2 y BASC | Gestión y Control | 1 de diciembre | Hecho (EST-SGC-MAN-001 1.3) |
+| 3.16 | Procedimiento de prevención de lavado de activos y debida diligencia de clientes | BASC | Gestión y Control | 1 de diciembre | Hecho (EST-DIR-PAI-PRO-001) |
+| 3.17 | Planificación de cambios del sistema (en EST-SGC-DOC-PRO-001 o en el Manual) | ISO 6.3 | Gestión y Control | 1 de diciembre | Hecho (EST-SGC-MAN-001 1.3) |
 
 ## Fase 4. Operar y generar evidencia
 
@@ -166,3 +167,4 @@ El sistema cita 27 registros que no son documentos sino evidencia que ya vive en
 | 0.1 | — | Plan inicial | 30/11/2026 |
 | 0.2 | Fases 0, 2 y 3 | Formatos creados el 01/12/2026 marcados como hechos; se agregan matriz legal, partes interesadas, prevención de lavado de activos y planificación de cambios, según la Matriz de cumplimiento. | 01/12/2026 |
 | 0.3 | Fases 0 y 2 | Agente de cumplimiento; se retira la consulta sobre la UAFE. | 01/12/2026 |
+| 0.4 | Fases 1, 2 y 3 | Fase 3 completada en documentos el 01/12/2026; se agrega la aprobación de los documentos nuevos. | 01/12/2026 |
