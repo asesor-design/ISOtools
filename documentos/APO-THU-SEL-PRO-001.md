@@ -55,7 +55,7 @@ Gestión y Control publica la oferta laboral en los canales oficiales corporativ
 
 ### 5.4 Selección y contratación
 
-Gestión y Control presenta la terna de candidatos finalistas con sus correspondientes informes al cargo solicitante y a la Gerencia General para la selección final. Se elabora la oferta formal de trabajo, se solicitan exámenes médicos ocupacionales de ingreso y se suscribe el contrato de trabajo o, para quien presta servicios por factura, el contrato de servicios profesionales con funciones, autoridad y confidencialidad.
+Gestión y Control presenta la terna de candidatos finalistas con sus correspondientes informes al cargo solicitante y a la Gerencia General para la selección final. Se elabora la oferta formal de trabajo, se solicitan exámenes médicos ocupacionales de ingreso y se suscribe el contrato de trabajo o, para quien presta servicios profesionales, el contrato respectivo con funciones, autoridad y confidencialidad.
 
 ### 5.5 Inducción corporativa y específica
 

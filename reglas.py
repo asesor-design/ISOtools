@@ -205,6 +205,20 @@ def dias_restantes(fecha, referencia=None):
     return (fecha.date() - referencia).days
 
 
+def caducidad_efectiva(tipo, emision, guardada):
+    """
+    Caducidad que manda hoy. Con VIGENCIA_VIVA, para los tipos con vigencia
+    automática se recalcula desde la emisión con la regla vigente; si no, se usa
+    la que quedó guardada al cargar. Devuelve texto en FORMATO_FECHA.
+    """
+    regla = cfg.VIGENCIAS.get(str(tipo or ""))
+    if getattr(cfg, "VIGENCIA_VIVA", False) and regla:
+        nueva = aplicar_vigencia(parsear_fecha(emision), regla)
+        if nueva:
+            return nueva.strftime(cfg.FORMATO_FECHA)
+    return str(guardada or "")
+
+
 def calcular_estado(fecha_caducidad, fecha_revision=None, referencia=None):
     """
     Semáforo del documento. Devuelve (días restantes, etiqueta).

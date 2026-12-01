@@ -287,6 +287,69 @@ def carpeta_compartidos():
     return nueva["id"], nueva["name"]
 
 
+def _hijos(padre, solo_carpetas=False):
+    """Todo lo que cuelga directamente de una carpeta (paginado)."""
+    _, servicio = conexiones()
+    consulta = f"'{padre}' in parents and trashed = false"
+    if solo_carpetas:
+        consulta += " and mimeType = 'application/vnd.google-apps.folder'"
+    salida, token = [], None
+    while True:
+        res = reintentar(lambda: servicio.files().list(
+            q=consulta, fields="nextPageToken, files(id,name,mimeType)", pageSize=200, pageToken=token,
+            supportsAllDrives=True, includeItemsFromAllDrives=True).execute())
+        salida += res.get("files", [])
+        token = res.get("nextPageToken")
+        if not token:
+            return salida
+
+
+def revisar_carpetas(fichas=None, aplicar=False):
+    """
+    Revisa la carpeta raíz de Personal habilitado y devuelve un informe:
+    carpetas duplicadas por cédula, carpetas sin ficha, fichas activas sin carpeta,
+    archivos sueltos en la raíz y expedientes sin las subcarpetas estándar.
+    Con aplicar=True crea las subcarpetas que faltan (no borra ni mueve nada).
+    """
+    import re as _re
+    raiz = ident("carpeta_raiz_id", cfg.CARPETA_RAIZ_ID)
+    contenido = _hijos(raiz)
+    carpetas = [c for c in contenido if c["mimeType"].endswith("folder")
+                and c["name"] not in (cfg.NOMBRE_COMPARTIDOS, cfg.NOMBRE_CONFIABILIDAD)]
+    sueltos = [c["name"] for c in contenido if not c["mimeType"].endswith("folder")
+               and c["mimeType"] != "application/vnd.google-apps.spreadsheet"]
+    por_cedula = {}
+    for c in carpetas:
+        m = _re.match(r"\s*(\d{9,10})", c["name"])
+        clave = m.group(1).zfill(10) if m else ""
+        por_cedula.setdefault(clave, []).append(c)
+    duplicadas = {k: [c["name"] for c in v] for k, v in por_cedula.items() if k and len(v) > 1}
+    sin_cedula = [c["name"] for c in por_cedula.get("", [])]
+
+    cedulas_fichas, activas = set(), set()
+    if fichas is not None and not fichas.empty:
+        for _, f in fichas.iterrows():
+            ced = str(f.get("Cedula", "")).strip().zfill(10)
+            cedulas_fichas.add(ced)
+            if str(f.get("Estado", cfg.ACTIVO)).strip().upper() != cfg.INACTIVO:
+                activas.add(ced)
+    sin_ficha = [v[0]["name"] for k, v in por_cedula.items() if k and cedulas_fichas and k not in cedulas_fichas]
+
+    faltan_sub, creadas = [], 0
+    for c in [c for k, v in por_cedula.items() if k for c in v]:
+        nombres = {h["name"] for h in _hijos(c["id"], solo_carpetas=True)}
+        faltan = [s for s in cfg.SUBCARPETAS_EXPEDIENTE if s not in nombres]
+        if faltan:
+            faltan_sub.append(c["name"])
+            if aplicar:
+                for sub in faltan:
+                    reintentar(lambda: _crear_carpeta(sub, c["id"]))
+                    creadas += 1
+    return {"carpetas": len(carpetas), "duplicadas": duplicadas, "sin_cedula": sin_cedula,
+            "sin_ficha": sin_ficha, "activas_sin_carpeta": len(activas - set(por_cedula)),
+            "sueltos": sueltos, "sin_subcarpetas": faltan_sub, "subcarpetas_creadas": creadas}
+
+
 def carpeta_historico(carpeta_id):
     """Subcarpeta Histórico. Si la recibida ya ES el histórico, la devuelve igual."""
     _, servicio = conexiones()
@@ -525,7 +588,9 @@ def tabla_control(fichas=None):
                                          campo("Fecha_Emision"), True)
             revision = calculada.strftime(cfg.FORMATO_FECHA) if calculada else ""
 
-        dias, estado = r.calcular_estado(campo("Fecha_Caducidad"), revision)
+        caducidad = r.caducidad_efectiva(campo("Tipo_Documento"), campo("Fecha_Emision"),
+                                         campo("Fecha_Caducidad"))
+        dias, estado = r.calcular_estado(caducidad, revision)
         vigencia = campo("Vigencia_Registro").strip().upper() or "ACTUAL"
 
         filas.append({
@@ -537,7 +602,7 @@ def tabla_control(fichas=None):
             "Persona": estado_persona.capitalize(),
             "Tipo de Documento": campo("Tipo_Documento"),
             "Emisión": campo("Fecha_Emision"),
-            "Caducidad": campo("Fecha_Caducidad"),
+            "Caducidad": caducidad,
             "Revisión": revision,
             "Días Restantes": None if dias is None else int(dias),
             "Estado": estado,

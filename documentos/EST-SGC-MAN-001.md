@@ -64,13 +64,13 @@ La cláusula 5.3 de ISO 9001 no exige una estructura departamental determinada: 
 |---|---|---|---|---|
 | Gerencia General | — | EST | 1 | Aprueba y decide |
 | Jefa de Operaciones | Gerencia General | MIS | 1 | Cadena misional |
-| Gestión y Control | Gerencia General | APO | 1 · por factura | Coordina el sistema integrado · Oficial de cumplimiento |
+| Gestión y Control | Gerencia General | APO | 1 | Coordina el sistema integrado · Oficial de cumplimiento |
 | Contabilidad | Gerencia General | APO | 1 | Finanzas y facturación |
 | Supervisor de campo | Jefa de Operaciones | MIS | 3 | Checklist previo y supervisión en sitio |
 | Técnicos de campo | Supervisor de campo | MIS | — | Ejecución del servicio |
 | Asistente contable | Contabilidad | APO | 1 | Registro, facturación y archivo |
 
-El Representante Legal no figura como un cargo aparte del organigrama: las funciones que los documentos le asignan las ejerce quien tenga la representación legal de la compañía, que forma la alta dirección junto con la Gerencia General. El rol de **oficial de cumplimiento** lo ejerce **Gestión y Control**, que además coordina el sistema integrado y lleva las certificaciones ISO 9001 y BASC. En ese rol reporta directamente a la Gerencia General, o a la Junta de Accionistas si la alerta involucra a la alta dirección. Como el mismo cargo participa en compras y en selección de personal, se aplican las salvaguardas de independencia de la sección siguiente. El cargo lo ejerce una persona que presta servicios profesionales por factura; trabaja bajo el control de la organización con las condiciones de APO-THU-CRI-MAT-001 (contrato con funciones, autoridad y confidencialidad, y los mismos controles de confiabilidad de un cargo crítico).
+El Representante Legal no figura como un cargo aparte del organigrama: las funciones que los documentos le asignan las ejerce quien tenga la representación legal de la compañía, que forma la alta dirección junto con la Gerencia General. El rol de **oficial de cumplimiento** lo ejerce **Gestión y Control**, que además coordina el sistema integrado y lleva las certificaciones ISO 9001 y BASC. En ese rol reporta directamente a la Gerencia General, o a la Junta de Accionistas si la alerta involucra a la alta dirección. Como el mismo cargo participa en compras y en selección de personal, se aplican las salvaguardas de independencia de la sección siguiente.
 
 ### Rol de cada cargo en el sistema
 

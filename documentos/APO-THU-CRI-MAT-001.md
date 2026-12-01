@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-CRI-MAT-001
 titulo: Matriz de cargos críticos y seguimiento de confiabilidad
-version: 0.2
+version: 0.3
 fecha: 
 drive: 
 formato: xlsx
@@ -65,7 +65,7 @@ Es normal que en una empresa de 15 personas la mayoría de los cargos administra
 | Control | General | Sensible | Crítico | Registro y seguimiento |
 |---|---|---|---|---|
 | Verificación de identidad, títulos y referencias laborales | Al ingreso | Al ingreso | Al ingreso | Expediente del colaborador (APO-THU-SEL-PRO-001) |
-| Certificado de antecedentes penales y consulta en Fiscalía | Al ingreso y cada 3 meses | Al ingreso y cada 3 meses | Al ingreso y cada 3 meses | ISOtools · Personal habilitado (ya vigente) |
+| Certificado de antecedentes penales y consulta en Fiscalía | Al ingreso y cada año | Al ingreso y cada año | Al ingreso y cada año | ISOtools · Personal habilitado (ya vigente) |
 | Visita domiciliaria | — | Al ingreso y cada 2 años | Al ingreso y cada 2 años | ISOtools · tipo «Visita Domiciliaria» |
 | Declaración anual: actualización de datos, conflictos de interés y origen lícito de fondos | — | — | Cada año | ISOtools · tipo «Declaración Anual de Confiabilidad» |
 | Consulta en listas restrictivas (nacionales e internacionales) | — | Al ingreso | Al ingreso y cada año | Expediente del colaborador |
@@ -97,9 +97,9 @@ Una señal no prueba nada: abre una revisión discreta que lidera el oficial de 
 
 La visita domiciliaria, la consulta de antecedentes y la declaración anual tratan datos personales. Antes de aplicarlas, el colaborador firma un consentimiento informado que dice qué se verifica, para qué, quién lo ve y cuánto tiempo se guarda. La información se guarda con acceso restringido y solo la ven Gestión y Control y la Gerencia General.
 
-## Personas que prestan servicios por factura
+## Personas con contrato de servicios profesionales
 
-Un cargo puede ejercerlo una persona que factura sus servicios y no está afiliada al IESS por STARTEC (hoy, Gestión y Control). ISO 9001 y BASC no exigen que sea empleado: exigen que trabaje **bajo el control de la organización**, con funciones, autoridad y competencia definidas, y que reciba los mismos controles de confiabilidad que su cargo exige. Para eso:
+Un cargo puede ejercerlo una persona con contrato de servicios profesionales, sin afiliación al IESS por STARTEC. ISO 9001 y BASC no exigen que sea empleado: exigen que trabaje **bajo el control de la organización**, con funciones, autoridad y competencia definidas, y que reciba los mismos controles de confiabilidad que su cargo exige. Para eso:
 
 | Requisito | Cómo se cumple |
 |---|---|
@@ -127,7 +127,7 @@ Todo control con vencimiento se lleva en ISOtools (Personal habilitado). Ahí ti
 
 | Control | Frecuencia | Lo ejecuta | Dónde queda | Aviso automático |
 |---|---|---|---|---|
-| Antecedentes penales y Fiscalía | Cada 3 meses | Gestión y Control (los de Gestión y Control, la Gerencia General) | ISOtools · carpeta restringida | Sí |
+| Antecedentes penales y Fiscalía | Cada año | Gestión y Control (los de Gestión y Control, la Gerencia General) | ISOtools · carpeta restringida | Sí |
 | Visita domiciliaria | Ingreso y cada 2 años (sensibles y críticos) | Gestión y Control o proveedor externo | ISOtools · carpeta restringida | Sí |
 | Declaración anual de confiabilidad | Cada año (críticos) | El colaborador la firma; la revisa Gestión y Control (la de Gestión y Control, la Gerencia General) | ISOtools · carpeta restringida | Sí |
 | Contrato de servicios profesionales | Cada año, o al renovarse | Gerencia General | ISOtools · expediente general | Sí |
@@ -148,6 +148,9 @@ Todo control con vencimiento se lleva en ISOtools (Personal habilitado). Ahí ti
 | Código del registro | Nombre del registro | Responsable del archivo | Retención |
 |---|---|---|---|
 | APO-THU-CRI-MAT-001 | Matriz de cargos críticos (una versión por año) | Gestión y Control | 5 años |
+| APO-THU-CRI-FOR-001 | Consentimiento informado para verificación de confiabilidad | Gestión y Control | 5 años después de la salida del colaborador |
+| APO-THU-CRI-FOR-002 | Informe de visita domiciliaria | Gestión y Control | 5 años después de la salida del colaborador |
+| APO-THU-CRI-FOR-003 | Declaración anual de confiabilidad | Gestión y Control | 5 años después de la salida del colaborador |
 | APO-THU-CRI-REG-001 | Expediente de confiabilidad por colaborador (visitas, declaraciones, consultas y consentimientos) | Gestión y Control (el de Gestión y Control lo custodia la Gerencia General) | 5 años después de la salida del colaborador |
 
 ## Bitácora de cambios
@@ -155,4 +158,5 @@ Todo control con vencimiento se lleva en ISOtools (Personal habilitado). Ahí ti
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 0.1 | — | Borrador inicial | 30/11/2026 |
-| 0.2 | Personas que prestan servicios por factura; Expediente digital; Organización de los controles | Personas sin afiliación IESS, carpetas general y restringida, y calendario de controles. | 30/11/2026 |
+| 0.2 | Personas con contrato de servicios profesionales; Expediente digital; Organización de los controles | Personas sin afiliación IESS, carpetas general y restringida, y calendario de controles. | 30/11/2026 |
+| 0.3 | Controles por nivel; Personas con contrato de servicios profesionales; Registros | Antecedentes y Fiscalía pasan de cada 3 meses a cada año; formatos de consentimiento, visita domiciliaria y declaración anual. | 01/12/2026 |
