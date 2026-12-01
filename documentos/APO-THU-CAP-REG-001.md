@@ -3,6 +3,9 @@ codigo: APO-THU-CAP-REG-001
 titulo: Registro de asistencia y plan de capacitación
 version: 1.0
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1K9MqEZSM8VxGHVagQbHhrhZd-DEnmJs-
 formato: xlsx
 dueno: Gestión y Control
@@ -34,3 +37,9 @@ Un registro por participante y sesión.
 | Fecha | Tema | Participante | Cargo | Asistencia (Sí/No) | Evaluación de eficacia (post) |
 |---|---|---|---|---|---|
 | | | | | | |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | 01/09/2026 |

@@ -3,6 +3,9 @@ codigo: APO-THU-CRI-MAT-001
 titulo: Matriz de cargos críticos y seguimiento de confiabilidad
 version: 0.3
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 
 formato: xlsx
 dueno: Gestión y Control

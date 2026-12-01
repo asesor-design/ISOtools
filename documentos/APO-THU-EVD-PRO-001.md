@@ -3,6 +3,9 @@ codigo: APO-THU-EVD-PRO-001
 titulo: Procedimiento de evaluación del desempeño
 version: 2.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1Fab8D9ZiOoF6G8sVZYp8B44uJH3PI2hG
 formato: docx
 dueno: Gestión y Control
@@ -70,3 +73,9 @@ Gestión y Control consolida la información general para emitir el Informe de D
 | APO-THU-EVD-FOR-001 | Formato y resultados de evaluación del desempeño | Gestión y Control | 5 años |
 
 Nota de revisión (01/09/2026): se actualizaron los dueños de control y las referencias de cargo conforme al organigrama vigente.
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 2.1 | — | Revisión conforme al organigrama vigente (ver nota de revisión) | 01/09/2026 |

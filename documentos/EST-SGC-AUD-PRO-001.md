@@ -3,6 +3,9 @@ codigo: EST-SGC-AUD-PRO-001
 titulo: Procedimiento de auditoría interna
 version: 1.1
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1ISwXN_SalU-apaCezAFnKTsA--GGCgQf
 formato: docx
 dueno: Gestión y Control
@@ -78,3 +81,10 @@ Toda no conformidad detectada en auditoría se gestiona según el procedimiento 
 |---|---|---|---|
 | EST-SGC-AUD-REG-001 | Programa anual de auditoría interna | Gestión y Control | 5 años |
 | EST-SGC-AUD-REG-002 | Informe de auditoría interna | Gestión y Control | 5 años |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | |
+| 1.1 | Responsables | Competencia exigida al auditor interno. | 30/11/2026 |

@@ -3,6 +3,9 @@ codigo: EST-SGC-RIE-MAT-001
 titulo: Matriz de riesgos y oportunidades
 version: 2.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 12J8Neck6jDougaPP74N9H-Y36Fpg6c4h
 formato: xlsx
 dueno: Gestión y Control

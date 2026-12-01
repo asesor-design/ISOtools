@@ -3,6 +3,9 @@ codigo: EST-DIR-PLA-REG-001
 titulo: Acta de revisión por la dirección
 version: 1.0
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1iz1zZz883eO-LBrHL5pZtk-Rq-WpdBug
 formato: docx
 dueno: Gestión y Control
@@ -95,3 +98,9 @@ Firmas: Gerencia General y Representante Legal.
 | Código del registro | Nombre del registro | Responsable del archivo | Retención |
 |---|---|---|---|
 | EST-DIR-PLA-REG-001 | Acta de revisión por la dirección (por ciclo) | Gestión y Control | 5 años |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | |

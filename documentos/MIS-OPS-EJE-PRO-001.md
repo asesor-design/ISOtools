@@ -3,6 +3,9 @@ codigo: MIS-OPS-EJE-PRO-001
 titulo: Procedimiento de ejecución del servicio
 version: 1.2
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1xxjl4c2JACRPFnAhUo1SOkpPmlvNG5ux
 formato: docx
 dueno: Jefa de Operaciones
@@ -88,3 +91,10 @@ El informe técnico y el acta de conformidad firmada se remiten a Contabilidad, 
 | MIS-OPS-CHK-FOR-001 | Checklist previo al servicio | Supervisor de campo | 3 años |
 | MIS-OPS-ENT-FOR-001 | Acta de entrega y conformidad del cliente (Iristrace) | Jefa de Operaciones | 5 años |
 | MIS-OPS-EJE-REG-002 | Informe técnico de servicio (Iristrace) | Jefa de Operaciones | 5 años |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | |
+| 1.1 | Alcance; 5.2; 5.3; Registros | Incluye adecuaciones; se elimina la afirmación de bloqueo automático; Iristrace como soporte de los registros de campo. | 30/11/2026 |

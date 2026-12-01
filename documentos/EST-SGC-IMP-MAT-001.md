@@ -3,6 +3,9 @@ codigo: EST-SGC-IMP-MAT-001
 titulo: Plan de implementación ISO 9001 y BASC
 version: 0.1
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 
 formato: xlsx
 dueno: Gestión y Control

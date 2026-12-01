@@ -3,6 +3,9 @@ codigo: EST-SGC-INT-MAT-001
 titulo: Matriz de integración ISO 9001 – BASC, roles y aprobaciones
 version: 0.3
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 
 formato: docx
 dueno: Gestión y Control
@@ -174,5 +177,5 @@ Con este esquema STARTEC tendría **una política, un manual, una matriz de ries
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 0.1 | — | Borrador inicial para decisión de Gerencia General | 30/11/2026 |
-| 0.3 | Roles; Decisión; Matriz de decisiones sensibles | Gestión y Control designado como oficial de cumplimiento, con salvaguardas de independencia. | 30/11/2026 |
 | 0.2 | Infraestructura digital; Documentos que solo pide ISO | Inventario de sistemas (Iristrace, Streamlit, Drive, contabilidad), controles mínimos y controles compensatorios contables. | 30/11/2026 |
+| 0.3 | Roles; Decisión; Matriz de decisiones sensibles | Gestión y Control designado como oficial de cumplimiento, con salvaguardas de independencia. | 30/11/2026 |

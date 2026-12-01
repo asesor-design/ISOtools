@@ -3,6 +3,9 @@ codigo: EST-DIR-RSE-POL-001
 titulo: Política de Responsabilidad Social Corporativa
 version: 2.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 15uBiRDOBWa_SqBmVvVl41BZnXhmgLVw3
 formato: docx
 dueno: Representante Legal

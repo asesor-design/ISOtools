@@ -3,6 +3,9 @@ codigo: MIS-OPS-CHK-FOR-001
 titulo: Checklist previo al servicio
 version: 1.1
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1VWTv_89nFPZzpWZWDC2uJxoY7aShTGJI
 formato: docx
 dueno: Supervisor de campo
@@ -89,3 +92,10 @@ Espacio libre para registrar novedades antes del inicio.
 El servicio se autoriza a iniciar únicamente si todas las verificaciones de la sección 5 cumplen. Si alguna no cumple, se documenta la novedad y se define, junto con la Jefa de Operaciones, si el servicio se pospone, se ajusta o se ejecuta con una medida compensatoria justificada. Esa decisión queda registrada aquí y no constituye, por sí sola, una no conformidad si está debidamente sustentada.
 
 Firmas: Supervisor de campo · Técnico de campo (opcional).
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | |
+| 1.1 | Alcance; Uso | Incluye adecuaciones de interiores; Iristrace como soporte del formato. | 30/11/2026 |
