@@ -1,7 +1,7 @@
 ---
 codigo: EST-DIR-GOB-POL-001
 titulo: Política Antisoborno y Código de Conducta
-version: 2.2
+version: 2.3
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -54,7 +54,7 @@ STARTEC S.A. establece las siguientes prohibiciones y obligaciones de conducta:
 
 ## Seguimiento y revisión
 
-El canal de denuncias tiene dos vías, para que nadie tenga que denunciar ante la persona denunciada: **(1) el oficial de cumplimiento (Gestión y Control)** y **(2) la Gerencia General: Ec. Fernando Zapatier, fzapatier@startec.com.ec, teléfono 0969424471.** Si la denuncia involucra a una de esas personas, se usa la otra vía; si involucra a la alta dirección, se presenta a la Junta de Accionistas. Quien denuncia puede identificarse o no, y su identidad se protege.
+El canal de denuncias lo atiende la **Gerencia General: Ec. Fernando Zapatier, fzapatier@startec.com.ec, teléfono 0969424471.** Si la denuncia involucra a la Gerencia General o a la alta dirección, se presenta a la Junta de Accionistas. Quien denuncia puede identificarse o no, y su identidad se protege.
 
 El incumplimiento de esta política constituye falta grave conforme al Reglamento Interno de Trabajo, sin perjuicio de las acciones legales que correspondan.
 
@@ -82,3 +82,4 @@ Esta política se comunica en la inducción de todo colaborador y se refuerza an
 | 2.0 | 6 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas de codificación y de forma. | 01/09/2026 |
 | 2.1 | Compromisos; Seguimiento | La denuncia ya no va al jefe inmediato (podía ser el denunciado) sino al canal; vías alternas a la Gerencia General y a la Junta. Pendiente de aprobación del Representante Legal. | 30/11/2026 |
 | 2.2 | Seguimiento | Canal de denuncias con dos vías: oficial de cumplimiento (Gestión y Control) y Gerencia General. Corrige la versión 2.1, que atribuía el rol de oficial de cumplimiento a la Gerencia General. Pendiente de aprobación. | 01/12/2026 |
+| 2.3 | Seguimiento | El canal de denuncias lo atiende la Gerencia General; si la involucra, la Junta de Accionistas. Pendiente de aprobación. | 01/12/2026 |

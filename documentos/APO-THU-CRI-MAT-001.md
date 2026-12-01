@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-CRI-MAT-001
 titulo: Matriz de cargos críticos y seguimiento de confiabilidad
-version: 0.3
+version: 0.4
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -54,7 +54,7 @@ Cada cargo se evalúa con seis preguntas. Cada «Sí» suma un punto.
 | Cargo | C1 | C2 | C3 | C4 | C5 | C6 | Puntos | Nivel | Verificado por |
 |---|---|---|---|---|---|---|---|---|---|
 | Gerencia General | Sí | Sí | No | Sí | No | Sí | 4 | Crítico | Junta de Accionistas o proveedor externo |
-| Gestión y Control (y oficial de cumplimiento) | Sí | Sí | No | Sí | Sí | Sí | 5 | Crítico | Gerencia General o proveedor externo |
+| Gestión y Control | Sí | Sí | No | Sí | Sí | Sí | 5 | Crítico | Gerencia General o proveedor externo |
 | Contabilidad | Sí | Sí | No | No | Sí | No | 3 | Crítico | Gestión y Control |
 | Asistente contable | Sí | Sí | No | No | Sí | No | 3 | Crítico | Gestión y Control |
 | Jefa de Operaciones | No | Sí | Sí | Sí | Sí | Sí | 5 | Crítico | Gestión y Control |
@@ -94,7 +94,7 @@ Cualquier colaborador que note estas señales las reporta por el canal de denunc
 - Pedidos de pago urgentes, a cuentas nuevas o fuera del procedimiento.
 - Cambios en registros sin explicación, o accesos a sistemas fuera de horario.
 
-Una señal no prueba nada: abre una revisión discreta que lidera el oficial de cumplimiento (o la Gerencia General si involucra a Gestión y Control).
+Una señal no prueba nada: abre una revisión discreta que lidera la Gerencia General.
 
 ## Protección de datos personales
 
@@ -106,12 +106,12 @@ Un cargo puede ejercerlo una persona con contrato de servicios profesionales, si
 
 | Requisito | Cómo se cumple |
 |---|---|
-| Funciones y autoridad por escrito | Contrato de servicios profesionales que nombre el cargo, las funciones del Manual del SGC (EST-SGC-MAN-001) y la autoridad que se le delega (por ejemplo, oficial de cumplimiento). |
+| Funciones y autoridad por escrito | Contrato de servicios profesionales que nombre el cargo, las funciones del Manual del SGC (EST-SGC-MAN-001) y la autoridad que se le delega (por ejemplo, agente de cumplimiento). |
 | Confidencialidad y propiedad de la información | Cláusulas de confidencialidad, de devolución de la información y de entrega de accesos al terminar el contrato. Las cuentas de los sistemas quedan a nombre de STARTEC. |
 | Mismos controles de confiabilidad | Antecedentes, visita domiciliaria y declaración anual, según el nivel del cargo. En lugar de la afiliación IESS se exige el contrato vigente y el RUC activo. |
 | Continuidad | Suplente designado, y documentación y accesos que la Gerencia General pueda recuperar si el contrato termina. |
 
-**Por confirmar con un abogado:** que la relación de servicios profesionales esté bien sustentada frente a la normativa laboral y, si STARTEC resulta sujeto obligado ante la UAFE, que una persona externa pueda calificarse como oficial de cumplimiento.
+**Por confirmar con un abogado:** que la relación de servicios profesionales esté bien sustentada frente a la normativa laboral.
 
 ## Expediente digital de cada persona
 
@@ -163,3 +163,4 @@ Todo control con vencimiento se lleva en ISOtools (Personal habilitado). Ahí ti
 | 0.1 | — | Borrador inicial | 30/11/2026 |
 | 0.2 | Personas con contrato de servicios profesionales; Expediente digital; Organización de los controles | Personas sin afiliación IESS, carpetas general y restringida, y calendario de controles. | 30/11/2026 |
 | 0.3 | Controles por nivel; Personas con contrato de servicios profesionales; Registros | Antecedentes y Fiscalía pasan de cada 3 meses a cada año; formatos de consentimiento, visita domiciliaria y declaración anual. | 01/12/2026 |
+| 0.4 | Evaluación; Señales de alerta; Servicios profesionales | Sin referencias al oficial de cumplimiento ni a la UAFE; las señales de alerta las revisa la Gerencia General. | 01/12/2026 |

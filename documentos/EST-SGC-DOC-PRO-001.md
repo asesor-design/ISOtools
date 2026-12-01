@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-DOC-PRO-001
 titulo: Procedimiento de control de información documentada
-version: 1.3
+version: 1.4
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -49,7 +49,7 @@ El dueño del proceso, con el apoyo de Gestión y Control, redacta el documento.
 
 ### 5.3 Aprobación
 
-La versión inicial (1.0) y todo cambio mayor de una política o manual requiere la aprobación del Representante Legal, con revisión previa de la Gerencia General. Los procedimientos, instructivos y matrices los aprueba la Gerencia General; los formatos y registros, el dueño del proceso. Los documentos de ética, selección, proveedores, clientes, denuncias y seguridad llevan además el visto bueno del oficial de cumplimiento (matriz completa en EST-SGC-INT-MAT-001).
+La versión inicial (1.0) y todo cambio mayor de una política o manual requiere la aprobación del Representante Legal, con revisión previa de la Gerencia General. Los procedimientos, instructivos y matrices los aprueba la Gerencia General; los formatos y registros, el dueño del proceso. El agente de cumplimiento revisa todos los documentos antes de su aprobación (matriz completa en EST-SGC-INT-MAT-001).
 
 Un documento sin fecha de aprobación es un borrador: no se aplica ni se audita hasta tenerla.
 
@@ -103,3 +103,4 @@ Las versiones reemplazadas se retiran de circulación y se archivan por Gestión
 |---|---|---|---|
 | 1.2 | 5.3, 5.4, 5.6, 5.7 | Aprobación por tipo de documento, repositorio real y registros en sistemas digitales. | 30/11/2026 |
 | 1.3 | 5.3 | Registro de la firma de los documentos y su indicador en ISOtools. | 30/11/2026 |
+| 1.4 | 5.3 | El agente de cumplimiento revisa los documentos antes de su aprobación. | 01/12/2026 |

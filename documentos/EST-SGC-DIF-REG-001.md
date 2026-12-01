@@ -62,7 +62,7 @@ Marque una sola respuesta en cada pregunta.
 3. **¿Qué debe hacer antes de iniciar un servicio en campo?**
    a) Llenar el checklist previo en Iristrace · b) Empezar y llenar todo al final · c) Esperar a que el cliente lo pida
 4. **Ve a una persona sin identificación sacando material de un sitio de trabajo. ¿Qué hace?**
-   a) Nada, no es su responsabilidad · b) Lo reporta de inmediato a su supervisor o al oficial de cumplimiento · c) Lo comenta en el grupo de chat
+   a) Nada, no es su responsabilidad · b) Lo reporta de inmediato a su supervisor o a la Gerencia General · c) Lo comenta en el grupo de chat
 5. **¿Puede denunciar sin dar su nombre?**
    a) Sí, y STARTEC protege a quien denuncia · b) No, siempre debe identificarse · c) Solo si es jefe
 

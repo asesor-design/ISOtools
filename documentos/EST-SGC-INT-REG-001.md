@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-INT-REG-001
 titulo: Acta de designación de responsables del sistema integrado
-version: 1.0
+version: 1.1
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -11,7 +11,7 @@ dueno: Gerencia General
 padre: EST-SGC-INT-MAT-001
 relacion: Deriva
 revision: Con cada cambio de responsables
-resumen: Acta en la que la alta dirección nombra al coordinador del sistema integrado, al oficial de cumplimiento y a su suplente, al administrador de cada sistema digital y al auditor interno. Es la evidencia de la asignación de roles (ISO 9001 5.3; BASC).
+resumen: Acta en la que la alta dirección nombra al agente de cumplimiento del sistema integrado y a su suplente, al administrador de cada sistema digital y al auditor interno. Es la evidencia de la asignación de roles (ISO 9001 5.3; BASC).
 ---
 
 # Acta de designación de responsables del sistema integrado
@@ -30,9 +30,8 @@ La alta dirección de STARTEC S.A. designa a las siguientes personas, con las re
 
 | Rol | Nombre | Cargo | Firma de aceptación |
 |---|---|---|---|
-| Coordinador del sistema integrado (ISO 9001 y BASC) | | Gestión y Control | |
-| Oficial de cumplimiento | | Gestión y Control | |
-| Suplente del oficial de cumplimiento | | | |
+| Agente de cumplimiento del Sistema de Gestión Integrado (ISO 9001 y BASC) | | Gestión y Control | |
+| Suplente del agente de cumplimiento | | | |
 | Administrador de Iristrace | | Jefa de Operaciones | |
 | Administrador de ISOtools, Drive y GitHub | | Gestión y Control | |
 | Administrador del sistema contable | | Contabilidad | |
@@ -41,7 +40,7 @@ La alta dirección de STARTEC S.A. designa a las siguientes personas, con las re
 
 ## Condiciones
 
-- El oficial de cumplimiento reporta directamente a la Gerencia General, o a la Junta de Accionistas si la alerta involucra a la alta dirección.
+- El agente de cumplimiento informa cada mes a la Gerencia General el estado del sistema y la alerta de inmediato ante un incumplimiento grave.
 - Se aplican las salvaguardas de independencia del Manual del SGC.
 - Toda designación se mantiene hasta que una nueva acta la reemplace.
 
@@ -57,3 +56,4 @@ La alta dirección de STARTEC S.A. designa a las siguientes personas, con las re
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/12/2026 |
+| 1.1 | Designaciones; Condiciones | Agente de cumplimiento del Sistema de Gestión Integrado y su suplente. | 01/12/2026 |

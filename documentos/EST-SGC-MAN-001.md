@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-MAN-001
 titulo: Manual del Sistema de Gestión de Calidad
-version: 1.1
+version: 1.2
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -67,13 +67,13 @@ La cláusula 5.3 de ISO 9001 no exige una estructura departamental determinada: 
 |---|---|---|---|---|
 | Gerencia General | — | EST | 1 | Aprueba y decide |
 | Jefa de Operaciones | Gerencia General | MIS | 1 | Cadena misional |
-| Gestión y Control | Gerencia General | APO | 1 | Coordina el sistema integrado · Oficial de cumplimiento |
+| Gestión y Control | Gerencia General | APO | 1 | Agente de cumplimiento del sistema integrado |
 | Contabilidad | Gerencia General | APO | 1 | Finanzas y facturación |
 | Supervisor de campo | Jefa de Operaciones | MIS | 3 | Checklist previo y supervisión en sitio |
 | Técnicos de campo | Supervisor de campo | MIS | — | Ejecución del servicio |
 | Asistente contable | Contabilidad | APO | 1 | Registro, facturación y archivo |
 
-El Representante Legal no figura como un cargo aparte del organigrama: las funciones que los documentos le asignan las ejerce quien tenga la representación legal de la compañía, que forma la alta dirección junto con la Gerencia General. El rol de **oficial de cumplimiento** lo ejerce **Gestión y Control**, que además coordina el sistema integrado y lleva las certificaciones ISO 9001 y BASC. En ese rol reporta directamente a la Gerencia General, o a la Junta de Accionistas si la alerta involucra a la alta dirección. Como el mismo cargo participa en compras y en selección de personal, se aplican las salvaguardas de independencia de la sección siguiente.
+El Representante Legal no figura como un cargo aparte del organigrama: las funciones que los documentos le asignan las ejerce quien tenga la representación legal de la compañía, que forma la alta dirección junto con la Gerencia General. **Gestión y Control** es el **agente de cumplimiento del Sistema de Gestión Integrado**: vela por que el sistema se mantenga y se cumpla, lleva las certificaciones ISO 9001 y BASC e informa a la Gerencia General. Como el mismo cargo participa en compras y en selección de personal, se aplican las salvaguardas de independencia de la sección siguiente.
 
 ### Rol de cada cargo en el sistema
 
@@ -86,8 +86,7 @@ El Representante Legal no figura como un cargo aparte del organigrama: las funci
 | Técnicos de campo | Ejecutan el servicio de mantenimiento y adecuación conforme a los procedimientos y registran la evidencia. |
 | Contabilidad | Dueña del proceso financiero-contable: registro, pagos a proveedores, facturación y control de pagos. |
 | Asistente contable | Registra, factura y archiva los soportes contables; no aprueba pagos. |
-| Gestión y Control | Coordinador del Sistema Integrado (ISO 9001 y BASC) y oficial de cumplimiento: control documental, matriz de riesgos, no conformidades, indicadores, talento humano, compras, debida diligencia y canal de denuncias; ejerce de auditor interno con la salvedad de independencia de EST-SGC-AUD-PRO-001. |
-| Oficial de cumplimiento | Rol que ejerce Gestión y Control: debida diligencia de clientes, proveedores, terceros y personal; canal de denuncias; reporte de actividades sospechosas. |
+| Gestión y Control | Agente de cumplimiento del Sistema de Gestión Integrado (ISO 9001 y BASC): verifica que cada proceso cumpla lo documentado; control documental, matriz de riesgos, no conformidades, indicadores, talento humano y compras; ejerce de auditor interno con la salvedad de independencia de EST-SGC-AUD-PRO-001. |
 
 ### Funciones transversales
 
@@ -95,23 +94,23 @@ Además de su función principal, cada cargo cumple funciones que atraviesan tod
 
 | Cargo | Calidad (ISO 9001) | Control y seguridad (BASC) | Infraestructura digital |
 |---|---|---|---|
-| Gerencia General | Aprueba la política y los objetivos, asigna recursos, lidera la revisión por la dirección y decide sobre los riesgos ALTO. | Firma el compromiso de seguridad, designa al oficial de cumplimiento, decide ante las alertas de debida diligencia y aprueba el plan de crisis. | Aprueba las altas y bajas de acceso a los sistemas y firma la conciliación mensual entre Iristrace y contabilidad. |
+| Gerencia General | Aprueba la política y los objetivos, asigna recursos, lidera la revisión por la dirección y decide sobre los riesgos ALTO. | Firma el compromiso de seguridad, designa al agente de cumplimiento, atiende el canal de denuncias y aprueba el plan de crisis. | Aprueba las altas y bajas de acceso a los sistemas y firma la conciliación mensual entre Iristrace y contabilidad. |
 | Jefa de Operaciones | Revisa los requisitos del cliente, planifica los servicios, mide la satisfacción del cliente, controla las salidas no conformes, la garantía, la propiedad del cliente y los equipos de medición, y evalúa a los terceros en campo. | Controla el acceso del personal propio y de terceros a los sitios de los clientes, la custodia de herramientas, materiales y llaves, y reporta los incidentes de seguridad. | Administra Iristrace: formularios, usuarios de campo y exportación mensual de registros. |
 | Supervisor de campo | Firma el checklist previo, supervisa en sitio, obtiene la firma de conformidad del cliente y reporta las no conformidades. | Verifica la identidad y la habilitación del personal propio y de terceros en sitio, controla herramientas y materiales a la salida y al regreso, y reporta actividades sospechosas. | Llena y cierra en Iristrace el checklist y la orden de trabajo; consulta la habilitación del personal en ISOtools. |
 | Técnicos de campo | Ejecutan según el procedimiento, cuidan la propiedad del cliente, mantienen vigentes sus certificados y reportan las novedades. | Portan identificación, respetan las normas de acceso del cliente, no aceptan regalos ni pagos y reportan situaciones sospechosas. | Registran en Iristrace las fotos, evidencias y novedades de cada trabajo. |
-| Gestión y Control | Controla los documentos, la matriz de riesgos, las no conformidades, los indicadores y la auditoría interna; prepara la revisión por la dirección; gestiona selección, capacitación, evaluación del desempeño y proveedores; lleva las certificaciones ISO 9001 y BASC. | Responsable del sistema de control y seguridad y **oficial de cumplimiento**: evaluación de riesgos de seguridad; debida diligencia de clientes, proveedores, terceros y personal (antecedentes y visitas domiciliarias); canal de denuncias; reporte de actividades sospechosas; capacitación en seguridad, ética y prevención de lavado de activos; comunicación y reputación. | Administra ISOtools, las apps de Streamlit, el repositorio en GitHub y la carpeta iso de Drive, y hace el respaldo mensual. |
-| Contabilidad | Factura solo con orden de trabajo, informe técnico y conformidad del cliente; paga según los niveles de aprobación; aporta los datos de desempeño de proveedores. | Paga solo a cuentas de proveedores aprobados, evita el efectivo y alerta al oficial de cumplimiento sobre transacciones inusuales. | Administra el sistema contable, hace la conciliación mensual con Iristrace y archiva el cierre mensual sin posibilidad de edición. |
+| Gestión y Control | Controla los documentos, la matriz de riesgos, las no conformidades, los indicadores y la auditoría interna; prepara la revisión por la dirección; gestiona selección, capacitación, evaluación del desempeño y proveedores; lleva las certificaciones ISO 9001 y BASC. | Agente de cumplimiento del sistema de control y seguridad: evaluación de riesgos de seguridad; verificación del personal (antecedentes y visitas domiciliarias) y de proveedores y contratistas; capacitación en seguridad; comunicación y reputación. | Administra ISOtools, las apps de Streamlit, el repositorio en GitHub y la carpeta iso de Drive, y hace el respaldo mensual. |
+| Contabilidad | Factura solo con orden de trabajo, informe técnico y conformidad del cliente; paga según los niveles de aprobación; aporta los datos de desempeño de proveedores. | Paga solo a cuentas de proveedores aprobados, evita el efectivo y alerta a la Gerencia General sobre transacciones inusuales. | Administra el sistema contable, hace la conciliación mensual con Iristrace y archiva el cierre mensual sin posibilidad de edición. |
 | Asistente contable | Registra y archiva los soportes contables y factura con el número de orden de trabajo. | Verifica los datos bancarios de cada proveedor contra la lista de aprobados antes de preparar un pago y guarda la confidencialidad de la información financiera. | Trabaja en el sistema contable con usuario propio y prepara la conciliación mensual. |
 
 ### Salvaguardas de independencia
 
-Gestión y Control reúne la coordinación del sistema, compras, selección de personal y el rol de oficial de cumplimiento. Para que nadie verifique sola su propio trabajo, se aplican estas reglas:
+Gestión y Control reúne el rol de agente de cumplimiento, compras y selección de personal. Para que nadie verifique sola su propio trabajo, se aplican estas reglas:
 
 1. **Compras en cuatro manos:** la Jefa de Operaciones (o quien necesite el bien o servicio) hace el pedido; Gestión y Control cotiza, evalúa al proveedor y hace su debida diligencia; la Gerencia General aprueba; Contabilidad paga solo a proveedores de la lista aprobada.
 2. **Doble firma en la debida diligencia:** el expediente de cada proveedor, tercero o colaborador nuevo que prepara Gestión y Control lo revisa y firma la Gerencia General antes de aprobar la relación.
-3. **Denuncias sobre Gestión y Control:** el canal de denuncias ofrece una segunda vía que llega directamente a la Gerencia General. Las denuncias que involucren a la alta dirección van a la Junta de Accionistas.
-4. **Auditoría del cargo:** el proceso de Gestión y Control, incluido el rol de oficial de cumplimiento, lo audita la Gerencia General o un auditor externo (EST-SGC-AUD-PRO-001).
-5. **Suplente:** la Gerencia General designa a un suplente que cubre las ausencias del oficial de cumplimiento y conoce dónde está la información del sistema.
+3. **Denuncias:** las atiende la Gerencia General, no Gestión y Control. Las que involucren a la alta dirección van a la Junta de Accionistas.
+4. **Auditoría del cargo:** el proceso de Gestión y Control, incluido el rol de agente de cumplimiento, lo audita la Gerencia General o un auditor externo (EST-SGC-AUD-PRO-001).
+5. **Suplente:** la Gerencia General designa a un suplente que cubre las ausencias del agente de cumplimiento y conoce dónde está la información del sistema.
 
 ## Documentos relacionados
 
@@ -150,3 +149,4 @@ El incumplimiento de este manual se trata como no conformidad y se gestiona seg�
 |---|---|---|---|
 | 1.0 | — | Emisión inicial del documento | 01/09/2026 |
 | 1.1 | Estructura organizacional y responsabilidades | Organigrama vigente con Supervisores de campo y Asistente contable; Gestión y Control como oficial de cumplimiento, con salvaguardas de independencia; funciones transversales de calidad, seguridad e infraestructura digital; alcance unificado (mantenimiento y adecuaciones de interiores) y exclusión de 8.3 justificada (borrador, pendiente de aprobación). | 30/11/2026 |
+| 1.2 | Estructura organizacional y responsabilidades | Gestión y Control es agente de cumplimiento del Sistema de Gestión Integrado (vela por que el sistema se mantenga y se cumpla); el canal de denuncias lo atiende la Gerencia General. Pendiente de aprobación. | 01/12/2026 |

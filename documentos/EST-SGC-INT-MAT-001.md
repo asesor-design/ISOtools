@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-INT-MAT-001
 titulo: Matriz de integración ISO 9001 – BASC, roles y aprobaciones
-version: 0.4
+version: 0.5
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -12,12 +12,12 @@ dueno: Gestión y Control
 padre: EST-SGC-MAN-001
 relacion: Desarrolla
 revision: Anual (antes de la revisión por la dirección)
-resumen: Una sola estructura de mando para ISO 9001 y BASC (alta dirección, coordinador del sistema y oficial de cumplimiento), quién aprueba cada tipo de documento y decisión, y qué documentos se comparten, se amplían o se crean.
+resumen: Una sola estructura de mando para ISO 9001 y BASC (alta dirección, agente de cumplimiento y dueños de proceso), quién aprueba cada tipo de documento y decisión, y qué documentos se comparten, se amplían o se crean.
 ---
 
 # Matriz de integración ISO 9001 – BASC, roles y aprobaciones
 
-> **Borrador 0.3.** Decisión tomada el 30/11/2026: el oficial de cumplimiento es Gestión y Control, con las salvaguardas de independencia de esta matriz.
+> **Borrador 0.5.** El agente de cumplimiento es Gestión y Control: vela por que el Sistema de Gestión Integrado se mantenga y se cumpla.
 
 ## Objetivo
 
@@ -27,65 +27,53 @@ Evitar que STARTEC tenga dos sistemas paralelos. ISO 9001:2015 y la Norma BASC V
 2. quién elabora, revisa y aprueba cada documento y cada decisión sensible, y
 3. qué documentos son comunes, cuáles se amplían y cuáles son propios de cada norma.
 
-## Aclaración: Representante Legal y oficial de cumplimiento no compiten
+## Aclaración: Representante Legal y agente de cumplimiento no compiten
 
 - **ISO 9001:2015 no exige que el Representante Legal maneje el sistema.** La versión 2015 eliminó la figura del "representante de la dirección". Lo que exige es que la **alta dirección** (quien dirige la empresa al más alto nivel) se responsabilice del sistema y asigne roles (5.1 y 5.3). En STARTEC, la alta dirección son el Representante Legal y la Gerencia General.
-- **BASC tampoco crea un segundo jefe.** Pide que la misma alta dirección lidere el Sistema de Gestión en Control y Seguridad (SGCS) y asigne responsabilidades y autoridades.
-- **El oficial de cumplimiento es un rol de control, no de mando.** Vigila la ética, el antisoborno, la prevención de lavado de activos y la debida diligencia de las personas y empresas con que STARTEC trabaja. No aprueba compras, contrataciones ni pagos: **alerta y puede objetar**, y quien decide sigue siendo la alta dirección.
-- **Obligación legal aparte de BASC.** Si STARTEC resulta ser sujeto obligado ante la UAFE (la ley incluye la construcción), el oficial de cumplimiento titular y suplente deben calificarse ante el organismo de control. Eso es ley, no BASC, y se confirma con el RUC y un abogado (ver EST-DIR-CTX-MAT-001, A9).
+- **BASC tampoco crea un segundo jefe.** Pide que la misma alta dirección lidere el Sistema de Gestión en Control y Seguridad y asigne responsabilidades y autoridades.
+- **El agente de cumplimiento cuida el sistema; la alta dirección lo dirige.** Vela por que el Sistema de Gestión Integrado se mantenga vivo y se cumpla: que los procesos apliquen lo documentado, que los registros se lleven, que las no conformidades se cierren y que las auditorías se hagan. Informa a la Gerencia General y la alerta cuando algo no se cumple; las decisiones siguen siendo de la alta dirección.
 
 ## Estructura de roles única
 
 | Nivel | Cargo | Rol en ISO 9001 | Rol en BASC |
 |---|---|---|---|
-| Alta dirección | Representante Legal | Aprueba la política integrada y los manuales; responde ante terceros. | Firma el compromiso de seguridad; recibe los reportes del oficial de cumplimiento. |
-| Alta dirección | Gerencia General | Lidera la revisión por la dirección; aprueba procedimientos, presupuestos, proveedores y pagos. | Asigna recursos al SGCS; decide sobre riesgos de seguridad. |
-| Coordinación | Gestión y Control, como **Coordinador del Sistema Integrado** | Mantiene el sistema, el control documental, la matriz de riesgos y los indicadores. | Responsable del SGCS en el día a día: evaluaciones de riesgo, capacitación, auditorías. |
-| Control | **Oficial de cumplimiento:** lo ejerce Gestión y Control | Revisa los documentos de ética y gobierno. | Debida diligencia de clientes, proveedores, terceros y personal; canal de denuncias; reporte de actividades sospechosas. |
+| Alta dirección | Representante Legal | Aprueba la política integrada y los manuales; responde ante terceros. | Firma el compromiso de control y seguridad. |
+| Alta dirección | Gerencia General | Lidera la revisión por la dirección; aprueba procedimientos, presupuestos, proveedores y pagos; atiende el canal de denuncias. | Asigna recursos; decide sobre los riesgos de seguridad. |
+| Cumplimiento | Gestión y Control, como **agente de cumplimiento del Sistema de Gestión Integrado** | Mantiene el sistema: control documental, riesgos, indicadores, no conformidades, auditorías internas y preparación de la revisión por la dirección; verifica que cada proceso cumpla lo documentado. | Lo mismo para el sistema de control y seguridad: evaluación de riesgos de seguridad, controles del personal y de asociados de negocio, capacitación. |
 | Procesos | Jefa de Operaciones, Contabilidad | Dueños de su proceso, objetivos e indicadores. | Aplican los controles de seguridad de su proceso (acceso a sitio, pagos, terceros en campo). |
 | Todos | Colaboradores y terceros en sitio | Cumplir los procedimientos y reportar desviaciones. | Reportar actividades sospechosas e incidentes de seguridad. |
 
-### Reglas de independencia
+### Funciones del agente de cumplimiento
 
-1. El oficial de cumplimiento **no puede** aprobar ni ejecutar compras, pagos ni contrataciones, porque son justamente lo que revisa.
-2. Si una alerta involucra al Representante Legal o a la Gerencia General, el oficial reporta a la **Junta de Accionistas**.
-3. Nadie audita su propio proceso (ya establecido en EST-SGC-AUD-PRO-001).
+1. Verificar, con recorridos y revisiones periódicas, que cada proceso aplique lo que dicen sus documentos y lleve sus registros.
+2. Hacer seguimiento a las no conformidades y acciones correctivas hasta su cierre eficaz.
+3. Mantener al día la Matriz de cumplimiento (EST-SGC-CUM-MAT-001) y el Plan de implementación (EST-SGC-IMP-MAT-001).
+4. Coordinar las auditorías internas y externas y preparar la revisión por la dirección.
+5. Informar cada mes a la Gerencia General el estado del sistema y alertarla de inmediato ante un incumplimiento grave.
 
-### Decisión: Gestión y Control es el oficial de cumplimiento
+### Salvaguardas
 
-Se eligió la opción de que **Gestión y Control** ejerza el rol, porque es quien conoce el sistema y lleva las certificaciones. Como ese mismo cargo cotiza, evalúa proveedores y selecciona personal, la regla de independencia 1 se cumple con estas salvaguardas (detalladas en EST-SGC-MAN-001):
-
-| Riesgo de la concentración | Salvaguarda |
-|---|---|
-| Elegir un proveedor y verificarlo uno mismo | Compras en cuatro manos: pide Operaciones, cotiza y verifica Gestión y Control, aprueba Gerencia General, paga Contabilidad. |
-| Aprobar la debida diligencia propia | Doble firma: la Gerencia General revisa y firma cada expediente antes de aprobar la relación. |
-| Denuncias contra el propio oficial | Segunda vía del canal de denuncias directa a la Gerencia General. |
-| Auditarse a sí mismo | El proceso lo audita la Gerencia General o un auditor externo. |
-| Persona clave (ausencia o salida) | Suplente designado y documentación del sistema accesible a la Gerencia General. |
-
-**Por confirmar con un abogado:** si STARTEC resulta sujeto obligado ante la UAFE, el oficial de cumplimiento (titular y suplente) debe calificarse ante el organismo de control y cumplir los requisitos e incompatibilidades que fije esa normativa. Habría que verificar que el cargo de Gestión y Control pueda ocuparlo.
+El mismo cargo participa en compras y en selección de personal, así que se aplican las salvaguardas de EST-SGC-MAN-001: compras en cuatro manos, firma de la Gerencia General en la evaluación de cada proveedor y colaborador nuevo, auditoría del proceso de Gestión y Control por la Gerencia General o un auditor externo, y un suplente designado.
 
 ## Matriz de aprobación de documentos
 
-| Tipo de documento | Elabora | Revisa | Visto bueno del oficial de cumplimiento | Aprueba |
-|---|---|---|---|---|
-| Políticas (POL) | Coordinador del Sistema Integrado | Gerencia General | Sí, en las de ética, antisoborno, lavado de activos y seguridad | Representante Legal |
-| Manuales (MAN) | Dueño del proceso | Coordinador del Sistema Integrado y Gerencia General | Solo si tocan seguridad o terceros | Representante Legal |
-| Procedimientos e instructivos (PRO, INS) | Dueño del proceso | Coordinador del Sistema Integrado | Sí, en selección, proveedores, clientes, denuncias y seguridad | Gerencia General |
-| Matrices (MAT) | Coordinador del Sistema Integrado | Dueños de proceso | Sí, en la de riesgos de seguridad | Gerencia General |
-| Formatos y registros (FOR, REG) | Dueño del proceso | Coordinador del Sistema Integrado | No | Dueño del proceso |
-
-Esta tabla debe incorporarse a EST-SGC-DOC-PRO-001, sección 5.3.
+| Tipo de documento | Elabora | Revisa | Aprueba |
+|---|---|---|---|
+| Políticas (POL) | Agente de cumplimiento | Gerencia General | Representante Legal |
+| Manuales (MAN) | Dueño del proceso | Agente de cumplimiento y Gerencia General | Representante Legal |
+| Procedimientos e instructivos (PRO, INS) | Dueño del proceso | Agente de cumplimiento | Gerencia General |
+| Matrices (MAT) | Agente de cumplimiento | Dueños de proceso | Gerencia General |
+| Formatos y registros (FOR, REG) | Dueño del proceso | Agente de cumplimiento | Dueño del proceso |
 
 ## Matriz de decisiones sensibles
 
 | Decisión | Prepara | Verifica | Aprueba |
 |---|---|---|---|
-| Ingreso de un proveedor o tercero nuevo | Quien necesita el bien o servicio hace el pedido; Gestión y Control cotiza | Gestión y Control como oficial de cumplimiento: debida diligencia (existencia legal, listas restrictivas, referencias y seguridad), con firma de revisión de la Gerencia General | Gerencia General |
-| Contratación de un colaborador | Gestión y Control | Gestión y Control como oficial de cumplimiento: antecedentes, visita domiciliaria y referencias, con firma de revisión de la Gerencia General | Gerencia General |
-| Cliente nuevo | Jefa de Operaciones | Oficial de cumplimiento: conocimiento del cliente, si aplica la obligación UAFE | Gerencia General |
+| Ingreso de un proveedor o tercero nuevo | Quien necesita el bien o servicio hace el pedido; Gestión y Control cotiza | Gestión y Control evalúa al proveedor (calidad, documentación legal, referencias y seguridad); la Gerencia General revisa y firma | Gerencia General |
+| Contratación de un colaborador | Gestión y Control | Gestión y Control verifica antecedentes, referencias y, en cargos sensibles y críticos, la visita domiciliaria; la Gerencia General revisa y firma | Gerencia General |
+| Cliente nuevo | Jefa de Operaciones | Gestión y Control verifica su existencia legal y referencias | Gerencia General |
 | Pago a proveedor | Contabilidad | Orden de trabajo e informe técnico (ya vigente) | Gerencia General según niveles |
-| Alerta de actividad sospechosa | Cualquier persona | Oficial de cumplimiento | Representante Legal (o Junta de Accionistas) |
+| Denuncia o actividad sospechosa | Cualquier persona | Gerencia General (Junta de Accionistas si la involucra) | Gerencia General |
 
 ## Mapa de documentos
 
@@ -180,3 +168,4 @@ Con este esquema STARTEC tendría **una política, un manual, una matriz de ries
 | 0.2 | Infraestructura digital; Documentos que solo pide ISO | Inventario de sistemas (Iristrace, Streamlit, Drive, contabilidad), controles mínimos y controles compensatorios contables. | 30/11/2026 |
 | 0.3 | Roles; Decisión; Matriz de decisiones sensibles | Gestión y Control designado como oficial de cumplimiento, con salvaguardas de independencia. | 30/11/2026 |
 | 0.4 | Mapa de documentos | Formatos de confiabilidad, encuesta de satisfacción, instructivo de Iristrace y acta de designación (EST-SGC-INT-REG-001) creados. | 01/12/2026 |
+| 0.5 | Aclaración; Roles; Aprobación; Decisiones sensibles | El rol de Gestión y Control es agente de cumplimiento del Sistema de Gestión Integrado: vela por que el sistema se mantenga y se cumpla. Se eliminan las funciones de antisoborno, lavado de activos y UAFE que se le habían atribuido. | 01/12/2026 |

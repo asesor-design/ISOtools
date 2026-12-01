@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-IMP-MAT-001
 titulo: Plan de implementación ISO 9001 y BASC
-version: 0.2
+version: 0.3
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -52,7 +52,7 @@ Llevar a STARTEC S.A. a la auditoría de certificación ISO 9001:2015 y a la cer
 | 0.4 | Sesiones de difusión al personal de campo, antes de salir a servicio | EST-SGC-DIF-REG-001 | Gestión y Control con los Supervisores de campo | Miércoles 2 y jueves 3 de diciembre | Pendiente |
 | 0.5 | Enviar la política a proveedores y contratistas con acuse de recibo | EST-SGC-POL-001 | Gestión y Control | Viernes 4 de diciembre | Pendiente |
 | 0.6 | Refuerzo individual a quien tuvo menos de 4 respuestas correctas; calcular la cobertura | EST-SGC-DIF-REG-001 | Gestión y Control | Viernes 4 de diciembre | Pendiente |
-| 0.7 | Firmar el acta de designación de responsables (coordinador, oficial de cumplimiento y suplente, administradores de sistemas, auditores) | EST-SGC-INT-REG-001 | Representante Legal y Gerencia General | Viernes 4 de diciembre | Pendiente |
+| 0.7 | Firmar el acta de designación de responsables (agente de cumplimiento y suplente, administradores de sistemas, auditores) | EST-SGC-INT-REG-001 | Representante Legal y Gerencia General | Viernes 4 de diciembre | Pendiente |
 
 ## Fase 1. Aprobar lo que ya está escrito
 
@@ -81,7 +81,6 @@ Orden sugerido: primero lo que gobierna a los demás.
 | 2.3 | Inventario de sistemas: usuarios individuales, cuentas a nombre de STARTEC, respaldo mensual | EST-SGC-INT-MAT-001 | Gestión y Control | 18 de diciembre | Pendiente |
 | 2.4 | Crear la carpeta restringida de confiabilidad y configurar `carpeta_confiabilidad_id` | APO-THU-CRI-MAT-001 | Gestión y Control | 11 de diciembre | Pendiente |
 | 2.5 | Marcar en ISOtools los documentos exigibles de cada persona según su nivel de criticidad | APO-THU-CRI-MAT-001 | Gestión y Control | 18 de diciembre | Pendiente |
-| 2.6 | Confirmar con un abogado si STARTEC es sujeto obligado ante la UAFE | EST-DIR-CTX-MAT-001 (A9) | Gerencia General | 18 de diciembre | Pendiente |
 
 ## Fase 3. Completar los documentos que faltan
 
@@ -166,3 +165,4 @@ El sistema cita 27 registros que no son documentos sino evidencia que ya vive en
 |---|---|---|---|
 | 0.1 | — | Plan inicial | 30/11/2026 |
 | 0.2 | Fases 0, 2 y 3 | Formatos creados el 01/12/2026 marcados como hechos; se agregan matriz legal, partes interesadas, prevención de lavado de activos y planificación de cambios, según la Matriz de cumplimiento. | 01/12/2026 |
+| 0.3 | Fases 0 y 2 | Agente de cumplimiento; se retira la consulta sobre la UAFE. | 01/12/2026 |

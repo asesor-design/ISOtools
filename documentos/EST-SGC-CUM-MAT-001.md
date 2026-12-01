@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-CUM-MAT-001
 titulo: Matriz de cumplimiento ISO 9001 y BASC
-version: 1.0
+version: 1.1
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -81,7 +81,7 @@ Organizado por tema. El texto oficial y su numeración los entrega el capítulo 
 | Objetivos | Objetivos de seguridad medibles | EST-DIR-PLA-REG-001 (por fijar) | 🔴 |
 | Responsabilidad y autoridad | Responsable del sistema y roles asignados por escrito | EST-SGC-INT-MAT-001, EST-SGC-INT-REG-001 | ✅ |
 | Gestión de riesgos de seguridad | Evaluar los riesgos de actividades ilícitas en la cadena de suministro y tratarlos | EST-SGC-RIE-MAT-001 (falta la sección de seguridad) | 🔴 |
-| Requisitos legales | Identificar y cumplir las leyes aplicables, incluida la prevención de lavado de activos | Ninguno; confirmar si STARTEC es sujeto obligado ante la UAFE | 🔴 |
+| Requisitos legales | Identificar y cumplir las leyes aplicables | Ninguno (matriz de requisitos legales) | 🔴 |
 | Asociados de negocio | Conocer y evaluar a clientes, proveedores y contratistas | APO-COM-EVP-PRO-001 (proveedores sí; falta clientes) | 🟡 |
 | Seguridad del personal | Verificar la confiabilidad al ingreso y periódicamente; cargos críticos | APO-THU-CRI-MAT-001, APO-THU-CRI-FOR-001, APO-THU-CRI-FOR-002, APO-THU-CRI-FOR-003, APO-THU-SEL-PRO-001 | ✅ |
 | Seguridad física y control de acceso | Proteger oficina, bodega, herramientas, llaves; controlar visitantes e identificación | Ninguno | 🔴 |
@@ -101,6 +101,81 @@ Organizado por tema. El texto oficial y su numeración los entrega el capítulo 
 | ISO 9001:2015 (38 filas) | 23 | 6 | 8 | 1 |
 | BASC V6-2022 (17 temas) | 6 | 5 | 5 | 1 |
 
+## Documentos compartidos entre ISO 9001 y BASC
+
+Un mismo documento sirve a las dos certificaciones cuando cubre un requisito que ambas normas piden. Así STARTEC no lleva dos políticas, dos manuales ni dos auditorías.
+
+### Sirven a las dos normas (22)
+
+| Código | Documento | Para ISO 9001 | Para BASC |
+|---|---|---|---|
+| EST-SGC-POL-001 | Política del Sistema Integrado | 5.2 Política de calidad | Política de control y seguridad |
+| EST-SGC-MAN-001 | Manual del SGC (alcance, procesos, organigrama, roles) | 4.3, 4.4, 5.3 | Alcance, responsabilidad y autoridad |
+| EST-SGC-INT-MAT-001 | Matriz de integración, roles y aprobaciones | 5.3 | Responsabilidad y autoridad |
+| EST-SGC-INT-REG-001 | Acta de designación de responsables | 5.3 | Responsable del sistema |
+| EST-DIR-CTX-MAT-001 | Análisis de contexto y FODA | 4.1, 4.2 | Contexto y entorno de seguridad |
+| EST-SGC-RIE-MAT-001 | Matriz de riesgos y oportunidades | 6.1 | Gestión de riesgos (con su sección de seguridad) |
+| EST-DIR-PLA-REG-001 | Acta de revisión por la dirección (objetivos) | 6.2, 9.1.3, 9.3 | Objetivos y revisión por la dirección |
+| EST-SGC-DOC-PRO-001 | Control de información documentada | 7.5 | Control de documentos y registros |
+| EST-SGC-NCF-PRO-001 | No conformidades y acciones correctivas | 10.2 | Acciones correctivas y mejora |
+| EST-SGC-AUD-PRO-001 | Auditoría interna | 9.2 | Auditoría interna |
+| EST-SGC-DIF-REG-001 | Registro de difusión de la política | 5.2, 7.3 | Comunicación de la política |
+| EST-SGC-CUM-MAT-001 | Matriz de cumplimiento | Seguimiento del sistema | Seguimiento del sistema |
+| EST-SGC-IMP-MAT-001 | Plan de implementación | 6.2, 6.3 | Planificación |
+| APO-THU-SEL-PRO-001 | Reclutamiento, selección e inducción | 7.2 Competencia | Seguridad del personal |
+| APO-THU-CAP-PRO-001 | Capacitación y formación | 7.2, 7.3 | Capacitación y concientización |
+| APO-THU-CAP-REG-001 | Registro de asistencia y plan de capacitación | 7.2 | Capacitación |
+| APO-THU-GDR-MAT-001 | Matriz de documentos habilitantes por cargo | 7.2 | Seguridad del personal |
+| APO-THU-CER-INS-001 | Control de certificados (ISOtools) | 7.2 | Seguridad del personal |
+| APO-COM-EVP-PRO-001 | Evaluación y aprobación de proveedores | 8.4 | Asociados de negocio |
+| APO-COM-EVP-FOR-001 | Formato de evaluación de proveedor | 8.4 | Asociados de negocio |
+| APO-COM-EVP-REG-001 | Lista de proveedores aprobados | 8.4 | Asociados de negocio |
+| MIS-OPS-CHK-FOR-001 | Checklist previo al servicio | 8.5.1 | Identificación del personal y control de herramientas en sitio |
+
+### Sirven sobre todo a ISO 9001 (11)
+
+| Código | Documento | Cláusula |
+|---|---|---|
+| APO-COM-MAN-001 | Manual de Compras y Contratación (cotización y requisitos del cliente) | 8.2 |
+| MIS-OPS-MAN-001 | Manual de Operaciones y Servicios | 8.1 |
+| MIS-OPS-EJE-PRO-001 | Ejecución del servicio | 8.5.1 |
+| MIS-OPS-IRI-INS-001 | Reporte y seguimiento de trabajos en Iristrace | 8.5, 8.6, 9.1.2 |
+| MIS-OPS-SAT-FOR-001 | Encuesta de satisfacción del cliente | 9.1.2 |
+| APO-THU-MAN-001 | Manual de Talento Humano | 7.1.2, 7.2 |
+| APO-THU-EVD-PRO-001 | Evaluación del desempeño | 7.2 |
+| APO-FIN-CTB-MAN-001 | Manual de Contabilidad | 8.4, 7.1 |
+| APO-ADM-MAN-001 | Manual de Administración (archivo y confidencialidad) | 7.5 |
+| EST-DIR-RSE-POL-001 | Política de Responsabilidad Social | 4.2 |
+| EST-DIR-REP-MAN-001 | Manual de Reputación Corporativa | 4.1, 4.2 |
+
+### Sirven sobre todo a BASC (5)
+
+| Código | Documento | Tema BASC |
+|---|---|---|
+| APO-THU-CRI-MAT-001 | Matriz de cargos críticos y seguimiento de confiabilidad | Seguridad del personal |
+| APO-THU-CRI-FOR-001 | Consentimiento informado para verificación | Seguridad del personal |
+| APO-THU-CRI-FOR-002 | Informe de visita domiciliaria | Seguridad del personal |
+| APO-THU-CRI-FOR-003 | Declaración anual de confiabilidad | Seguridad del personal |
+| EST-DIR-GOB-POL-001 | Política Antisoborno y Código de Conducta | Prevención de actividades ilícitas y ética |
+
+### Documentos por crear y a qué norma sirven
+
+| Documento por crear | ISO 9001 | BASC |
+|---|---|---|
+| Tabla de partes interesadas y sus requisitos (en EST-DIR-CTX-MAT-001) | 4.2 | Sí |
+| Matriz de requisitos legales | Transversal | Sí |
+| Objetivos de calidad y de seguridad (en la revisión por la dirección) | 6.2 | Sí |
+| Sección de oportunidades y de riesgos de seguridad (en EST-SGC-RIE-MAT-001) | 6.1 | Sí |
+| Planificación de cambios | 6.3 | — |
+| Control de equipos de medición | 7.1.5 | — |
+| Matriz de comunicación interna y externa | 7.4 | Sí |
+| Propiedad del cliente, garantía, cambios de alcance y salidas no conformes | 8.5.3, 8.5.5, 8.5.6, 8.7 | — |
+| Seguridad física y control de acceso | — | Sí |
+| Política y procedimiento de seguridad de la información | 7.5 (apoyo) | Sí |
+| Procedimiento de prevención de actividades ilícitas y reporte de actividades sospechosas | — | Sí |
+| Debida diligencia de clientes | — | Sí |
+| Plan de emergencias y gestión de crisis | — | Sí |
+
 ## Qué falta para certificar
 
 1. **Registros de operación.** Lo que más pesa: unos tres meses de órdenes de trabajo, checklists, conformidades y encuestas en Iristrace, no conformidades en ISOtools e indicadores mensuales.
@@ -115,3 +190,4 @@ Organizado por tema. El texto oficial y su numeración los entrega el capítulo 
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/12/2026 |
+| 1.1 | Documentos compartidos | Clasificación de los documentos por norma y lista de documentos por crear; requisitos legales sin referencia a la UAFE. | 01/12/2026 |

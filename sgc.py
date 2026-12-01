@@ -424,8 +424,7 @@ CARGOS = {
     "Técnicos de campo": ["tecnicos de campo", "tecnico de campo", "personal operativo"],
     "Contabilidad": ["contabilidad"],
     "Asistente contable": ["asistente contable"],
-    "Gestión y Control": ["gestion y control", "oficial de cumplimiento"],
-    "Oficial de cumplimiento": ["oficial de cumplimiento"],
+    "Gestión y Control": ["gestion y control", "agente de cumplimiento"],
 }
 TODOS = ["todo el personal", "dueno del proceso", "duenos de cada proceso", "colaboradores"]
 
