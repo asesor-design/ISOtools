@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-CAP-PRO-001
 titulo: Procedimiento de capacitación y formación
-version: 2.1
+version: 2.2
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -47,6 +47,13 @@ Anualmente (o ante cambios en normativas, procesos o tecnologías), Gestión y C
 
 Con base en el DNC, Gestión y Control estructura el Plan Anual de Capacitación detallando: temas, público objetivo, cronograma, instructores (internos o externos), presupuesto y tipo de evaluación. El plan es revisado y aprobado por la Gerencia General.
 
+Temas obligatorios de cada plan anual, para todo el personal:
+
+- la Política del Sistema Integrado y los objetivos del año;
+- seguridad y salud en el trabajo de cada tarea de riesgo;
+- **control y seguridad (BASC):** amenazas a la empresa y a los clientes (robo, extorsión, infiltración, uso de la empresa para actividades ilícitas), identificación y control de acceso, cuidado de herramientas e información, señales de alerta y cómo reportarlas;
+- buenas prácticas de manejo de refrigerantes, para el personal técnico.
+
 ### 5.3 Ejecución de las capacitaciones
 
 Gestión y Control coordina las sesiones de capacitación. Durante los eventos se realiza el registro obligatorio de asistencia (control de firmas y temario impartido).
@@ -81,3 +88,4 @@ Nota de revisión (01/09/2026): se actualizaron los dueños de control y las ref
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 2.1 | — | Revisión conforme al organigrama vigente (ver nota de revisión) | 01/09/2026 |
+| 2.2 | 5.2 | Temas obligatorios del plan anual, incluida la capacitación en control y seguridad (BASC). Pendiente de aprobación. | 01/12/2026 |

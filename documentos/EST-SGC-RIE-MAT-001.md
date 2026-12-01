@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-RIE-MAT-001
 titulo: Matriz de riesgos y oportunidades
-version: 2.1
+version: 2.2
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -90,9 +90,38 @@ Elaboró: Gestión y Control · Aprobó: Gerencia General.
 |---|---|---|---|---|---|---|---|
 | Control de versiones | Uso de formatos o procedimientos obsoletos | Legal / Cumplimiento / Calidad | 3 × 3 = 9 | MEDIO | Codificación y numeración ISO 9001; eliminación de copias no controladas | Gestión y Control | Mensual |
 
+## Seguridad de la cadena de suministro (BASC)
+
+Riesgos de que STARTEC, su personal o sus asociados de negocio sean usados para una actividad ilícita o para dañar a un cliente.
+
+| Etapa | Riesgo identificado | Tipo | P × I | Nivel | Control / prevención | Ejecutor | Frecuencia |
+|---|---|---|---|---|---|---|---|
+| Personal | Ingreso de una persona con antecedentes o intenciones delictivas | Seguridad | 3 × 5 = 15 | ALTO | Verificación de confiabilidad al ingreso y cada año; visita domiciliaria en cargos sensibles y críticos (APO-THU-CRI-MAT-001) | Gestión y Control | Al ingreso y anual |
+| Personal | Técnico propio o de un tercero que sustrae equipos, materiales o información de un cliente | Seguridad | 3 × 5 = 15 | ALTO | Identificación y control de herramientas y materiales en el checklist y el cierre en Iristrace; acceso solo con autorización del cliente | Supervisor de campo | Cada servicio |
+| Asociados de negocio | Proveedor o contratista vinculado a actividades ilícitas | Seguridad / Legal | 1 × 5 = 5 | MEDIO | Debida diligencia antes de aprobarlo (EST-DIR-PAI-PRO-001) y firma de la Gerencia General | Gestión y Control | Cada proveedor nuevo |
+| Asociados de negocio | Cliente que usa a STARTEC para mover fondos de origen dudoso (pagos en efectivo, de terceros o por montos inusuales) | Seguridad / Legal | 1 × 5 = 5 | MEDIO | Verificación del cliente nuevo; pagos solo por transferencia desde cuentas del propio cliente; alerta a la Gerencia General | Contabilidad | Cada cobro |
+| Personal | Extorsión o amenazas a la empresa o a su personal | Seguridad | 3 × 5 = 15 | ALTO | Plan de emergencias y crisis (EST-DIR-EME-PRO-001); no negociar ni pagar sin la Gerencia General; denuncia a la autoridad | Gerencia General | Cuando ocurra |
+| Instalaciones | Robo en la oficina o la bodega de herramientas | Seguridad | 3 × 3 = 9 | MEDIO | Control de acceso, llaves e inventario de herramientas (APO-ADM-SEG-PRO-001) | Gestión y Control | Mensual |
+| Información | Pérdida o filtración de información de clientes o del personal | Seguridad / Legal | 3 × 3 = 9 | MEDIO | Usuarios individuales, carpeta restringida, respaldo mensual (APO-ADM-SIN-PRO-001) | Gestión y Control | Trimestral |
+| Información | Pérdida de cuentas o datos de una plataforma (Iristrace, Drive, contable) | Operacional | 1 × 5 = 5 | MEDIO | Cuentas a nombre de STARTEC y exportación mensual fuera de cada plataforma | Jefa de Operaciones y Contabilidad | Mensual |
+| Sistema | El sistema se documenta pero no se cumple en el día a día | Cumplimiento | 3 × 5 = 15 | ALTO | Recorridos de verificación y seguimiento mensual del agente de cumplimiento; informe a la Gerencia General | Gestión y Control | Mensual |
+
+## Oportunidades
+
+Las oportunidades se gestionan igual que los riesgos: con una acción, un responsable y un seguimiento. Vienen del análisis FODA (EST-DIR-CTX-MAT-001).
+
+| Oportunidad | Origen | Acción | Responsable | Plazo | Estado |
+|---|---|---|---|---|---|
+| Ser proveedor certificado antes de que el mercado lo exija | FODA O1, O2 | Certificar ISO 9001 y BASC y usarlo en propuestas y homologaciones | Gerencia General | Mayo de 2027 | En curso |
+| Contratos anuales de mantenimiento preventivo | FODA O4 | Ofrecer planes anuales a los clientes actuales con servicios recurrentes | Jefa de Operaciones | Marzo de 2027 | Pendiente |
+| Registros sin papel en Iristrace | FODA O6 | Configurar los 5 formularios del instructivo MIS-OPS-IRI-INS-001 | Jefa de Operaciones | Diciembre de 2026 | En curso |
+| Nuevas tecnologías de refrigerantes y eficiencia | FODA O5 | Capacitar técnicos en buenas prácticas de refrigeración y manejo de refrigerantes | Gestión y Control | Junio de 2027 | Pendiente |
+| Licitaciones que puntúan la certificación | FODA O3 | Identificar licitaciones del sector y sus requisitos | Gerencia General | Junio de 2027 | Pendiente |
+
 ## Bitácora de cambios
 
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 2.0 | — | Matriz unificada de 33 riesgos con ejecutores del organigrama vigente. | 01/09/2026 |
 | 2.1 | Cómo leer esta matriz | Escala completa: se asignan los puntajes 1 y 25, que antes no tenían nivel. Pendiente de aprobación. | 30/11/2026 |
+| 2.2 | Seguridad de la cadena de suministro; Oportunidades | Riesgos de seguridad (BASC) y registro de oportunidades con acción y responsable. | 01/12/2026 |

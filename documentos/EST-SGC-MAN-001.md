@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-MAN-001
 titulo: Manual del Sistema de Gestión de Calidad
-version: 1.2
+version: 1.3
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -41,13 +41,16 @@ El detalle de estas cuestiones, con su análisis FODA y las estrategias que se d
 
 ## Partes interesadas
 
-| Parte interesada | Necesidad o expectativa relevante para el SGC |
-|---|---|
-| Clientes corporativos e industriales | Cumplimiento del servicio contratado, plazos, seguridad y trazabilidad de lo ejecutado. |
-| Colaboradores | Condiciones laborales seguras, capacitación y claridad de funciones. |
-| Proveedores y contratistas | Criterios de evaluación claros y pagos conforme a lo pactado. |
-| Entidades reguladoras | Cumplimiento de la normativa de seguridad industrial, ambiental y tributaria aplicable. |
-| Representante Legal / Accionistas | Sostenibilidad del negocio y protección de la reputación corporativa. |
+| Parte interesada | Necesidades y expectativas | Requisito que STARTEC asume | Cómo se le da seguimiento |
+|---|---|---|---|
+| Clientes corporativos e industriales | Servicio cumplido, plazos, seguridad, personal confiable e identificado, trazabilidad de lo ejecutado | Obligatorio (contrato) | Encuesta de satisfacción, conformidad en Iristrace, quejas (MIS-OPS-IRI-INS-001) |
+| Clientes con requisitos especiales de registro (por ejemplo, Diebold) | Expediente del técnico completo y renovado cada año | Obligatorio (contrato) | Etiqueta en ISOtools y renovación anual (APO-THU-CER-INS-001) |
+| Colaboradores | Trabajo seguro, pago a tiempo, capacitación, funciones claras, protección de sus datos | Obligatorio (ley) y voluntario | Capacitación, evaluación del desempeño, canal de denuncias |
+| Proveedores y contratistas | Criterios claros de evaluación y pagos conforme a lo pactado | Voluntario (política) | Evaluación de proveedores (APO-COM-EVP-PRO-001) |
+| Entidades reguladoras (Ministerio del Trabajo, IESS, SRI, Superintendencia de Protección de Datos, municipios) | Cumplimiento de la normativa laboral, de seguridad y salud, tributaria, de datos y municipal | Obligatorio (ley) | Matriz de requisitos legales (EST-SGC-LEG-MAT-001) |
+| Accionistas y Representante Legal | Sostenibilidad del negocio, reputación y cumplimiento | Obligatorio | Revisión por la dirección |
+| Organismo certificador ISO y capítulo BASC | Cumplimiento de la norma y de los estándares | Voluntario (certificación) | Matriz de cumplimiento (EST-SGC-CUM-MAT-001), auditorías |
+| Comunidad y vecinos de los sitios de trabajo | Que el trabajo no genere molestias, ruido fuera de horario ni escombros | Voluntario | Normas del cliente y ordenanzas municipales en la orden de trabajo |
 
 ## Mapa de procesos
 
@@ -112,6 +115,28 @@ Gestión y Control reúne el rol de agente de cumplimiento, compras y selección
 4. **Auditoría del cargo:** el proceso de Gestión y Control, incluido el rol de agente de cumplimiento, lo audita la Gerencia General o un auditor externo (EST-SGC-AUD-PRO-001).
 5. **Suplente:** la Gerencia General designa a un suplente que cubre las ausencias del agente de cumplimiento y conoce dónde está la información del sistema.
 
+## Planificación de los cambios
+
+Todo cambio que afecte al sistema integrado (un proceso nuevo, un cambio de organigrama, un sistema digital nuevo, un servicio nuevo, un cambio de norma) se planifica antes de hacerlo (ISO 9001, 6.3):
+
+1. Gestión y Control describe el cambio, para qué se hace y qué procesos, documentos y personas afecta.
+2. Se evalúan sus riesgos y los recursos que necesita.
+3. La Gerencia General lo aprueba y se asignan responsables y fechas en el Plan de implementación (EST-SGC-IMP-MAT-001).
+4. Se actualizan los documentos según EST-SGC-DOC-PRO-001 y se comunica a quienes aplica.
+5. En la siguiente revisión por la dirección se verifica que el cambio funcionó.
+
+## Conocimientos de la organización
+
+El conocimiento que STARTEC necesita para prestar bien sus servicios se conserva en (ISO 9001, 7.1.6):
+
+- los informes técnicos y las fotos de cada trabajo en Iristrace, que sirven de referencia para trabajos parecidos;
+- los procedimientos e instructivos de ISOtools;
+- las no conformidades cerradas, con su causa y su solución (lecciones aprendidas);
+- los manuales y las fichas técnicas de los fabricantes de los equipos;
+- la capacitación interna, en la que los técnicos con más experiencia enseñan a los nuevos.
+
+Cuando una persona clave deja la empresa, entrega su información y explica sus tareas a su reemplazo antes de salir.
+
 ## Documentos relacionados
 
 | Código | Documento | Tipo |
@@ -150,3 +175,4 @@ El incumplimiento de este manual se trata como no conformidad y se gestiona seg�
 | 1.0 | — | Emisión inicial del documento | 01/09/2026 |
 | 1.1 | Estructura organizacional y responsabilidades | Organigrama vigente con Supervisores de campo y Asistente contable; Gestión y Control como oficial de cumplimiento, con salvaguardas de independencia; funciones transversales de calidad, seguridad e infraestructura digital; alcance unificado (mantenimiento y adecuaciones de interiores) y exclusión de 8.3 justificada (borrador, pendiente de aprobación). | 30/11/2026 |
 | 1.2 | Estructura organizacional y responsabilidades | Gestión y Control es agente de cumplimiento del Sistema de Gestión Integrado (vela por que el sistema se mantenga y se cumpla); el canal de denuncias lo atiende la Gerencia General. Pendiente de aprobación. | 01/12/2026 |
+| 1.3 | Partes interesadas; Planificación de los cambios; Conocimientos de la organización | Partes interesadas con requisitos y seguimiento; planificación de cambios (6.3) y conocimientos de la organización (7.1.6). Pendiente de aprobación. | 01/12/2026 |
