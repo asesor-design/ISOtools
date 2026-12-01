@@ -1,7 +1,7 @@
 ---
 codigo: APO-COM-EVP-PRO-001
 titulo: Procedimiento de evaluación y aprobación de proveedores
-version: 1.1
+version: 1.2
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -28,7 +28,7 @@ Aplica a todo proveedor de materiales o equipos, y a todo contratista o subcontr
 ## Responsables
 
 - **Quien necesita el bien o servicio (normalmente la Jefa de Operaciones):** hace el pedido.
-- **Gestión y Control:** ejecuta la evaluación y, como oficial de cumplimiento, la debida diligencia; mantiene la lista de proveedores aprobados y programa las reevaluaciones.
+- **Gestión y Control:** ejecuta la evaluación y la debida diligencia; mantiene la lista de proveedores aprobados y programa las reevaluaciones.
 - **Jefa de Operaciones:** aporta el criterio técnico para proveedores y contratistas que participan directamente en la ejecución del servicio.
 - **Gerencia General:** aprueba el ingreso de un proveedor nuevo a la lista y cualquier excepción a este procedimiento.
 
@@ -100,3 +100,4 @@ Un proveedor se retira de la lista ante un incumplimiento grave, el vencimiento 
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | |
 | 1.1 | Responsables; Criterios | Pedido por quien necesita el bien o servicio; debida diligencia y doble firma. Pendiente de aprobación. | 30/11/2026 |
+| 1.2 | Responsables | Sin referencia al oficial de cumplimiento. | 01/12/2026 |
