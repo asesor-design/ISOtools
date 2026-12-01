@@ -172,6 +172,13 @@ def personal_habilitado() -> dict | None:
 
 
 
+@st.cache_data(show_spinner=False, max_entries=80)
+def word_startec(codigo: str, version: str, fecha: str, firma_fecha: str, firma_version: str, cuerpo: str) -> bytes:
+    """Word con formato STARTEC; la caché se renueva cuando cambia el documento o su firma."""
+    import formato_word as fw
+    return fw.documento_docx(repo().docs[codigo])
+
+
 def boton_original(d, contenedor) -> None:
     """
     Descarga del original controlado. La app lo trae de Drive con su cuenta de servicio,
@@ -458,9 +465,13 @@ def ficha(code: str) -> None:
             + "</div>", unsafe_allow_html=True)
     b1, b2, b3, b4 = st.columns([1.5, 1.1, 1.1, 1.6])
     boton_original(d, b1)
-    b3.download_button("Descargar texto", data=(f"# {d.codigo} · {d.titulo}\n\nVersión {d.version}\n\n" + d.body).encode(),
-                       file_name=f"{d.codigo}.md", mime="text/markdown", width="stretch", icon=":material/download:",
-                       help="Copia de consulta en Markdown. Recuerde: toda copia descargada es «no controlada».")
+    b3.download_button("Descargar Word", data=word_startec(d.codigo, d.version, d.fecha, d.firma_fecha,
+                                                           d.firma_version, d.body),
+                       file_name=f"{d.codigo}_v{d.version}.docx", width="stretch", icon=":material/description:",
+                       mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                       on_click="ignore",
+                       help="Documento en Word con el formato ejecutivo de STARTEC (logo, encabezado, control de "
+                            "firmas). Para imprimir, firmar o enviar. Toda copia descargada es «no controlada».")
     if d.padre in r.docs:
         with b2:
             ir_doc(d.padre, label="↑ Documento superior")
