@@ -98,3 +98,4 @@ El informe técnico y el acta de conformidad firmada se remiten a Contabilidad, 
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | |
 | 1.1 | Alcance; 5.2; 5.3; Registros | Incluye adecuaciones; se elimina la afirmación de bloqueo automático; Iristrace como soporte de los registros de campo. | 30/11/2026 |
+| 1.2 | 5.3 | Referencia al instructivo de Iristrace y a la encuesta de satisfacción. | 01/12/2026 |

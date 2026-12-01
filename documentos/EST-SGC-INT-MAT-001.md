@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-INT-MAT-001
 titulo: Matriz de integración ISO 9001 – BASC, roles y aprobaciones
-version: 0.3
+version: 0.4
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -116,7 +116,7 @@ Esta tabla debe incorporarse a EST-SGC-DOC-PRO-001, sección 5.3.
 | Documento propuesto | Contenido |
 |---|---|
 | Procedimiento de debida diligencia de asociados de negocio | Cómo se verifica a clientes, proveedores y terceros antes de trabajar con ellos y cada cuánto se actualiza. |
-| Matriz de cargos críticos y seguimiento de confiabilidad (**creada: APO-THU-CRI-MAT-001**) | Cargos críticos, controles por nivel, visita domiciliaria, declaración anual y quién verifica a quién. Se sigue en ISOtools. |
+| Matriz de cargos críticos y seguimiento de confiabilidad (**creada: APO-THU-CRI-MAT-001**, con sus formatos APO-THU-CRI-FOR-001 a 003) | Cargos críticos, controles por nivel, visita domiciliaria, declaración anual y quién verifica a quién. Se sigue en ISOtools. |
 | Procedimiento de seguridad física y control de acceso | Oficina, bodega, herramientas, llaves, uniformes, carnés y visitantes. |
 | Política y procedimiento de seguridad de la información | Usuarios individuales, contraseñas, respaldos, acceso a Drive e ISOtools. |
 | Plan de emergencias y gestión de crisis | Qué hacer ante extorsión, robo, accidente grave o ataque informático. |
@@ -126,7 +126,7 @@ Esta tabla debe incorporarse a EST-SGC-DOC-PRO-001, sección 5.3.
 
 | Documento propuesto | Cláusula |
 |---|---|
-| Procedimiento y encuesta de satisfacción del cliente (la encuesta puede ser un formulario de Iristrace al cierre del servicio) | 9.1.2 |
+| Encuesta de satisfacción del cliente (**creada: MIS-OPS-SAT-FOR-001**, en Iristrace según MIS-OPS-IRI-INS-001) | 9.1.2 |
 | Objetivos de calidad y seguridad (dentro del acta de revisión) | 6.2 |
 | Control de equipos de medición (manómetros, multímetros y otros) | 7.1.5 |
 | Control de salidas no conformes y garantía del servicio | 8.7, 8.5.5 |
@@ -179,3 +179,4 @@ Con este esquema STARTEC tendría **una política, un manual, una matriz de ries
 | 0.1 | — | Borrador inicial para decisión de Gerencia General | 30/11/2026 |
 | 0.2 | Infraestructura digital; Documentos que solo pide ISO | Inventario de sistemas (Iristrace, Streamlit, Drive, contabilidad), controles mínimos y controles compensatorios contables. | 30/11/2026 |
 | 0.3 | Roles; Decisión; Matriz de decisiones sensibles | Gestión y Control designado como oficial de cumplimiento, con salvaguardas de independencia. | 30/11/2026 |
+| 0.4 | Mapa de documentos | Formatos de confiabilidad, encuesta de satisfacción, instructivo de Iristrace y acta de designación (EST-SGC-INT-REG-001) creados. | 01/12/2026 |
