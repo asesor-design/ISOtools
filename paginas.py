@@ -302,6 +302,10 @@ def inicio() -> None:
         if sin_fecha:
             avisos.append(("alerta", f"{len(sin_fecha)} documento(s) sin fecha de aprobación",
                            "Registre la fecha para programar su revisión.", "indicadores"))
+        sin_firma = [d for d in r.docs.values() if d.estado_firma[1] in ("Sin firma", "Firma de versión anterior")]
+        if sin_firma:
+            avisos.append(("alerta", f"{len(sin_firma)} documento(s) sin la firma de su versión vigente",
+                           "Filtre por «Firma» en el Listado maestro para ver cuáles.", "listado"))
         nc_df, nc_ind = nc_resumen()
         if nc_ind and nc_ind["con_alerta"]:
             avisos.insert(0, ("critico", f'{nc_ind["con_alerta"]} no conformidad(es) con plazo vencido',
@@ -405,6 +409,7 @@ def documentos() -> None:
                 a.markdown(f'<span class="tipo">{d.tipo_nombre}</span>', unsafe_allow_html=True)
                 b.markdown(f'{"&emsp;" * nivel}{"└ " if nivel else ""}<a class="doc-link" href="documentos?doc={code}" target="_self">'
                            f'<b>{html.escape(d.titulo)}</b></a> <span class="mono muted">{code} · v{d.version}</span>'
+                           f' <span class="firma" title="{d.estado_firma[1]}">{d.estado_firma[0]}</span>'
                            f'<br>{"&emsp;" * nivel}<span class="muted">{html.escape(d.resumen)}</span>',
                            unsafe_allow_html=True)
                 for h in d.hijos:
@@ -440,6 +445,7 @@ def ficha(code: str) -> None:
     <div><span>Código</span><b>{d.codigo}</b></div>
     <div><span>Versión</span><b>{d.version}</b></div>
     <div><span>Fecha</span><b>{d.fecha or "—"}</b></div>
+    <div title="{html.escape(d.estado_firma[2])}"><span>Firma</span><b>{d.estado_firma[0]} {d.estado_firma[1]}</b></div>
   </div>
 </div>""", unsafe_allow_html=True)
     st.markdown(f'<div class="resumen"><span>En pocas palabras</span>{enlazar(html.escape(d.resumen))}</div>',
@@ -458,6 +464,12 @@ def ficha(code: str) -> None:
     if d.padre in r.docs:
         with b2:
             ir_doc(d.padre, label="↑ Documento superior")
+    punto, estado_f, detalle_f = d.estado_firma
+    if estado_f != "No requiere":
+        f1, f2 = st.columns([3, 1.3], vertical_alignment="center")
+        f1.caption(f"{punto} **{estado_f}.** {detalle_f}")
+        if d.firma_url:
+            f2.link_button("Ver copia firmada", d.firma_url, icon=":material/draw:", width="stretch")
     st.page_link(P["nc"], label="¿Algo de este documento no se está cumpliendo? Repórtelo como no conformidad",
                  icon=":material/report:", query_params={"doc_nc": code})
     if code in ("APO-THU-CER-INS-001", "APO-THU-GDR-MAT-001"):
@@ -506,21 +518,31 @@ def listado() -> None:
                ["Filtre por macroproceso o tipo con los botones de arriba; puede marcar varios.",
                 "Toque una fila para abrir la ficha completa del documento.",
                 "En la ficha, el botón «Descargar original» entrega el Word o Excel vigente.",
-                "Descargue el listado en Excel para auditorías o para la revisión por la dirección."])
-    c1, c2 = st.columns(2)
+                "Descargue el listado en Excel para auditorías o para la revisión por la dirección.",
+                "La columna Firma dice si la versión vigente tiene su copia firmada: 🟢 firmada, 🔴 sin firma, "
+                "🟠 firmada una versión anterior. Formatos y registros (⚪) se firman al usarse."])
+    c1, c2, c3 = st.columns([1.3, 1.3, 1])
     macros = c1.pills("Macroproceso", MACRO_ORDER, format_func=lambda m: f"{m} · {MACROS[m]}", selection_mode="multi")
     tipos = c2.pills("Tipo", [t for t in TYPE_ORDER if any(d.tipo == t for d in r.docs.values())],
                      format_func=lambda t: TYPES[t][0], selection_mode="multi")
+    firmas = c3.pills("Firma", ["🟢 Firmado", "🔴 Sin firma", "🟠 Firma de versión anterior"], selection_mode="multi")
     cal = {c["Código"]: c for c in sgc.calendario_revision(r, hoy())}
-    docs = [d for d in r.ordenados() if (not macros or d.macro in macros) and (not tipos or d.tipo in tipos)]
+    docs = [d for d in r.ordenados() if (not macros or d.macro in macros) and (not tipos or d.tipo in tipos)
+            and (not firmas or f"{d.estado_firma[0]} {d.estado_firma[1]}" in firmas)]
     df = pd.DataFrame([{"Código": d.codigo, "Documento": d.titulo, "Tipo": d.tipo_nombre, "Versión": d.version,
+                        "Firma": f"{d.estado_firma[0]} {d.estado_firma[1]}",
                         "Dueño": d.dueno, "Próxima revisión": cal[d.codigo]["Próxima revisión"],
                         "Estado de revisión": cal[d.codigo]["Estado"]} for d in docs])
     ev = st.dataframe(df, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row",
                       height=min(36 * (len(df) + 1) + 4, 760),
                       column_config={"Próxima revisión": st.column_config.DateColumn(format="DD/MM/YYYY")})
     a, b = st.columns([3, 1.2], vertical_alignment="center")
-    a.caption(f"{len(docs)} de {len(r.docs)} documentos")
+    conteo = {}
+    for d in docs:
+        conteo[d.estado_firma[1]] = conteo.get(d.estado_firma[1], 0) + 1
+    a.caption(f"{len(docs)} de {len(r.docs)} documentos · 🟢 firmados: {conteo.get('Firmado', 0)} · "
+              f"🔴 sin firma: {conteo.get('Sin firma', 0)} · 🟠 firma de versión anterior: "
+              f"{conteo.get('Firma de versión anterior', 0)} · ⚪ no requieren firma: {conteo.get('No requiere', 0)}")
     b.download_button("Descargar en Excel", data=a_excel({"Listado maestro": df}), width="stretch",
                       file_name="listado_maestro_SGC.xlsx", icon=":material/download:",
                       mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
@@ -689,18 +711,15 @@ def funciones_transversales(funciones: dict) -> None:
 
 def organigrama() -> None:
     r = repo()
-    encabezado("Cláusula 5.3 · ISO 9001 y BASC", "Organigrama y funciones transversales",
-               "Quién reporta a quién y qué hace cada cargo, además de su función principal, en calidad, "
-               "en control y seguridad y en la infraestructura digital. Todo se lee del Manual del SGC, EST-SGC-MAN-001.",
-               ["Elija un cargo: se resalta en el organigrama y abajo aparecen sus funciones transversales.",
-                "La línea punteada marca un rol de control que reporta directo a la Gerencia General.",
-                "Para cambiar el organigrama, edite las tablas «Organigrama» y «Funciones transversales» de EST-SGC-MAN-001.",
-                "En «Mi cargo» verá además las políticas, tareas, registros y riesgos de cada cargo."])
+    encabezado("Cláusula 5.3 · ISO 9001 y BASC", "Organigrama",
+               "Quién reporta a quién en STARTEC S.A. Se lee del Manual del SGC, EST-SGC-MAN-001.",
+               ["Elija un cargo para resaltarlo en el organigrama.",
+                "Para cambiar el organigrama, edite la tabla «Organigrama» de EST-SGC-MAN-001.",
+                "En «Mi cargo» verá las políticas, tareas, registros y riesgos de cada cargo."])
     filas = sgc.organigrama(r)
     if not filas:
         st.warning("El Manual del SGC (EST-SGC-MAN-001) no tiene la tabla «Organigrama».")
         return
-    funciones = sgc.transversales(r)
     cargos = [f["Cargo"] for f in filas]
     cargo = st.pills("Cargo", cargos, selection_mode="single", key="org_cargo")
     st.graphviz_chart(sgc.organigrama_dot(filas, cargo or ""), width="stretch")
@@ -709,22 +728,10 @@ def organigrama() -> None:
     if cargo:
         fila = next(f for f in filas if f["Cargo"] == cargo)
         st.subheader(cargo, anchor=False)
-        st.markdown(f"Reporta a **{fila.get('Reporta a', '—')}** · personas: **{fila.get('Personas', '—')}** · "
-                    f"{html.escape(fila.get('Función principal', ''))}")
-        if cargo in funciones:
-            funciones_transversales(funciones[cargo])
-        else:
-            st.caption("Este cargo no tiene fila en la tabla de funciones transversales.")
+        st.markdown(f"Reporta a **{fila.get('Reporta a', '—')}** · {html.escape(fila.get('Función principal', ''))}")
         if cargo in sgc.CARGOS:
-            st.page_link(P["cargo"], label=f"Ver todo lo que el sistema le asigna a {cargo} →",
+            st.page_link(P["cargo"], label=f"Ver lo que el sistema le asigna a {cargo} →",
                          query_params={"cargo": cargo}, icon=":material/badge:")
-
-    if funciones:
-        with st.expander("Tabla completa de funciones transversales"):
-            df = pd.DataFrame([{"Cargo": c, **v} for c, v in funciones.items()])
-            st.dataframe(df, hide_index=True, width="stretch")
-            st.download_button("Descargar en Excel", data=a_excel({"Funciones transversales": df}),
-                               file_name="funciones_transversales_STARTEC.xlsx", icon=":material/download:")
 
 
 # ------------------------------------------------------------------------------ MI CARGO
@@ -748,7 +755,7 @@ def mi_cargo() -> None:
         st.info(f"**Rol en el SGC:** {x['rol']}")
     transv = sgc.transversales(r).get(cargo)
     if transv:
-        with st.expander("Funciones transversales (calidad, seguridad e infraestructura digital)", expanded=True):
+        with st.expander("Responsabilidades del cargo en calidad, seguridad y sistemas", expanded=False):
             funciones_transversales(transv)
 
     nc_df, _ = nc_resumen()

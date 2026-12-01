@@ -27,6 +27,11 @@ NOMBRE_CONFIABILIDAD = "Confiabilidad (restringido)"
 TIPOS_CONFIDENCIALES = ["Antecedentes Penales", "Fiscalía", "Visita Domiciliaria",
                         "Declaración Anual de Confiabilidad"]
 
+# Si es True, la caducidad de los tipos con vigencia automática se calcula al
+# leer (emisión + vigencia actual), no la que quedó guardada al cargar. Así un
+# cambio de vigencia en esta tabla se aplica también a lo ya cargado.
+VIGENCIA_VIVA = True
+
 # Subcarpetas que se crean en el expediente de cada colaborador nuevo. Los
 # certificados que carga la app quedan en la raíz de su carpeta; estas
 # subcarpetas son para el resto del expediente, que se archiva a mano.
@@ -61,8 +66,10 @@ TITULO_APP = "Control Documental de Colaboradores"
 # ==========================================================================================
 VIGENCIAS = {
     "Certificado Médico": (1, "anios"),
-    "Antecedentes Penales": (3, "meses"),
-    "Fiscalía": (3, "meses"),
+    # Actualización anual (APO-THU-CRI-MAT-001). Antes eran 3 meses: todo el
+    # personal quedaba vencido a la vez y el panel no distinguía lo urgente.
+    "Antecedentes Penales": (1, "anios"),
+    "Fiscalía": (1, "anios"),
     "Certificado de Riesgos de Trabajo en Alturas": (4, "anios"),
     "Certificado de Riesgos de Trabajo Eléctrico": (4, "anios"),
     "Certificado de Riesgos de Trabajo en Caliente y Soldadura": (4, "anios"),

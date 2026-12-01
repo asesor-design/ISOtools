@@ -3,6 +3,9 @@ codigo: APO-COM-EVP-FOR-001
 titulo: Formato de evaluación de proveedor
 version: 1.1
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1r9jACgwekMN8bF9rCTuX87AV0Xhu6oIq
 formato: docx
 dueno: Gestión y Control
@@ -52,3 +55,10 @@ Registrar la evaluación de un proveedor, contratista o subcontratista conforme 
 ## Aprobación
 
 Firmas: Gestión y Control (evaluó y preparó la debida diligencia) · Gerencia General (revisó la debida diligencia y aprueba).
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | |
+| 1.1 | Criterios; Firmas | Debida diligencia como criterio crítico y firma de revisión de la Gerencia General. Pendiente de aprobación. | 30/11/2026 |

@@ -3,6 +3,9 @@ codigo: APO-FIN-CTB-MAN-001
 titulo: Manual de Políticas de Contabilidad
 version: 2.0
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1Jv8J2lp672UphmzHZ1H6Zj9608pw29fm
 formato: docx
 dueno: Contabilidad

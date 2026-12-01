@@ -120,8 +120,9 @@ def recopilar():
             conteo["inactivos"] += 1
             continue
 
-        dias, estado = r.calcular_estado(doc.get("Fecha_Caducidad"),
-                                         doc.get("Fecha_Revision"))
+        caducidad = r.caducidad_efectiva(doc.get("Tipo_Documento"), doc.get("Fecha_Emision"),
+                                         doc.get("Fecha_Caducidad"))
+        dias, estado = r.calcular_estado(caducidad, doc.get("Fecha_Revision"))
         if dias is None:
             conteo["sin_fecha"] += 1
             continue
@@ -138,7 +139,7 @@ def recopilar():
             "supervisor": supervisor,
             "correo_supervisor": correos.get(supervisor, ""),
             "tipo": doc.get("Tipo_Documento", ""),
-            "caducidad": doc.get("Fecha_Caducidad", ""),
+            "caducidad": caducidad,
             "revision": doc.get("Fecha_Revision", ""),
             "dias": dias,
             "estado": estado,

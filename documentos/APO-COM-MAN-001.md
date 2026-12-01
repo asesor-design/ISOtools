@@ -3,6 +3,9 @@ codigo: APO-COM-MAN-001
 titulo: Manual de Políticas de Compras y Contratación
 version: 2.1
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1pvd1OuwfkDbMtAusx8x0chYcvkpjToOA
 formato: docx
 dueno: Gestión y Control

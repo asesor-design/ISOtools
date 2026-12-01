@@ -30,7 +30,7 @@ PROCS = {
 PROC_MACRO = {"SGC": "EST", "DIR": "EST", "OPS": "MIS", "COM": "APO", "ADM": "APO", "FIN": "APO", "THU": "APO"}
 SUBS = {
     "DOC": "Información documentada", "NCF": "No conformidades", "AUD": "Auditoría interna",
-    "RIE": "Riesgos y oportunidades", "CTX": "Contexto de la organización", "DIF": "Difusión y comunicación", "IMP": "Plan de implementación", "INT": "Sistema integrado ISO 9001 – BASC", "PLA": "Planificación / revisión por la dirección",
+    "RIE": "Riesgos y oportunidades", "CTX": "Contexto de la organización", "SAT": "Satisfacción del cliente", "IRI": "Iristrace", "CUM": "Cumplimiento de requisitos", "DIF": "Difusión y comunicación", "IMP": "Plan de implementación", "INT": "Sistema integrado ISO 9001 – BASC", "PLA": "Planificación / revisión por la dirección",
     "GOB": "Gobierno y ética", "RSE": "Responsabilidad social", "REP": "Reputación corporativa",
     "EJE": "Ejecución del servicio", "CHK": "Checklist previo", "ENT": "Entrega al cliente",
     "EVP": "Evaluación de proveedores", "COT": "Cotización", "PRE": "Presupuesto",
@@ -73,6 +73,25 @@ class Doc:
     seq: str = ""
     path: Path | None = None
     hijos: list[str] = field(default_factory=list)
+    firma_fecha: str = ""      # fecha en que se firmó la copia impresa
+    firma_version: str = ""    # versión que se firmó
+    firma_drive: str = ""      # ID en Drive del PDF escaneado con las firmas
+
+    @property
+    def estado_firma(self) -> tuple[str, str, str]:
+        """(punto, estado, detalle). La firma vale solo para la versión que se firmó."""
+        if self.tipo not in REQUIERE_FIRMA:
+            return "⚪", "No requiere", "Los formatos y registros se firman cada vez que se llenan."
+        if self.firma_fecha and self.firma_version == self.version:
+            return "🟢", "Firmado", f"Versión {self.version} firmada el {self.firma_fecha}."
+        if self.firma_fecha:
+            return "🟠", "Firma de versión anterior", (f"Se firmó la versión {self.firma_version or '?'}; "
+                                                       f"la vigente es la {self.version} y falta firmarla.")
+        return "🔴", "Sin firma", "No hay registro de la copia firmada de esta versión."
+
+    @property
+    def firma_url(self) -> str:
+        return f"https://drive.google.com/file/d/{self.firma_drive}/view" if self.firma_drive else ""
 
     @property
     def drive_url(self) -> str:
@@ -90,6 +109,10 @@ class Registro:
     responsable: str
     retencion: str
     origen: list[str]
+
+
+# Tipos que se aprueban con firma (EST-SGC-DOC-PRO-001, 5.3). Formatos y registros se firman al usarse.
+REQUIERE_FIRMA = {"POL", "MAN", "PRO", "INS", "MAT"}
 
 
 def parse_code(code: str) -> dict:
@@ -118,6 +141,8 @@ def _read(path: Path) -> Doc:
         fecha=meta.get("fecha", ""), drive=meta.get("drive", ""), formato=meta.get("formato", ""),
         dueno=meta.get("dueno", ""), padre=meta.get("padre", ""), relacion=meta.get("relacion", ""),
         revision=meta.get("revision", ""), resumen=meta.get("resumen", ""), body=body, path=path,
+        firma_fecha=meta.get("firma_fecha", ""), firma_version=meta.get("firma_version", ""),
+        firma_drive=meta.get("firma_drive", ""),
     )
     for k, v in parse_code(doc.codigo).items():
         setattr(doc, k, v)

@@ -1,8 +1,11 @@
 ---
 codigo: MIS-OPS-EJE-PRO-001
 titulo: Procedimiento de ejecución del servicio
-version: 1.1
+version: 1.2
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1xxjl4c2JACRPFnAhUo1SOkpPmlvNG5ux
 formato: docx
 dueno: Jefa de Operaciones
@@ -48,7 +51,7 @@ Antes de confirmar la asignación, la Jefa de Operaciones verifica en ISOtools (
 
 ### 5.3 Checklist previo al servicio
 
-La orden de trabajo, el checklist previo, el informe técnico y el acta de conformidad se registran en Iristrace, que es su soporte oficial (EST-SGC-INT-MAT-001).
+La orden de trabajo, el checklist previo, el informe técnico, el acta de conformidad y la encuesta de satisfacción se registran en Iristrace, que es su soporte oficial. El recorrido completo y los campos de cada formulario están en MIS-OPS-IRI-INS-001.
 
 El Supervisor de campo completa el checklist previo (herramientas, insumos, equipos de protección personal, condiciones del sitio) antes de iniciar la intervención. **Sin checklist firmado, el trabajo no se inicia.**
 
@@ -88,3 +91,11 @@ El informe técnico y el acta de conformidad firmada se remiten a Contabilidad, 
 | MIS-OPS-CHK-FOR-001 | Checklist previo al servicio | Supervisor de campo | 3 años |
 | MIS-OPS-ENT-FOR-001 | Acta de entrega y conformidad del cliente (Iristrace) | Jefa de Operaciones | 5 años |
 | MIS-OPS-EJE-REG-002 | Informe técnico de servicio (Iristrace) | Jefa de Operaciones | 5 años |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | |
+| 1.1 | Alcance; 5.2; 5.3; Registros | Incluye adecuaciones; se elimina la afirmación de bloqueo automático; Iristrace como soporte de los registros de campo. | 30/11/2026 |
+| 1.2 | 5.3 | Referencia al instructivo de Iristrace y a la encuesta de satisfacción. | 01/12/2026 |

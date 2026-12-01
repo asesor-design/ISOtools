@@ -3,6 +3,9 @@ codigo: APO-COM-EVP-REG-001
 titulo: Lista de proveedores aprobados
 version: 1.0
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1P5--iluniLY3I1BiAfbnRX2ujM3P3GIp
 formato: xlsx
 dueno: Gestión y Control
@@ -28,3 +31,9 @@ Elaboró: Gestión y Control · Aprobó: Gerencia General.
 | EJEMPLO — Andamios y Alturas Cía. Ltda. | 0997654321001 | Subcontratista | ALTO | 01/07/2026 | Aprobado | 01/07/2027 | Vigente | Certificaciones de personal verificadas. |
 
 Las dos filas marcadas "EJEMPLO" muestran cómo llenar la lista; reemplácelas con los proveedores reales. Recuerde: riesgo ALTO se reevalúa cada año y el resto cada 2 años.
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | 01/09/2026 |

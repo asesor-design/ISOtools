@@ -3,6 +3,9 @@ codigo: APO-COM-EVP-PRO-001
 titulo: Procedimiento de evaluación y aprobación de proveedores
 version: 1.1
 fecha: 
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1Bvhj7_x16tGMoOYgPeKKNvWGFv_fXAw8
 formato: docx
 dueno: Gestión y Control
@@ -90,3 +93,10 @@ Un proveedor se retira de la lista ante un incumplimiento grave, el vencimiento 
 |---|---|---|---|
 | APO-COM-EVP-FOR-001 | Formato de evaluación de proveedor | Gestión y Control | 5 años |
 | APO-COM-EVP-REG-001 | Lista de proveedores aprobados | Gestión y Control | Permanente |
+
+## Bitácora de cambios
+
+| Versión | Sección | Descripción del cambio | Fecha |
+|---|---|---|---|
+| 1.0 | — | Emisión inicial | |
+| 1.1 | Responsables; Criterios | Pedido por quien necesita el bien o servicio; debida diligencia y doble firma. Pendiente de aprobación. | 30/11/2026 |

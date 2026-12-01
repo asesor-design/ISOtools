@@ -3,6 +3,9 @@ codigo: APO-THU-CER-INS-001
 titulo: Instructivo de control de certificados (ISOtools)
 version: 2.0
 fecha: 01/09/2026
+firma_fecha: 
+firma_version: 
+firma_drive: 
 drive: 1faquucN4VVVMXvrfuOMZMv8ZkD5giA_C
 formato: docx
 dueno: Gestión y Control

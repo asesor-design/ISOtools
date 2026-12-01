@@ -1345,3 +1345,49 @@ def pagina_documentos():
 def pagina_equipo():
     preparar()
     panel_colaboradores()
+    panel_carpetas()
+
+
+def panel_carpetas():
+    """Revisión y orden de las carpetas de Drive del personal."""
+    with st.expander("Ordenar las carpetas de Drive", icon=":material/folder_managed:"):
+        st.markdown(
+            "Revisa la carpeta de Personal habilitado y señala **carpetas duplicadas** de una misma cédula, "
+            "**carpetas sin ficha**, **archivos sueltos** y **expedientes sin sus subcarpetas** "
+            f"({', '.join(cfg.SUBCARPETAS_EXPEDIENTE)}). Al aplicar solo **crea** las subcarpetas que faltan: "
+            "no borra, no mueve ni renombra nada.")
+        c1, c2 = st.columns(2)
+        revisar = c1.button("Revisar carpetas", icon=":material/search:", width="stretch")
+        aplicar = c2.button("Crear las subcarpetas que faltan", icon=":material/create_new_folder:",
+                            width="stretch", type="primary")
+        if not (revisar or aplicar):
+            return
+        try:
+            with st.spinner("Revisando Drive…"):
+                inf = nu.revisar_carpetas(pe.colaboradores(), aplicar=aplicar)
+        except Exception as e:
+            st.error(f"No se pudo revisar Drive: {str(e)[:200]}")
+            return
+        if aplicar:
+            st.success(f"Listo: {inf['subcarpetas_creadas']} subcarpeta(s) creada(s).")
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Carpetas de personas", inf["carpetas"])
+        m2.metric("Cédulas duplicadas", len(inf["duplicadas"]))
+        m3.metric("Sin subcarpetas", 0 if aplicar else len(inf["sin_subcarpetas"]))
+        m4.metric("Archivos sueltos en la raíz", len(inf["sueltos"]))
+        if inf["duplicadas"]:
+            st.warning("**Carpetas duplicadas.** Pase los archivos a una sola carpeta y elimine la otra en Drive:")
+            for ced, nombres in inf["duplicadas"].items():
+                st.markdown(f"- {ced}: " + " · ".join(f"`{n}`" for n in nombres))
+        if inf["sin_cedula"]:
+            st.warning("**Carpetas que no empiezan con una cédula** (la app no las reconoce): "
+                       + ", ".join(f"`{n}`" for n in inf["sin_cedula"]))
+        if inf["sin_ficha"]:
+            st.info(f"**{len(inf['sin_ficha'])} carpeta(s) sin ficha en Equipo.** Cree la ficha o archive la carpeta: "
+                    + ", ".join(f"`{n}`" for n in inf["sin_ficha"][:15]) + (" …" if len(inf["sin_ficha"]) > 15 else ""))
+        if inf["sueltos"]:
+            st.info("**Archivos sueltos en la raíz.** Muévalos a la carpeta de su persona: "
+                    + ", ".join(f"`{n}`" for n in inf["sueltos"][:15]))
+        if not any([inf["duplicadas"], inf["sin_cedula"], inf["sin_ficha"], inf["sueltos"],
+                    inf["sin_subcarpetas"] and not aplicar]):
+            st.success("Las carpetas están en orden.")
