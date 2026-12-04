@@ -1,8 +1,8 @@
 ---
 codigo: EST-SGC-IMP-MAT-001
 titulo: Plan de implementación ISO 9001 y BASC
-version: 0.4
-fecha: 
+version: 1.0
+fecha: 04/12/2026
 firma_fecha: 
 firma_version: 
 firma_drive: 
@@ -168,3 +168,4 @@ El sistema cita 27 registros que no son documentos sino evidencia que ya vive en
 | 0.2 | Fases 0, 2 y 3 | Formatos creados el 01/12/2026 marcados como hechos; se agregan matriz legal, partes interesadas, prevención de lavado de activos y planificación de cambios, según la Matriz de cumplimiento. | 01/12/2026 |
 | 0.3 | Fases 0 y 2 | Agente de cumplimiento; se retira la consulta sobre la UAFE. | 01/12/2026 |
 | 0.4 | Fases 1, 2 y 3 | Fase 3 completada en documentos el 01/12/2026; se agrega la aprobación de los documentos nuevos. | 01/12/2026 |
+| 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |

@@ -33,20 +33,55 @@ ALCANCES = ["https://www.googleapis.com/auth/spreadsheets"]
 # ==========================================================================================
 # ENTORNO
 # ==========================================================================================
+def _secretos_streamlit():
+    """
+    Lee el secreto STREAMLIT_SECRETS: una copia exacta de los secretos de la app en
+    Streamlit (formato TOML). Así se configura un solo secreto en GitHub en lugar de siete.
+    """
+    texto = os.environ.get("STREAMLIT_SECRETS", "").strip()
+    if not texto:
+        return {}
+    try:
+        import tomllib
+        return tomllib.loads(texto)
+    except Exception as e:
+        print(f"[ERROR] El secreto STREAMLIT_SECRETS no se pudo leer como TOML: {e}")
+        sys.exit(1)
+
+
+SECRETOS = _secretos_streamlit()
+CORREO = SECRETOS.get("correo", {})
+#  Equivalencias entre las variables antiguas y el bloque [correo] de los secretos
+CLAVES_CORREO = {"SMTP_USER": "usuario", "SMTP_PASSWORD": "clave", "SMTP_HOST": "servidor",
+                 "SMTP_PORT": "puerto", "CORREO_ADMIN": "administrador"}
+
+
 def variable(nombre, obligatoria=True, defecto=""):
-    valor = os.environ.get(nombre, defecto)
+    valor = os.environ.get(nombre, "") or str(CORREO.get(CLAVES_CORREO.get(nombre, ""), "") or "") or defecto
     if obligatoria and not valor:
-        print(f"[ERROR] Falta la variable de entorno {nombre}")
+        print(f"[ERROR] Falta el dato {nombre}. Agregue el secreto STREAMLIT_SECRETS en GitHub "
+              f"(Settings → Secrets and variables → Actions) con el bloque [correo] completo.")
         sys.exit(1)
     return valor
 
 
+def credencial_google():
+    """La cuenta de servicio: del bloque [gcp_service_account] o del JSON antiguo."""
+    if "gcp_service_account" in SECRETOS:
+        return dict(SECRETOS["gcp_service_account"])
+    texto = os.environ.get("GCP_SERVICE_ACCOUNT", "").strip()
+    if not texto:
+        print("[ERROR] No hay credencial de Google. Agregue el secreto STREAMLIT_SECRETS en GitHub "
+              "(Settings → Secrets and variables → Actions) copiando los secretos de la app de Streamlit.")
+        sys.exit(1)
+    return json.loads(texto)
+
+
 def libro():
     """Abre la hoja con la credencial de la cuenta de servicio."""
-    credencial = json.loads(variable("GCP_SERVICE_ACCOUNT"))
     cliente = gspread.authorize(
-        Credentials.from_service_account_info(credencial, scopes=ALCANCES))
-    return cliente.open_by_key(os.environ.get("SHEET_ID") or cfg.SHEET_ID)
+        Credentials.from_service_account_info(credencial_google(), scopes=ALCANCES))
+    return cliente.open_by_key(os.environ.get("SHEET_ID") or SECRETOS.get("sheet_id") or cfg.SHEET_ID)
 
 
 def leer(hoja):
@@ -232,8 +267,8 @@ def enviar(destino, asunto, html):
     #  GitHub Actions entrega como texto VACÍO los secretos que no existen, así que
     #  el valor por defecto de os.environ.get() nunca se aplicaba e int("") fallaba
     #  en cada envío. Con «or» el respaldo funciona aunque el secreto no esté creado.
-    servidor = os.environ.get("SMTP_HOST", "").strip() or "smtp.gmail.com"
-    puerto = int(os.environ.get("SMTP_PORT", "").strip() or "587")
+    servidor = variable("SMTP_HOST", False).strip() or "smtp.gmail.com"
+    puerto = int(str(variable("SMTP_PORT", False)).strip() or "587")
     usuario = variable("SMTP_USER").strip()
     clave = variable("SMTP_PASSWORD").replace(" ", "")   # la contraseña de aplicación se copia con espacios
 
@@ -303,7 +338,7 @@ def main():
     #  Los administradores se definen en la hoja; la variable de entorno queda
     #  como respaldo para no depender de que alguien la haya configurado.
     destinos_admin = admins or [variable("CORREO_ADMIN")]
-    respaldo = os.environ.get("CORREO_ADMIN", "").strip()
+    respaldo = variable("CORREO_ADMIN", False).strip()
     if respaldo and respaldo not in destinos_admin:
         destinos_admin.append(respaldo)
     sin_supervisor = [a for a in avisos if not a["correo_supervisor"]]

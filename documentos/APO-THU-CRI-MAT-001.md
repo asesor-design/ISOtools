@@ -1,8 +1,8 @@
 ---
 codigo: APO-THU-CRI-MAT-001
 titulo: Matriz de cargos críticos y seguimiento de confiabilidad
-version: 0.4
-fecha: 
+version: 1.0
+fecha: 04/12/2026
 firma_fecha: 
 firma_version: 
 firma_drive: 
@@ -164,3 +164,4 @@ Todo control con vencimiento se lleva en ISOtools (Personal habilitado). Ahí ti
 | 0.2 | Personas con contrato de servicios profesionales; Expediente digital; Organización de los controles | Personas sin afiliación IESS, carpetas general y restringida, y calendario de controles. | 30/11/2026 |
 | 0.3 | Controles por nivel; Personas con contrato de servicios profesionales; Registros | Antecedentes y Fiscalía pasan de cada 3 meses a cada año; formatos de consentimiento, visita domiciliaria y declaración anual. | 01/12/2026 |
 | 0.4 | Evaluación; Señales de alerta; Servicios profesionales | Sin referencias al oficial de cumplimiento ni a la UAFE; las señales de alerta las revisa la Gerencia General. | 01/12/2026 |
+| 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |

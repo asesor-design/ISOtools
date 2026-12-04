@@ -76,6 +76,9 @@ class Doc:
     firma_fecha: str = ""      # fecha en que se firmó la copia impresa
     firma_version: str = ""    # versión que se firmó
     firma_drive: str = ""      # ID en Drive del PDF escaneado con las firmas
+    firma_elaboro: str = ""    # quién firmó cada casilla (registro de firmas en la app)
+    firma_reviso: str = ""
+    firma_aprobo: str = ""
 
     @property
     def estado_firma(self) -> tuple[str, str, str]:
