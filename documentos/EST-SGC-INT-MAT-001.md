@@ -1,8 +1,8 @@
 ---
 codigo: EST-SGC-INT-MAT-001
 titulo: Matriz de integración ISO 9001 – BASC, roles y aprobaciones
-version: 0.5
-fecha: 
+version: 1.0
+fecha: 04/12/2026
 firma_fecha: 
 firma_version: 
 firma_drive: 
@@ -169,3 +169,4 @@ Con este esquema STARTEC tendría **una política, un manual, una matriz de ries
 | 0.3 | Roles; Decisión; Matriz de decisiones sensibles | Gestión y Control designado como oficial de cumplimiento, con salvaguardas de independencia. | 30/11/2026 |
 | 0.4 | Mapa de documentos | Formatos de confiabilidad, encuesta de satisfacción, instructivo de Iristrace y acta de designación (EST-SGC-INT-REG-001) creados. | 01/12/2026 |
 | 0.5 | Aclaración; Roles; Aprobación; Decisiones sensibles | El rol de Gestión y Control es agente de cumplimiento del Sistema de Gestión Integrado: vela por que el sistema se mantenga y se cumpla. Se eliminan las funciones de antisoborno, lavado de activos y UAFE que se le habían atribuido. | 01/12/2026 |
+| 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |

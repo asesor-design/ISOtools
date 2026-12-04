@@ -11,10 +11,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Descargar el repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Preparar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
 
@@ -23,6 +23,9 @@ jobs:
 
       - name: Enviar recordatorios
         env:
+          # Recomendado: un solo secreto con la copia de los secretos de Streamlit
+          STREAMLIT_SECRETS: ${{ secrets.STREAMLIT_SECRETS }}
+          # Alternativa antigua, secreto por secreto (opcional)
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}

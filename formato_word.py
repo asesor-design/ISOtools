@@ -32,8 +32,10 @@ FUENTE = "Calibri"
 
 TIPOS = {"POL": "Política", "MAN": "Manual", "PRO": "Procedimiento", "INS": "Instructivo",
          "MAT": "Matriz", "FOR": "Formato", "REG": "Registro"}
-APRUEBA = {"POL": "Representante Legal", "MAN": "Representante Legal", "PRO": "Gerencia General",
-           "INS": "Gerencia General", "MAT": "Gerencia General"}
+#  Esquema de aprobación de STARTEC: Gestión y Control elabora; la Gerencia General revisa y aprueba.
+ELABORA = "Gestión y Control"
+REVISA = "Gerencia General"
+APRUEBA = "Gerencia General"
 
 
 # ---------------------------------------------------------------- utilidades XML
@@ -118,9 +120,9 @@ def _ancho_fijo(tabla, ancho_cm: float) -> None:
 def _aprobado(d) -> str:
     """Fecha de aprobación solo si la versión vigente tiene su firma registrada."""
     try:
-        return d.fecha if d.estado_firma[1] == "Firmado" else ""
+        return d.firma_fecha if d.estado_firma[1] == "Firmado" else ""
     except Exception:
-        return d.fecha or ""
+        return ""
 
 
 def _repetir_encabezado(fila) -> None:
@@ -208,15 +210,15 @@ def _pie(seccion) -> None:
 
 def _control(doc, d, ancho_cm: float) -> None:
     """Bloque elaboró / revisó / aprobó."""
-    tipo = d.tipo
-    elabora = d.dueno or "Gestión y Control"
-    revisa = "Gerencia General" if tipo in ("POL", "MAN") else "Gestión y Control (agente de cumplimiento)"
-    aprueba = APRUEBA.get(tipo, d.dueno or "Dueño del proceso")
+    fecha = _aprobado(d)
+    elabora = (fecha and getattr(d, "firma_elaboro", "")) or ELABORA
+    revisa = (fecha and getattr(d, "firma_reviso", "")) or REVISA
+    aprueba = (fecha and getattr(d, "firma_aprobo", "")) or APRUEBA
     t = doc.add_table(rows=4, cols=4)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.autofit = False
     filas = [("", "Elaboró", "Revisó", "Aprobó"), ("Cargo", elabora, revisa, aprueba),
-             ("Firma", "", "", ""), ("Fecha", "", "", _aprobado(d))]
+             ("Firma", "", "", ""), ("Fecha", fecha, fecha, fecha)]
     w = [2.6] + [(ancho_cm - 2.6) / 3] * 3
     for i, fila in enumerate(filas):
         for j, val in enumerate(fila):

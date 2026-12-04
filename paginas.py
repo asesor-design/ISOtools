@@ -25,7 +25,13 @@ P: dict = {}
 
 @st.cache_resource
 def repo() -> Repositorio:
-    return Repositorio()
+    r = Repositorio()
+    try:   # firmas registradas en la app (pestaña «Firmas documentos» de la hoja)
+        import firmas
+        firmas.aplicar(r)
+    except Exception:
+        pass
+    return r
 
 
 def hoy() -> date:
@@ -1060,3 +1066,80 @@ def prueba() -> None:
     if st.button("Volver a intentarlo"):
         st.session_state["prueba_ronda"] = ronda + 1
         st.rerun()
+
+
+# ==========================================================================================
+# FIRMAS
+# ==========================================================================================
+def firmas_pagina() -> None:
+    """Control de firmas: qué falta firmar y registro de las copias firmadas."""
+    import firmas
+    r = repo()
+    firmables = [d for d in r.ordenados() if d.tipo in sgc.REQUIERE_FIRMA]
+    firmados = [d for d in firmables if d.estado_firma[1] == "Firmado"]
+    pendientes = [d for d in firmables if d.estado_firma[1] != "Firmado"]
+
+    st.subheader("Firmas de los documentos")
+    st.caption("Gestión y Control elabora; la Gerencia General revisa y aprueba. La firma vale solo para la "
+               "versión firmada: si el documento cambia de versión, vuelve a quedar pendiente. Los formatos y "
+               "registros no aparecen aquí porque se firman cada vez que se llenan.")
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Documentos que se firman", len(firmables))
+    c2.metric("Firmados", len(firmados))
+    c3.metric("Pendientes", len(pendientes))
+    st.progress(len(firmados) / max(len(firmables), 1))
+
+    with st.container(border=True):
+        st.markdown("**Registrar documentos firmados**")
+        st.caption("1) Descargue el Word de cada documento (botón «Descargar Word» en su ficha), imprímalo y "
+                   "fírmelo. 2) Escanee las hojas firmadas en PDF. 3) Regístrelas aquí.")
+        with st.form("registrar_firmas", clear_on_submit=True):
+            opciones = {f"{d.codigo} · {d.titulo} (v{d.version})": d for d in pendientes}
+            elegidos = st.multiselect("Documentos firmados", list(opciones),
+                                      placeholder="Elija uno o varios documentos")
+            a, b = st.columns(2)
+            fecha = a.date_input("Fecha de la firma", value=hoy(), format="DD/MM/YYYY")
+            aprobo = b.text_input("Revisó y aprobó", value="Ec. Fernando Zapatier · Gerencia General")
+            elaboro = a.text_input("Elaboró", value="Gestión y Control")
+            obs = b.text_input("Observación (opcional)")
+            pdfs = st.file_uploader(
+                "Copias firmadas en PDF", type=["pdf"], accept_multiple_files=True,
+                help="Puede subir un PDF por documento (el nombre del archivo debe empezar con el código, "
+                     "p. ej. EST-SGC-POL-001.pdf) o un solo PDF con todo el paquete firmado.")
+            confirma = st.checkbox("Confirmo que tengo la copia física firmada de estos documentos.")
+            enviar = st.form_submit_button("Registrar firmas", type="primary", icon=":material/draw:")
+        if enviar:
+            if not elegidos:
+                st.warning("Elija al menos un documento.")
+            elif not confirma:
+                st.warning("Marque la confirmación de que tiene la copia firmada.")
+            else:
+                docs = [opciones[e] for e in elegidos]
+                propios, sueltos = {}, []
+                for f in pdfs or []:
+                    codigo = next((d.codigo for d in docs if f.name.upper().startswith(d.codigo)), None)
+                    if codigo:
+                        propios[codigo] = (f.getvalue(), f.name)
+                    else:
+                        sueltos.append(f)
+                comun = (sueltos[0].getvalue(), sueltos[0].name) if len(sueltos) == 1 else None
+                if len(sueltos) > 1:
+                    st.warning("Hay varios PDF cuyo nombre no empieza con un código elegido. Renómbrelos "
+                               "con el código del documento o suba un solo PDF con todo el paquete.")
+                else:
+                    try:
+                        with st.spinner("Guardando en Drive y en la hoja…"):
+                            n = firmas.registrar(docs, fecha.strftime("%d/%m/%Y"), elaboro.strip(),
+                                                 aprobo.strip(), aprobo.strip(), propios, comun, obs.strip())
+                        st.success(f"Se registraron {n} documento(s) como firmados.")
+                        st.rerun()
+                    except Exception as e:
+                        st.error(f"No se pudo registrar la firma: {e}")
+
+    filas = [{"Estado": f"{d.estado_firma[0]} {d.estado_firma[1]}", "Código": d.codigo, "Documento": d.titulo,
+              "Versión": d.version, "Firmado el": d.firma_fecha if d.estado_firma[1] == "Firmado" else "",
+              "Aprobó": getattr(d, "firma_aprobo", "") if d.estado_firma[1] == "Firmado" else "",
+              "Copia firmada": d.firma_url or None}
+             for d in sorted(firmables, key=lambda x: (x.estado_firma[1] == "Firmado", x.codigo))]
+    st.dataframe(pd.DataFrame(filas), hide_index=True, width="stretch",
+                 column_config={"Copia firmada": st.column_config.LinkColumn(display_text="Ver PDF")})

@@ -1,8 +1,8 @@
 ---
 codigo: EST-DIR-CTX-MAT-001
 titulo: Análisis de contexto y FODA
-version: 0.5
-fecha: 
+version: 1.0
+fecha: 04/12/2026
 firma_fecha: 
 firma_version: 
 firma_drive: 
@@ -151,3 +151,4 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | 0.3 | Fortalezas, Debilidades, Oportunidades, Amenazas, Estrategias | Infraestructura digital (Iristrace, Streamlit, sistema contable): F2 y O6 reescritos; nuevos D11, D12 y A10. | 30/11/2026 |
 | 0.4 | Debilidades, Estrategias | D1 y su estrategia: Gestión y Control es también oficial de cumplimiento. | 30/11/2026 |
 | 0.5 | Debilidades; Amenazas; Estrategias | Gestión y Control es agente de cumplimiento del sistema; se retiran las referencias a la UAFE. | 01/12/2026 |
+| 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |

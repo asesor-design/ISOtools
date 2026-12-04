@@ -134,6 +134,7 @@ P.update({
     "listado": st.Page(pg.listado, title="Listado maestro", icon=":material/table_rows:", url_path="listado"),
     "registros": st.Page(pg.registros, title="Registros", icon=":material/inventory_2:", url_path="registros"),
     "codigos": st.Page(pg.codigos, title="Códigos", icon=":material/tag:", url_path="codigos"),
+    "firmas": st.Page(pg.firmas_pagina, title="Firmas", icon=":material/draw:", url_path="firmas"),
     "riesgos": st.Page(pg.riesgos, title="Riesgos", icon=":material/warning:", url_path="riesgos"),
     "indicadores": st.Page(pg.indicadores, title="Indicadores y revisión", icon=":material/monitoring:", url_path="indicadores"),
     "nc": st.Page(pm.no_conformidades, title="No conformidades", icon=":material/report:", url_path="no-conformidades"),
@@ -150,7 +151,7 @@ P.update({
 
 nav = st.navigation({
     "": [P["inicio"]],
-    "Sistema documental": [P["documentos"], P["listado"], P["registros"], P["codigos"]],
+    "Sistema documental": [P["documentos"], P["listado"], P["firmas"], P["registros"], P["codigos"]],
     "Gestión": [P["nc"], P["riesgos"], P["indicadores"], P["organigrama"], P["cargo"]],
     "Personal habilitado": [P["hab_control"], P["hab_cargar"], P["hab_equipo"]],
     "Aprende": [P["iso"], P["glosario"], P["prueba"]],
@@ -178,7 +179,7 @@ SECCIONES = {
                 "Gestión del SGC", "No conformidades, riesgos, indicadores y responsabilidades"),
     "Aprende": (["iso", "glosario", "prueba"], "Formación · ISO 9001:2015", "Aprende el SGC",
                 "La norma explicada con los documentos de STARTEC"),
-    "Sistema documental": (["documentos", "listado", "registros", "codigos"], "Sistema de Gestión de Calidad · ISO 9001:2015",
+    "Sistema documental": (["documentos", "listado", "firmas", "registros", "codigos"], "Sistema de Gestión de Calidad · ISO 9001:2015",
                            "Sistema documental", "Políticas, manuales, procedimientos, formatos y registros"),
 }
 actual = next(((u, t, d) for _, (ks, u, t, d) in SECCIONES.items()
