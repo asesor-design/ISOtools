@@ -264,11 +264,32 @@ def cuerpo_html(titulo, intro, avisos, purgas=None):
             f'</div></body></html>')
 
 
+def enviar_por_apps_script(url, token, destino, asunto, html):
+    """Envía con MailApp de Google mediante un Apps Script publicado como aplicación web."""
+    import urllib.request
+    datos = json.dumps({"token": token, "to": destino, "subject": asunto, "html": html,
+                        "name": cfg.NOMBRE_EMPRESA}).encode()
+    pedido = urllib.request.Request(url, data=datos, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(pedido, timeout=60) as resp:
+        texto = resp.read().decode("utf-8", "replace")
+    try:
+        respuesta = json.loads(texto)
+    except Exception:
+        raise RuntimeError("El Apps Script no devolvió una respuesta válida. Revise que esté publicado como "
+                           "aplicación web con acceso «Cualquier persona».")
+    if not respuesta.get("ok"):
+        raise RuntimeError(f"El Apps Script rechazó el envío: {respuesta.get('error')}")
+    print("    (enviado por Apps Script de Google)")
+
+
 def enviar(destino, asunto, html):
     """Envía por SMTP. Con Gmail o Workspace hace falta una contraseña de aplicación."""
     #  GitHub Actions entrega como texto VACÍO los secretos que no existen, así que
     #  el valor por defecto de os.environ.get() nunca se aplicaba e int("") fallaba
     #  en cada envío. Con «or» el respaldo funciona aunque el secreto no esté creado.
+    url = str(CORREO.get("apps_script_url", "") or "").strip()
+    if url:   # vía recomendada: Google envía el correo; no hay inicio de sesión SMTP
+        return enviar_por_apps_script(url, str(CORREO.get("token", "")).strip(), destino, asunto, html)
     servidor = variable("SMTP_HOST", False).strip() or "smtp.gmail.com"
     puerto = int(str(variable("SMTP_PORT", False)).strip() or "587")
     usuario = variable("SMTP_USER").strip()
