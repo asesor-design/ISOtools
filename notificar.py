@@ -71,9 +71,11 @@ def credencial_google():
         return dict(SECRETOS["gcp_service_account"])
     texto = os.environ.get("GCP_SERVICE_ACCOUNT", "").strip()
     if not texto:
-        print("[ERROR] No hay credencial de Google. Agregue el secreto STREAMLIT_SECRETS en GitHub "
-              "(Settings → Secrets and variables → Actions) copiando los secretos de la app de Streamlit.")
-        sys.exit(1)
+        #  Sin configurar no es un fallo: se avisa en GitHub y se termina en verde,
+        #  para no llenar el correo de «All jobs have failed».
+        print("::warning title=Recordatorios sin configurar::Falta el secreto STREAMLIT_SECRETS en GitHub "
+              "(Settings → Secrets and variables → Actions). No se enviaron recordatorios.")
+        sys.exit(0)
     return json.loads(texto)
 
 
