@@ -171,7 +171,12 @@ PERMISOS = {
                     "prueba", "ayuda"},
 }
 _rol = us.rol()
-permitidas = PERMISOS.get(_rol, set(P)) if st.session_state.get("acceso_ok") else set(P)
+if not st.session_state.get("acceso_ok"):
+    permitidas = set(P)                       # antes de ingresar: para recordar el enlace pedido
+elif _rol == us.ADMIN:
+    permitidas = set(P)
+else:
+    permitidas = PERMISOS.get(_rol, PERMISOS[us.COLABORADOR])   # rol desconocido: lo mínimo
 st.session_state["paginas_permitidas"] = permitidas
 
 nav = st.navigation({
