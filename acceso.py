@@ -94,6 +94,12 @@ def _abrir_sesion(u: dict) -> None:
 
 def restaurar_sesion() -> None:
     """Retoma la sesión desde la cookie. Se llama antes de armar la navegación."""
+    if st.session_state.get("acceso_ok") and not st.session_state.get("usuario"):
+        #  Sesión abierta con la versión anterior (solo contraseña general): no tiene usuario
+        #  ni rol, así que se cierra y se pide ingresar de nuevo.
+        for k in ("acceso_ok", "acceso_cookie"):
+            st.session_state.pop(k, None)
+        st.session_state["acceso_borrar_cookie"] = True
     if st.session_state.get("acceso_ok") or st.session_state.get("acceso_salio") or not _clave_configurada():
         return
     u = _leer_sello(_cookie_actual())
