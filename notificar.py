@@ -281,15 +281,37 @@ def enviar(destino, asunto, html):
     mensaje.set_content("Este recordatorio requiere un lector de correo con HTML.")
     mensaje.add_alternative(html, subtype="html")
 
-    if puerto == 465:                       # SSL directo (algunos proveedores)
-        with smtplib.SMTP_SSL(servidor, puerto, timeout=30) as smtp:
+    def por_ssl(host, port):
+        with smtplib.SMTP_SSL(host, port, timeout=30) as smtp:
             smtp.login(usuario, clave)
             smtp.send_message(mensaje)
-        return
-    with smtplib.SMTP(servidor, puerto, timeout=30) as smtp:
-        smtp.starttls()
-        smtp.login(usuario, clave)
-        smtp.send_message(mensaje)
+
+    def por_starttls(host, port):
+        with smtplib.SMTP(host, port, timeout=30) as smtp:
+            smtp.ehlo()
+            smtp.starttls()
+            smtp.ehlo()
+            smtp.login(usuario, clave)
+            smtp.send_message(mensaje)
+
+    #  Primero lo configurado; si la conexión se cae, la otra modalidad de Google.
+    intentos = [(por_ssl if puerto == 465 else por_starttls, servidor, puerto)]
+    for alterna in [(por_starttls, "smtp.gmail.com", 587), (por_ssl, "smtp.gmail.com", 465)]:
+        if alterna[1:] != (servidor, puerto):
+            intentos.append(alterna)
+    ultimo = None
+    for funcion, host, port in intentos:
+        try:
+            funcion(host, port)
+            print(f"    (enviado por {host}:{port})")
+            return
+        except smtplib.SMTPAuthenticationError as e:
+            raise RuntimeError(f"{host}:{port} rechazó el usuario o la clave ({e.smtp_code}). Use una "
+                               f"contraseña de aplicación de Google, no la contraseña normal.") from e
+        except Exception as e:
+            print(f"    [aviso] {host}:{port} falló: {type(e).__name__}: {e}")
+            ultimo = e
+    raise RuntimeError(f"No se pudo enviar por ningún servidor: {ultimo}")
 
 
 # ==========================================================================================
