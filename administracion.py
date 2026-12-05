@@ -1,0 +1,181 @@
+"""Administración: usuarios, auditoría de uso y movimientos (solo Administrador)."""
+from __future__ import annotations
+
+from datetime import timedelta
+
+import pandas as pd
+import streamlit as st
+
+import usuarios as us
+
+EVENTOS = {
+    "INICIO_SESION": "Inicio de sesión", "FALLO_INICIO": "Intento fallido", "CIERRE_SESION": "Cierre de sesión",
+    "VISITA": "Visita de página", "CAMBIO_CLAVE": "Cambio de contraseña", "FIRMA_REGISTRADA": "Firma registrada",
+    "USUARIO_CREADO": "Usuario creado", "USUARIO_EDITADO": "Usuario editado", "CLAVE_RESTABLECIDA": "Contraseña restablecida",
+}
+
+
+def pagina() -> None:
+    if not us.es_admin():
+        st.error("Solo el administrador puede ver esta página.")
+        st.stop()
+    t_us, t_au, t_mo = st.tabs(["Usuarios", "Auditoría de uso", "Movimientos de datos"])
+    with t_us:
+        _usuarios()
+    with t_au:
+        _auditoria()
+    with t_mo:
+        _movimientos()
+
+
+# ------------------------------------------------------------------ usuarios
+def _mostrar_temporal(usuario: str, temporal: str) -> None:
+    st.success(f"Contraseña temporal de **{usuario}** (se muestra una sola vez; al entrar deberá cambiarla):")
+    st.code(temporal, language=None)
+
+
+def _usuarios() -> None:
+    try:
+        df = us.tabla_usuarios()
+    except Exception as e:
+        st.error(f"No se pudo leer la pestaña «Usuarios» de la hoja: {e}")
+        return
+    actual = us.actual()
+    if actual.get("Usuario") == "acceso-general":
+        st.warning("Está usando la **contraseña general**. Cree primero su propio usuario como Administrador: "
+                   "en cuanto exista un usuario, la contraseña general deja de abrir la app.")
+
+    temp = st.session_state.pop("adm_temporal", None)
+    if temp:
+        _mostrar_temporal(*temp)
+
+    with st.expander("Roles y lo que puede ver cada uno"):
+        for rol, desc in us.DESCRIPCION_ROLES.items():
+            st.markdown(f"- **{rol}:** {desc}")
+
+    with st.container(border=True):
+        st.markdown("**Nuevo usuario**")
+        with st.form("nuevo_usuario", clear_on_submit=True):
+            a, b, c = st.columns([2.2, 2.2, 1.3])
+            usuario = a.text_input("Usuario (correo)", placeholder="nombre@startec.com.ec")
+            nombre = b.text_input("Nombre completo")
+            rol = c.selectbox("Rol", us.ROLES, index=2)
+            crear = st.form_submit_button("Crear usuario", type="primary", icon=":material/person_add:")
+        if crear:
+            if "@" not in usuario or not nombre.strip():
+                st.error("Escriba un correo válido y el nombre.")
+            else:
+                try:
+                    temporal = us.crear(usuario, nombre, rol, actual.get("Usuario", ""))
+                    us.auditar("USUARIO_CREADO", "Administración", f"{us.normalizar_usuario(usuario)} · {rol}")
+                    st.session_state["adm_temporal"] = (us.normalizar_usuario(usuario), temporal)
+                    st.rerun()
+                except ValueError as e:
+                    st.error(str(e))
+
+    if df.empty:
+        st.info("Aún no hay usuarios. Cree el suyo como Administrador.")
+        return
+
+    vista = df[["Usuario", "Nombre", "Rol", "Estado", "Ultimo_Acceso", "Creado"]].rename(
+        columns={"Ultimo_Acceso": "Último acceso"})
+    st.dataframe(vista, hide_index=True, width="stretch")
+
+    with st.container(border=True):
+        st.markdown("**Editar un usuario**")
+        elegido = st.selectbox("Usuario", df["Usuario"].tolist(), key="adm_sel")
+        u = us.buscar(elegido) or {}
+        a, b, c = st.columns(3)
+        nuevo_rol = a.selectbox("Rol", us.ROLES, index=us.ROLES.index(u.get("Rol")) if u.get("Rol") in us.ROLES else 2,
+                                key=f"adm_rol_{elegido}")
+        nuevo_estado = b.selectbox("Estado", ["ACTIVO", "INACTIVO"],
+                                   index=0 if str(u.get("Estado", "")).upper() == "ACTIVO" else 1,
+                                   key=f"adm_est_{elegido}")
+        c.write("")
+        if c.button("Guardar cambios", key="adm_guardar", width="stretch"):
+            if elegido == actual.get("Usuario") and (nuevo_rol != us.ADMIN or nuevo_estado != "ACTIVO"):
+                st.error("No puede quitarse a sí mismo el rol de Administrador ni desactivarse.")
+            else:
+                us.editar(elegido, Rol=nuevo_rol, Estado=nuevo_estado)
+                us.auditar("USUARIO_EDITADO", "Administración", f"{elegido} · {nuevo_rol} · {nuevo_estado}")
+                st.success("Cambios guardados.")
+                st.rerun()
+        if st.button("Restablecer contraseña", key="adm_reset", icon=":material/lock_reset:"):
+            temporal = us.restablecer(elegido)
+            us.auditar("CLAVE_RESTABLECIDA", "Administración", elegido)
+            st.session_state["adm_temporal"] = (elegido, temporal)
+            st.rerun()
+
+
+# ------------------------------------------------------------------ auditoría
+def _auditoria() -> None:
+    df = us.leer_auditoria()
+    if df.empty:
+        st.info("Aún no hay eventos registrados. Se anotan desde el primer ingreso con usuario.")
+        return
+    hoy = pd.Timestamp.now().normalize()
+    a, b, c = st.columns([1.6, 1.6, 1.6])
+    rango = a.date_input("Período", value=((hoy - timedelta(days=7)).date(), hoy.date()), format="DD/MM/YYYY")
+    quienes = b.multiselect("Usuarios", sorted(x for x in df["Usuario"].unique() if x), placeholder="Todos")
+    tipos = c.multiselect("Eventos", sorted(df["Evento"].unique()), placeholder="Todos",
+                          format_func=lambda e: EVENTOS.get(e, e))
+    f = df.copy()
+    if isinstance(rango, (tuple, list)) and len(rango) == 2:
+        f = f[(f["Fecha"] >= pd.Timestamp(rango[0])) & (f["Fecha"] < pd.Timestamp(rango[1]) + pd.Timedelta(days=1))]
+    if quienes:
+        f = f[f["Usuario"].isin(quienes)]
+    if tipos:
+        f = f[f["Evento"].isin(tipos)]
+
+    k1, k2, k3, k4 = st.columns(4)
+    k1.metric("Usuarios activos", f.loc[f["Evento"] == "INICIO_SESION", "Usuario"].nunique())
+    k2.metric("Inicios de sesión", int((f["Evento"] == "INICIO_SESION").sum()))
+    k3.metric("Intentos fallidos", int((f["Evento"] == "FALLO_INICIO").sum()))
+    k4.metric("Páginas visitadas", int((f["Evento"] == "VISITA").sum()))
+
+    fallidos = f[f["Evento"] == "FALLO_INICIO"]
+    if len(fallidos) >= 5:
+        st.warning(f"{len(fallidos)} intentos fallidos en el período. Revise si alguien intenta adivinar contraseñas.")
+
+    izq, der = st.columns(2)
+    with izq:
+        st.markdown("**Actividad por día**")
+        por_dia = f.dropna(subset=["Fecha"]).groupby(f["Fecha"].dt.date).size()
+        if not por_dia.empty:
+            st.bar_chart(por_dia, height=220, color="#2F6DAA")
+    with der:
+        st.markdown("**Páginas más usadas**")
+        top = (f[f["Evento"] == "VISITA"].groupby("Pagina").size().sort_values(ascending=False).head(8)
+               .reset_index(name="Visitas"))
+        st.dataframe(top, hide_index=True, width="stretch")
+
+    st.markdown("**Uso por usuario**")
+    resumen = (f.groupby(["Usuario", "Nombre"]).agg(
+        Sesiones=("Evento", lambda x: (x == "INICIO_SESION").sum()),
+        Visitas=("Evento", lambda x: (x == "VISITA").sum()),
+        Ultimo=("Marca_Temporal", "first")).reset_index().rename(columns={"Ultimo": "Última actividad"}))
+    st.dataframe(resumen, hide_index=True, width="stretch")
+
+    st.markdown("**Detalle de eventos**")
+    detalle = f[["Marca_Temporal", "Usuario", "Rol", "Evento", "Pagina", "Detalle", "IP"]].copy()
+    detalle["Evento"] = detalle["Evento"].map(lambda e: EVENTOS.get(e, e))
+    st.dataframe(detalle.rename(columns={"Marca_Temporal": "Fecha y hora", "Pagina": "Página"}),
+                 hide_index=True, width="stretch", height=380)
+    st.download_button("Descargar auditoría (CSV)", detalle.to_csv(index=False).encode("utf-8-sig"),
+                       file_name="auditoria_isotools.csv", mime="text/csv", icon=":material/download:")
+
+
+def _movimientos() -> None:
+    st.caption("Cambios hechos en los datos (fichas, certificados, estados) desde la app. Es un registro de "
+               "solo-anexado: no se edita ni se borra.")
+    try:
+        import personas
+        df = personas.bitacora(500)
+    except Exception as e:
+        st.error(f"No se pudo leer la bitácora: {e}")
+        return
+    if df.empty:
+        st.info("Sin movimientos registrados.")
+        return
+    st.dataframe(df.rename(columns={"Marca_Temporal": "Fecha y hora", "Accion": "Acción",
+                                    "Origen": "Hecho por"}), hide_index=True, width="stretch", height=420)

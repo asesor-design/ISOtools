@@ -54,7 +54,7 @@ def hoja_bitacora():
     return _abrir(cfg.HOJA_BITACORA, cfg.COLUMNAS_BITACORA)
 
 
-def registrar(accion, entidad, detalle="", origen="Aplicación"):
+def registrar(accion, entidad, detalle="", origen=None):
     """
     Anota un hecho en la bitácora de auditoría.
 
@@ -65,6 +65,12 @@ def registrar(accion, entidad, detalle="", origen="Aplicación"):
     Falla en silencio a propósito: un problema al escribir la bitácora no debe
     impedir la operación que el usuario estaba haciendo.
     """
+    if origen is None:   # quién hizo el movimiento (usuario de la sesión)
+        try:
+            u = st.session_state.get("usuario") or {}
+            origen = f"Aplicación · {u.get('Nombre') or u.get('Usuario')}" if u else "Aplicación"
+        except Exception:
+            origen = "Aplicación"
     try:
         hoja, encabezados = hoja_bitacora()
         fila = {"Marca_Temporal": r.sello(), "Accion": accion,

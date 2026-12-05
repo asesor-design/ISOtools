@@ -104,6 +104,34 @@ def leer(hoja):
 # ==========================================================================================
 # CÁLCULO
 # ==========================================================================================
+def _norm(texto):
+    """Nombre comparable: sin tildes, sin mayúsculas y sin importar el orden de las palabras."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode().lower()
+    return " ".join(sorted(t.split()))
+
+
+def cadena_superiores(supervisor, fichas_por_nombre, correos, niveles=3):
+    """
+    Correos de los jefes del supervisor (escalamiento por jerarquía): si el supervisor
+    de un técnico tiene a su vez un supervisor en su ficha (p. ej. la Jefa de
+    Operaciones), ese jefe también recibe el aviso de ese equipo.
+    """
+    correos_norm = {_norm(k): v for k, v in correos.items()}
+    salida, actual, vistos = [], supervisor, {_norm(supervisor)}
+    for _ in range(niveles):
+        ficha = fichas_por_nombre.get(_norm(actual))
+        jefe = str((ficha or {}).get("Supervisor", "")).strip()
+        if not jefe or _norm(jefe) in vistos:
+            break
+        vistos.add(_norm(jefe))
+        correo = correos_norm.get(_norm(jefe), "")
+        if correo:
+            salida.append(correo)
+        actual = jefe
+    return salida
+
+
 def recopilar():
     """
     Devuelve (avisos, purgas).
@@ -135,6 +163,8 @@ def recopilar():
                 admins.append(correo)
     except gspread.WorksheetNotFound:
         pass
+
+    fichas_por_nombre = {_norm(f.get("Nombre")): f for f in fichas.values()}
 
     try:
         documentos = leer(lb.get_worksheet_by_id(int(cfg.SHEET_GID)))
@@ -168,6 +198,7 @@ def recopilar():
             continue
 
         supervisor = str(ficha.get("Supervisor", "")).strip()
+        superiores = cadena_superiores(supervisor, fichas_por_nombre, correos)
         avisos.append({
             "cedula": r.cedula_visible(cedula),
             "nombre": ficha.get("Nombre") or doc.get("Nombre", ""),
@@ -175,6 +206,7 @@ def recopilar():
             "etiqueta": str(ficha.get("Etiqueta", "")).strip(),
             "supervisor": supervisor,
             "correo_supervisor": correos.get(supervisor, ""),
+            "correos_superiores": superiores,
             "tipo": doc.get("Tipo_Documento", ""),
             "caducidad": caducidad,
             "revision": doc.get("Fecha_Revision", ""),
@@ -358,10 +390,16 @@ def main():
         return
 
     # Un correo por supervisor, solo con su gente
+    destinos_admin_previos = {c.lower() for c in admins} | {variable("CORREO_ADMIN", False).strip().lower()}
     por_supervisor = {}
     for a in avisos:
-        if a["correo_supervisor"]:
-            por_supervisor.setdefault(a["correo_supervisor"], []).append(a)
+        destinos = [a["correo_supervisor"]] + a.get("correos_superiores", [])
+        for correo in dict.fromkeys(c for c in destinos if c):
+            #  El administrador ya recibe el consolidado: no se le duplica el aviso por equipo,
+            #  salvo que sea el supervisor directo.
+            if correo.lower() in destinos_admin_previos and correo != a["correo_supervisor"]:
+                continue
+            por_supervisor.setdefault(correo, []).append(a)
 
     if prueba:
         for a in avisos:

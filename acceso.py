@@ -1,51 +1,74 @@
 """
-Acceso con contraseña a ISOtools.
+Acceso a ISOtools con usuario y contraseña individuales.
 
-La app puede publicarse como pública en Streamlit Community Cloud y seguir
-protegida: nadie ve una página sin escribir la clave. La clave vive en los
-secretos de la app, nunca en el código:
+Los usuarios viven en la pestaña «Usuarios» de la hoja (ver usuarios.py). La clave
+general de los secretos ([acceso] clave) queda solo para dos casos:
+  · el primer ingreso, mientras no exista ningún usuario creado, y
+  · una emergencia en la que la hoja de Google no responde.
+En ambos casos la sesión queda registrada como «Acceso general».
 
-    [acceso]
-    clave = "una-clave-larga"
-
-Si no hay clave configurada la app no se abre (falla cerrada), para que un
-despliegue con los secretos incompletos no quede expuesto por descuido.
+La sesión se recuerda 12 horas en el navegador con una cookie firmada (HMAC). La firma
+incluye parte de la huella de la contraseña: si la contraseña cambia, la cookie deja de valer.
 """
+import base64
 import hashlib
 import hmac
+import secrets
 import time
 
 import streamlit as st
 
 import estilos
+import usuarios as us
 
-INTENTOS_MAX = 5          # intentos fallidos antes de bloquear
-BLOQUEO_SEG = 60          # segundos de espera tras agotar los intentos
-
-#  Sesión recordada en el navegador. Los enlaces a documentos recargan la página
-#  y Streamlit abre una sesión nueva; sin esto, cada clic volvía a pedir la clave.
-#  La cookie guarda solo un sello firmado con la clave (no la clave): caduca sola
-#  y deja de valer en cuanto se cambia la contraseña en los secretos.
 COOKIE = "isotools_sesion"
-DURACION_SEG = 12 * 3600  # una jornada de trabajo
+DURACION_SEG = 12 * 3600
+GENERAL = {"Usuario": "acceso-general", "Nombre": "Acceso general", "Rol": us.ADMIN}
 
 
-def _firma(clave: str, vence: int) -> str:
-    return hmac.new(clave.encode(), f"isotools|{vence}".encode(), hashlib.sha256).hexdigest()
-
-
-def _sello(clave: str) -> str:
-    vence = int(time.time()) + DURACION_SEG
-    return f"{vence}.{_firma(clave, vence)}"
-
-
-def _sello_valido(sello: str, clave: str) -> bool:
+def _clave_configurada() -> str:
     try:
-        vence_txt, firma = str(sello).split(".", 1)
+        return str(st.secrets["acceso"]["clave"]).strip()
+    except Exception:
+        return ""
+
+
+def _firma(usuario: str, vence: int, ancla: str) -> str:
+    return hmac.new(_clave_configurada().encode(), f"isotools|{usuario}|{vence}|{ancla}".encode(),
+                    hashlib.sha256).hexdigest()
+
+
+def _ancla(u: dict) -> str:
+    return str(u.get("Clave_Hash", ""))[-16:] if u.get("Usuario") != GENERAL["Usuario"] else "general"
+
+
+def _sello(u: dict) -> str:
+    vence = int(time.time()) + DURACION_SEG
+    nombre = base64.urlsafe_b64encode(u["Usuario"].encode()).decode().rstrip("=")
+    return f"{nombre}.{vence}.{_firma(u['Usuario'], vence, _ancla(u))}"
+
+
+def _leer_sello(sello: str) -> dict | None:
+    try:
+        nombre, vence_txt, firma = str(sello).split(".", 2)
+        usuario = base64.urlsafe_b64decode(nombre + "=" * (-len(nombre) % 4)).decode()
         vence = int(vence_txt)
-    except (ValueError, AttributeError):
-        return False
-    return vence > time.time() and hmac.compare_digest(firma, _firma(clave, vence))
+    except Exception:
+        return None
+    if vence <= time.time():
+        return None
+    if usuario == GENERAL["Usuario"]:
+        u = dict(GENERAL)
+        if us.hay_usuarios():          # con usuarios creados la clave general ya no abre sesiones
+            return None
+    else:
+        try:
+            u = us.buscar(usuario)
+        except Exception:
+            return None
+        if not u or str(u.get("Estado", "")).upper() != "ACTIVO":
+            return None
+    return u if hmac.compare_digest(firma, _firma(usuario, vence, _ancla(u))) else None
 
 
 def _cookie_actual() -> str:
@@ -56,95 +79,146 @@ def _cookie_actual() -> str:
 
 
 def _escribir_cookie(valor: str, segundos: int) -> None:
-    """Escribe (o borra, con 0 segundos) la cookie desde el navegador."""
     st.sidebar.html(
         "<script>(function(){var s=location.protocol==='https:'?'; Secure':'';"
         f"document.cookie='{COOKIE}={valor}; path=/; max-age={segundos}; SameSite=Lax'+s;}})();</script>",
         width="content", unsafe_allow_javascript=True)
 
 
-def _clave_configurada() -> str:
-    try:
-        return str(st.secrets["acceso"]["clave"]).strip()
-    except Exception:
-        return ""
+def _abrir_sesion(u: dict) -> None:
+    datos = {k: u.get(k, "") for k in ("Usuario", "Nombre", "Rol", "Debe_Cambiar", "Clave_Hash")}
+    st.session_state["usuario"] = datos
+    st.session_state["acceso_ok"] = True
+    st.session_state.setdefault("sesion_id", secrets.token_hex(4))
 
 
 def restaurar_sesion() -> None:
-    """
-    Si el navegador trae una cookie válida, da la sesión por iniciada.
-    Se llama al principio de app.py, antes de armar la navegación, para que el
-    menú lateral aparezca desde la primera carga.
-    """
-    clave = _clave_configurada()
-    if (not st.session_state.get("acceso_ok") and clave and not st.session_state.get("acceso_salio")
-            and _sello_valido(_cookie_actual(), clave)):
-        st.session_state["acceso_ok"] = True
+    """Retoma la sesión desde la cookie. Se llama antes de armar la navegación."""
+    if st.session_state.get("acceso_ok") or st.session_state.get("acceso_salio") or not _clave_configurada():
+        return
+    u = _leer_sello(_cookie_actual())
+    if u:
+        _abrir_sesion(u)
         st.session_state["acceso_cookie"] = True
 
 
+def _cambio_obligatorio() -> None:
+    """Primer ingreso o contraseña restablecida: hay que elegir una propia."""
+    u = us.actual()
+    _, centro, _ = st.columns([1, 1.4, 1])
+    with centro:
+        st.markdown(estilos.cabecera(None, titulo="Elija su contraseña", unidad="ISOtools · STARTEC S.A."),
+                    unsafe_allow_html=True)
+        st.info(f"Hola, {u.get('Nombre') or u.get('Usuario')}. Por seguridad, reemplace la contraseña temporal "
+                "por una que solo usted conozca (mínimo 8 caracteres, con letras y números).")
+        with st.form("cambio_clave"):
+            n1 = st.text_input("Nueva contraseña", type="password")
+            n2 = st.text_input("Repita la contraseña", type="password")
+            ok = st.form_submit_button("Guardar y entrar", type="primary", width="stretch")
+        if ok:
+            problema = us.problema_clave(n1)
+            if problema:
+                st.error(problema)
+            elif n1 != n2:
+                st.error("Las contraseñas no coinciden.")
+            else:
+                us.cambiar_clave(u["Usuario"], n1)
+                nuevo = us.buscar(u["Usuario"])
+                _abrir_sesion(nuevo)
+                _escribir_cookie(_sello(nuevo), DURACION_SEG)
+                us.auditar("CAMBIO_CLAVE", detalle="Contraseña propia definida")
+                st.rerun()
+    st.stop()
+
+
 def verificar() -> None:
-    """Muestra el ingreso y detiene la página hasta que la clave sea correcta."""
-    clave_ok = _clave_configurada()
+    """Muestra el ingreso y detiene la página hasta que haya una sesión válida."""
     restaurar_sesion()
     if st.session_state.get("acceso_ok"):
+        u = us.actual()
+        if str(u.get("Debe_Cambiar", "")).upper() == "SI":
+            _cambio_obligatorio()
         if not st.session_state.get("acceso_cookie"):
-            _escribir_cookie(_sello(clave_ok), DURACION_SEG)
+            _escribir_cookie(_sello(u), DURACION_SEG)
             st.session_state["acceso_cookie"] = True
         destino = st.session_state.pop("acceso_destino", None)
         if destino and not st.query_params.to_dict():
             st.query_params.update(destino)
         return
+
     if st.session_state.pop("acceso_borrar_cookie", False):
         _escribir_cookie("", 0)
     if st.query_params.to_dict():
         st.session_state["acceso_destino"] = st.query_params.to_dict()
 
-    st.markdown(estilos.cabecera(None, titulo="ISOtools",
-                                 unidad="Sistema de Gestión de Calidad · ISO 9001:2015"),
+    st.markdown(estilos.cabecera(None, titulo="ISOtools", unidad="Sistema de Gestión Integrado · ISO 9001 · BASC"),
                 unsafe_allow_html=True)
-    clave = _clave_configurada()
+    general = _clave_configurada()
     _, centro, _ = st.columns([1, 1.4, 1])
     with centro:
-        if not clave:
+        if not general:
             st.markdown(estilos.aviso(
-                "error", "Falta configurar la contraseña",
-                "Agrega en Settings ▸ Secrets de la app el bloque<br><code>[acceso]</code><br>"
+                "error", "Falta configurar el acceso",
+                "Agrega en Settings ▸ Secrets el bloque<br><code>[acceso]</code><br>"
                 "<code>clave = \"tu-clave\"</code><br>y vuelve a cargar la página."), unsafe_allow_html=True)
             st.stop()
 
-        espera = st.session_state.get("acceso_bloqueo", 0) - time.time()
+        try:
+            existen = not us.tabla_usuarios().empty
+            hoja_ok = True
+        except Exception:
+            existen, hoja_ok = False, False
+
         with st.form("ingreso", border=True):
             st.markdown("**Acceso restringido al personal de STARTEC S.A.**")
+            usuario = st.text_input("Usuario", placeholder="nombre@startec.com.ec",
+                                    disabled=not existen and hoja_ok, key="acceso_usuario")
             escrita = st.text_input("Contraseña", type="password", key="acceso_clave")
             entrar = st.form_submit_button("Entrar", type="primary", width="stretch")
+        if not existen:
+            st.caption("Primer ingreso: use la contraseña general y cree los usuarios en Administración."
+                       if hoja_ok else "La base de usuarios no responde: solo se admite la contraseña general.")
 
         if entrar:
+            clave_u = usuario.strip() or GENERAL["Usuario"]
+            espera = us.bloqueado(clave_u)
             if espera > 0:
-                st.warning(f"Demasiados intentos. Espera {int(espera) + 1} segundos.")
-            elif hmac.compare_digest(escrita.encode(), clave.encode()):
-                st.session_state["acceso_ok"] = True
+                st.warning(f"Demasiados intentos. Espere {espera // 60 + 1} minuto(s).")
+                st.stop()
+            u = None
+            if existen:
+                cand = us.buscar(usuario)
+                if cand and str(cand.get("Estado", "")).upper() == "ACTIVO" and \
+                        us.verificar_clave(escrita, cand.get("Clave_Hash", "")):
+                    u = cand
+            elif hmac.compare_digest(escrita.encode(), general.encode()):
+                u = dict(GENERAL)
+            if u:
+                us.limpiar_fallos(clave_u)
+                _abrir_sesion(u)
                 st.session_state.pop("acceso_salio", None)
-                st.session_state.pop("acceso_fallos", None)
+                us.auditar("INICIO_SESION", usuario=u)
+                if u["Usuario"] != GENERAL["Usuario"]:
+                    us.marcar_acceso(u["Usuario"])
                 st.rerun()
+            restantes = us.anotar_fallo(clave_u)
+            us.auditar("FALLO_INICIO", detalle=f"Usuario escrito: {usuario.strip()[:60]}",
+                       usuario={"Usuario": us.normalizar_usuario(usuario)})
+            if restantes <= 0:
+                st.error("Usuario o contraseña incorrectos. Ingreso bloqueado 15 minutos.")
             else:
-                fallos = st.session_state.get("acceso_fallos", 0) + 1
-                st.session_state["acceso_fallos"] = fallos
-                if fallos >= INTENTOS_MAX:
-                    st.session_state["acceso_bloqueo"] = time.time() + BLOQUEO_SEG
-                    st.session_state["acceso_fallos"] = 0
-                    st.error(f"Contraseña incorrecta. Ingreso bloqueado {BLOQUEO_SEG} segundos.")
-                else:
-                    st.error(f"Contraseña incorrecta. Te quedan {INTENTOS_MAX - fallos} intento(s).")
-        st.caption("¿No tienes la contraseña? Pídela a Gestión y Control.")
+                st.error(f"Usuario o contraseña incorrectos. Le quedan {restantes} intento(s).")
+        st.caption("¿Olvidó su contraseña? Pida a Gestión y Control que la restablezca.")
     st.stop()
 
 
 def boton_salir() -> None:
-    """Cierra la sesión desde la barra lateral."""
+    u = us.actual()
+    st.sidebar.caption(f"Sesión: **{u.get('Nombre') or u.get('Usuario', '')}** · {u.get('Rol', '')}")
     if st.sidebar.button("Cerrar sesión", width="stretch"):
-        for k in ("acceso_ok", "acceso_fallos", "acceso_bloqueo", "acceso_cookie"):
+        us.auditar("CIERRE_SESION")
+        for k in ("acceso_ok", "acceso_cookie", "usuario", "pagina_auditada"):
             st.session_state.pop(k, None)
-        st.session_state["acceso_salio"] = True        # no reingresar con la cookie vieja
+        st.session_state["acceso_salio"] = True
         st.session_state["acceso_borrar_cookie"] = True
         st.rerun()
