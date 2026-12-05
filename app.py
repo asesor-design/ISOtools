@@ -13,6 +13,8 @@ from pathlib import Path
 import streamlit as st
 
 import acceso
+import administracion
+import usuarios as us
 import control_documental as cd
 import estilos
 import pagina_mejora as pm
@@ -147,15 +149,34 @@ P.update({
     "glosario": st.Page(pg.glosario, title="Glosario", icon=":material/menu_book:", url_path="glosario"),
     "prueba": st.Page(pg.prueba, title="Ponte a prueba", icon=":material/quiz:", url_path="prueba"),
     "ayuda": st.Page(pg.ayuda, title="Ayuda", icon=":material/help:", url_path="ayuda"),
+    "admin": st.Page(administracion.pagina, title="Usuarios y auditoría", icon=":material/admin_panel_settings:",
+                     url_path="administracion"),
 })
 
+#  Menú según el rol del usuario (usuarios.py)
+MENU = {
+    "": ["inicio"],
+    "Sistema documental": ["documentos", "listado", "firmas", "registros", "codigos"],
+    "Gestión": ["nc", "riesgos", "indicadores", "organigrama", "cargo"],
+    "Personal habilitado": ["hab_control", "hab_cargar", "hab_equipo"],
+    "Aprende": ["iso", "glosario", "prueba"],
+    "Soporte": ["ayuda"],
+    "Administración": ["admin"],
+}
+PERMISOS = {
+    us.COLABORADOR: {"inicio", "documentos", "listado", "registros", "codigos", "nc", "organigrama", "cargo",
+                     "iso", "glosario", "prueba", "ayuda"},
+    us.SUPERVISOR: {"inicio", "documentos", "listado", "firmas", "registros", "codigos", "nc", "riesgos",
+                    "indicadores", "organigrama", "cargo", "hab_control", "hab_cargar", "iso", "glosario",
+                    "prueba", "ayuda"},
+}
+_rol = us.rol()
+permitidas = PERMISOS.get(_rol, set(P)) if st.session_state.get("acceso_ok") else set(P)
+st.session_state["paginas_permitidas"] = permitidas
+
 nav = st.navigation({
-    "": [P["inicio"]],
-    "Sistema documental": [P["documentos"], P["listado"], P["firmas"], P["registros"], P["codigos"]],
-    "Gestión": [P["nc"], P["riesgos"], P["indicadores"], P["organigrama"], P["cargo"]],
-    "Personal habilitado": [P["hab_control"], P["hab_cargar"], P["hab_equipo"]],
-    "Aprende": [P["iso"], P["glosario"], P["prueba"]],
-    "Soporte": [P["ayuda"]],
+    seccion: [P[k] for k in claves if k in permitidas]
+    for seccion, claves in MENU.items() if any(k in permitidas for k in claves)
 }, expanded=True, position="sidebar" if st.session_state.get("acceso_ok") else "hidden")
 
 # Nada se muestra sin la contraseña (secreto [acceso] clave). La navegación se declara
@@ -170,6 +191,11 @@ with st.sidebar.form("buscar", clear_on_submit=True, border=False):
 
 acceso.boton_salir()
 
+#  Auditoría: una anotación por cada página que se abre (no por cada clic dentro de ella)
+if st.session_state.get("pagina_auditada") != nav.url_path:
+    st.session_state["pagina_auditada"] = nav.url_path
+    us.auditar("VISITA", nav.title)
+
 
 SECCIONES = {
     "Personal habilitado": (["hab_control", "hab_cargar", "hab_equipo"],
@@ -179,6 +205,8 @@ SECCIONES = {
                 "Gestión del SGC", "No conformidades, riesgos, indicadores y responsabilidades"),
     "Aprende": (["iso", "glosario", "prueba"], "Formación · ISO 9001:2015", "Aprende el SGC",
                 "La norma explicada con los documentos de STARTEC"),
+    "Administración": (["admin"], "Sistema de Gestión Integrado · ISO 9001 · BASC", "Usuarios y auditoría",
+                       "Quién entra, qué consulta y qué cambia"),
     "Sistema documental": (["documentos", "listado", "firmas", "registros", "codigos"], "Sistema de Gestión de Calidad · ISO 9001:2015",
                            "Sistema documental", "Políticas, manuales, procedimientos, formatos y registros"),
 }

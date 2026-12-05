@@ -24,6 +24,11 @@ P: dict = {}
 
 
 @st.cache_resource
+def permitida(clave: str) -> bool:
+    """¿La página está en el menú del usuario actual? (enlaces a páginas restringidas)"""
+    return clave in st.session_state.get("paginas_permitidas", P.keys())
+
+
 def repo() -> Repositorio:
     r = Repositorio()
     try:   # firmas registradas en la app (pestaña «Firmas documentos» de la hoja)
@@ -345,12 +350,13 @@ def inicio() -> None:
                 a, b = st.columns([3.2, 1.6], vertical_alignment="center")
                 a.markdown(f'<div class="pendiente {nivel}"><b>{titulo}</b><small>{html.escape(detalle)}</small></div>',
                            unsafe_allow_html=True)
-                b.page_link(P[destino], label="Resolver")
+                if permitida(destino):
+                    b.page_link(P[destino], label="Resolver")
 
     st.markdown('<div class="rotulo"><h2>Accesos rápidos</h2><p>Las tareas más frecuentes, a un clic</p></div>',
                 unsafe_allow_html=True)
     cols = st.columns(4)
-    for i, (titulo, sub, destino, code) in enumerate(TAREAS):
+    for i, (titulo, sub, destino, code) in enumerate([t for t in TAREAS if t[2] == "doc" or permitida(t[2])]):
         with cols[i % 4].container(border=True):
             st.markdown(f'<div class="tarea"><b>{titulo}</b><small>{sub}</small></div>', unsafe_allow_html=True)
             if destino == "doc":
@@ -489,7 +495,7 @@ def ficha(code: str) -> None:
             f2.link_button("Ver copia firmada", d.firma_url, icon=":material/draw:", width="stretch")
     st.page_link(P["nc"], label="¿Algo de este documento no se está cumpliendo? Repórtelo como no conformidad",
                  icon=":material/report:", query_params={"doc_nc": code})
-    if code in ("APO-THU-CER-INS-001", "APO-THU-GDR-MAT-001"):
+    if code in ("APO-THU-CER-INS-001", "APO-THU-GDR-MAT-001") and permitida("hab_control"):
         with b4:
             st.page_link(P["hab_control"], label="Ver el estado real del personal →")
 
@@ -824,7 +830,8 @@ def mi_cargo() -> None:
             for k, v in x["habilitantes"].items():
                 if v and v != "No":
                     st.markdown(f"- **{k}:** {html.escape(v)}")
-            st.page_link(P["hab_control"], label="Ver quién de este cargo está en regla →")
+            if permitida("hab_control"):
+                st.page_link(P["hab_control"], label="Ver quién de este cargo está en regla →")
         else:
             st.caption("La matriz de habilitantes no tiene una fila para este cargo.")
     with t6:
@@ -1089,7 +1096,11 @@ def firmas_pagina() -> None:
     c3.metric("Pendientes", len(pendientes))
     st.progress(len(firmados) / max(len(firmables), 1))
 
-    with st.container(border=True):
+    import usuarios as us
+    if not us.es_admin():
+        st.info("El registro de firmas lo hace Gestión y Control. Aquí puede consultar el estado de cada documento.")
+    with st.container(border=True) if us.es_admin() else st.empty():
+      if us.es_admin():
         st.markdown("**Registrar documentos firmados**")
         st.caption("1) Descargue el Word de cada documento (botón «Descargar Word» en su ficha), imprímalo y "
                    "fírmelo. 2) Escanee las hojas firmadas en PDF. 3) Regístrelas aquí.")
@@ -1131,6 +1142,7 @@ def firmas_pagina() -> None:
                         with st.spinner("Guardando en Drive y en la hoja…"):
                             n = firmas.registrar(docs, fecha.strftime("%d/%m/%Y"), elaboro.strip(),
                                                  aprobo.strip(), aprobo.strip(), propios, comun, obs.strip())
+                        us.auditar("FIRMA_REGISTRADA", "Firmas", ", ".join(d.codigo for d in docs))
                         st.success(f"Se registraron {n} documento(s) como firmados.")
                         st.rerun()
                     except Exception as e:
