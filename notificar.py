@@ -281,18 +281,26 @@ def enviar(destino, asunto, html):
     mensaje.set_content("Este recordatorio requiere un lector de correo con HTML.")
     mensaje.add_alternative(html, subtype="html")
 
+    etapa = {"x": ""}
+
     def por_ssl(host, port):
+        etapa["x"] = "conexión SSL"
         with smtplib.SMTP_SSL(host, port, timeout=30) as smtp:
-            smtp.login(usuario, clave)
-            smtp.send_message(mensaje)
+            etapa["x"] = "inicio de sesión"; smtp.login(usuario, clave)
+            etapa["x"] = "envío del mensaje"; smtp.send_message(mensaje)
 
     def por_starttls(host, port):
+        etapa["x"] = "conexión"
         with smtplib.SMTP(host, port, timeout=30) as smtp:
+            etapa["x"] = "saludo"; smtp.ehlo()
+            etapa["x"] = "cifrado STARTTLS"; smtp.starttls()
             smtp.ehlo()
-            smtp.starttls()
-            smtp.ehlo()
-            smtp.login(usuario, clave)
-            smtp.send_message(mensaje)
+            etapa["x"] = "inicio de sesión"; smtp.login(usuario, clave)
+            etapa["x"] = "envío del mensaje"; smtp.send_message(mensaje)
+
+    raras = sorted({hex(ord(c)) for c in clave if not (c.isascii() and c.isalnum())})
+    print(f"    usuario: {usuario[:3]}…@{usuario.split('@')[-1]} · clave: {len(clave)} caracteres"
+          + (f" · caracteres no alfanuméricos: {', '.join(raras)}" if raras else ""))
 
     #  Primero lo configurado; si la conexión se cae, la otra modalidad de Google.
     intentos = [(por_ssl if puerto == 465 else por_starttls, servidor, puerto)]
@@ -309,7 +317,7 @@ def enviar(destino, asunto, html):
             raise RuntimeError(f"{host}:{port} rechazó el usuario o la clave ({e.smtp_code}). Use una "
                                f"contraseña de aplicación de Google, no la contraseña normal.") from e
         except Exception as e:
-            print(f"    [aviso] {host}:{port} falló: {type(e).__name__}: {e}")
+            print(f"    [aviso] {host}:{port} falló en {etapa['x']}: {type(e).__name__}: {e}")
             ultimo = e
     raise RuntimeError(f"No se pudo enviar por ningún servidor: {ultimo}")
 
