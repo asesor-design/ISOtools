@@ -176,6 +176,52 @@ def esta_activo(cedula):
     return bool(f) and str(f.get("Estado", cfg.ACTIVO)).strip().upper() == cfg.ACTIVO
 
 
+def _tokens(texto):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode().lower()
+    return {p for p in t.split() if len(p) > 1}
+
+
+def cedulas_visibles():
+    """
+    Cédulas que el usuario actual puede ver en Personal habilitado (mínimo privilegio):
+    None = todas (Administrador); para un Supervisor, su propia ficha, su equipo y, en
+    cascada, los equipos de los supervisores que dependen de él.
+    """
+    try:
+        import usuarios as us
+        u = us.actual()
+    except Exception:
+        return None
+    if u.get("Rol") != "Supervisor":
+        return None
+    df = colaboradores()
+    if df.empty:
+        return set()
+    yo = _tokens(u.get("Nombre", ""))
+    if not yo:
+        return set()
+    nombres = {r.clave_cedula(f["Cedula"]): _tokens(f["Nombre"]) for _, f in df.iterrows()}
+    jefes = [yo]
+    visibles = {c for c, n in nombres.items() if yo <= n}            # su propia ficha
+    for _ in range(4):                                               # cascada de equipos
+        nuevos = {r.clave_cedula(f["Cedula"]) for _, f in df.iterrows()
+                  if any(j <= _tokens(f.get("Supervisor", "")) for j in jefes)}
+        nuevos -= visibles
+        if not nuevos:
+            break
+        visibles |= nuevos
+        jefes = [nombres[c] for c in nuevos if nombres.get(c)]
+    return visibles
+
+
+def filtrar_visibles(df, columna="Cedula"):
+    vis = cedulas_visibles()
+    if vis is None or df is None or df.empty or columna not in df:
+        return df
+    return df[df[columna].map(r.clave_cedula).isin(vis)]
+
+
 def activos():
     """
     Colaboradores en servicio, uno por cédula.
