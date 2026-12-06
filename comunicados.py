@@ -153,11 +153,8 @@ def destinatarios_de(destino: str) -> pd.DataFrame:
 
 # ------------------------------------------------------------------ correo
 def _correo_cfg():
-    try:
-        c = dict(st.secrets["correo"])
-        return str(c.get("apps_script_url", "")).strip(), str(c.get("token", "")).strip()
-    except Exception:
-        return "", ""
+    import correo
+    return correo.configuracion()
 
 
 def correo_disponible() -> bool:

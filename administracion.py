@@ -11,7 +11,7 @@ import usuarios as us
 EVENTOS = {
     "INICIO_SESION": "Inicio de sesión", "FALLO_INICIO": "Intento fallido", "CIERRE_SESION": "Cierre de sesión",
     "VISITA": "Visita de página", "CAMBIO_CLAVE": "Cambio de contraseña", "FIRMA_REGISTRADA": "Firma registrada",
-    "USUARIO_CREADO": "Usuario creado", "USUARIO_EDITADO": "Usuario editado", "CLAVE_RESTABLECIDA": "Contraseña restablecida",
+    "USUARIO_CREADO": "Usuario creado", "ACCESO_ENVIADO": "Acceso enviado por correo", "USUARIO_EDITADO": "Usuario editado", "CLAVE_RESTABLECIDA": "Contraseña restablecida",
 }
 
 
@@ -29,9 +29,26 @@ def pagina() -> None:
 
 
 # ------------------------------------------------------------------ usuarios
-def _mostrar_temporal(usuario: str, temporal: str) -> None:
+def _mostrar_temporal(usuario: str, temporal: str, enviado: str = "") -> None:
     st.success(f"Contraseña temporal de **{usuario}** (se muestra una sola vez; al entrar deberá cambiarla):")
     st.code(temporal, language=None)
+    if enviado:
+        (st.info if enviado.startswith("Enviado") else st.warning)(enviado)
+
+
+def _enviar_acceso(usuario: str, temporal: str, nuevo: bool) -> str:
+    """Envía al usuario su acceso por correo. Devuelve el texto del resultado."""
+    import correo
+    if not correo.disponible():
+        return "No se envió correo: falta configurar el envío ([correo] en los secretos)."
+    u = us.buscar(usuario) or {}
+    try:
+        correo.enviar([usuario], "Su acceso a ISOtools · STARTEC",
+                      correo.correo_acceso(u.get("Nombre", ""), usuario, temporal, u.get("Rol", ""), nuevo))
+        us.auditar("ACCESO_ENVIADO", "Administración", usuario)
+        return f"Enviado por correo a {usuario}."
+    except Exception as e:
+        return f"No se pudo enviar el correo a {usuario}: {str(e)[:150]}. Entréguele la contraseña en persona."
 
 
 def _usuarios() -> None:
@@ -60,6 +77,9 @@ def _usuarios() -> None:
             usuario = a.text_input("Usuario (correo)", placeholder="nombre@startec.com.ec")
             nombre = b.text_input("Nombre completo")
             rol = c.selectbox("Rol", us.ROLES, index=2)
+            import correo as _c
+            avisar = st.checkbox("Enviarle por correo su usuario y contraseña temporal", value=_c.disponible(),
+                                 disabled=not _c.disponible())
             crear = st.form_submit_button("Crear usuario", type="primary", icon=":material/person_add:")
         if crear:
             if "@" not in usuario or not nombre.strip():
@@ -69,7 +89,8 @@ def _usuarios() -> None:
                     temporal = us.crear(usuario, nombre, rol, actual.get("Usuario", ""))
                     us.auditar("USUARIO_CREADO", "Administración", f"{us.normalizar_usuario(usuario)} · {rol}")
                     _sincronizar(silencioso=True)
-                    st.session_state["adm_temporal"] = (us.normalizar_usuario(usuario), temporal)
+                    enviado = _enviar_acceso(us.normalizar_usuario(usuario), temporal, True) if avisar else ""
+                    st.session_state["adm_temporal"] = (us.normalizar_usuario(usuario), temporal, enviado)
                     st.rerun()
                 except ValueError as e:
                     st.error(str(e))
@@ -110,11 +131,39 @@ def _usuarios() -> None:
                 _sincronizar(silencioso=True)
                 st.success("Cambios guardados.")
                 st.rerun()
-        if st.button("Restablecer contraseña", key="adm_reset", icon=":material/lock_reset:"):
+        r1, r2 = st.columns(2)
+        if r1.button("Restablecer contraseña", key="adm_reset", icon=":material/lock_reset:", width="stretch"):
             temporal = us.restablecer(elegido)
             us.auditar("CLAVE_RESTABLECIDA", "Administración", elegido)
-            st.session_state["adm_temporal"] = (elegido, temporal)
+            st.session_state["adm_temporal"] = (elegido, temporal, "")
             st.rerun()
+        import correo as _c
+        if r2.button("Restablecer y enviar por correo", key="adm_reset_mail", icon=":material/forward_to_inbox:",
+                     width="stretch", disabled=not _c.disponible(), help="Genera una contraseña temporal nueva y se la envía."):
+            temporal = us.restablecer(elegido)
+            us.auditar("CLAVE_RESTABLECIDA", "Administración", elegido)
+            st.session_state["adm_temporal"] = (elegido, temporal, _enviar_acceso(elegido, temporal, False))
+            st.rerun()
+
+    #  Quienes nunca entraron: su contraseña temporal no se guarda, así que se genera una nueva.
+    nunca = df[(df["Estado"].astype(str).str.upper() == "ACTIVO") & (df["Debe_Cambiar"].astype(str).str.upper() == "SI")
+               & (df["Ultimo_Acceso"].astype(str).str.strip() == "")]
+    nunca = nunca[nunca["Usuario"] != actual.get("Usuario")]
+    if not nunca.empty:
+        import correo as _c
+        with st.container(border=True):
+            st.markdown(f"**{len(nunca)} usuario(s) aún no han entrado**")
+            st.caption("Por seguridad la app no guarda la contraseña temporal. Este botón genera una nueva para "
+                       "cada uno y se la envía por correo: " + ", ".join(nunca["Usuario"]))
+            if st.button("Enviar el acceso a todos ellos", key="adm_masivo", icon=":material/send:",
+                         disabled=not _c.disponible()):
+                resultados = []
+                with st.spinner("Enviando…"):
+                    for u_ in nunca["Usuario"]:
+                        t_ = us.restablecer(u_)
+                        us.auditar("CLAVE_RESTABLECIDA", "Administración", u_)
+                        resultados.append({"Usuario": u_, "Resultado": _enviar_acceso(u_, t_, True)})
+                st.dataframe(pd.DataFrame(resultados), hide_index=True, width="stretch")
 
 
 def _sincronizar(silencioso: bool) -> None:
