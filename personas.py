@@ -876,6 +876,65 @@ def asignar_lote(cedulas, supervisor):
     return len(cambios), huerfanas
 
 
+def asignar_varios(asignaciones):
+    """
+    Guarda de una vez el supervisor de varias personas: {cédula: supervisor}.
+    Actualiza todas las fichas de cada cédula (también las duplicadas).
+    Devuelve el número de fichas cambiadas.
+    """
+    hoja, encabezados = hoja_colaboradores()
+    df = colaboradores()
+    col = encabezados.index("Supervisor") + 1
+    claves = df["Cedula"].map(r.clave_cedula)
+    cambios, resumen = [], {}
+    for cedula, supervisor in asignaciones.items():
+        destino = str(supervisor or "").strip()
+        for indice in df.index[claves == r.clave_cedula(cedula)]:
+            if str(df.at[indice, "Supervisor"]).strip() == destino:
+                continue
+            cambios.append({"range": gspread.utils.rowcol_to_a1(_fila_a1(indice), col), "values": [[destino]]})
+            resumen[destino or "(sin supervisor)"] = resumen.get(destino or "(sin supervisor)", 0) + 1
+    if cambios:
+        _escribir_por_lotes(hoja, cambios)
+        registrar(cfg.ACCION_SUPERVISOR, f"{len(cambios)} ficha(s)",
+                  "; ".join(f"{k}: {v}" for k, v in resumen.items())[:400])
+        invalidar()
+    return len(cambios)
+
+
+def sugerencia_organigrama(fichas, supervisores_lista):
+    """
+    Supervisor sugerido según el organigrama: Supervisores → Jefa de Operaciones;
+    Jefa de Operaciones y personal administrativo → el Administrador del consolidado.
+    A los técnicos no se les sugiere nada: cada uno depende del supervisor que lo dirige.
+    """
+    def tok(t):
+        import unicodedata
+        t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower()
+        return {p for p in t.split() if len(p) > 1}
+
+    def en_lista(nombre):
+        objetivo = tok(nombre)
+        for n in supervisores_lista:
+            if objetivo and (objetivo <= tok(n) or tok(n) <= objetivo):
+                return n
+        return ""
+
+    jefas = fichas[fichas["Rol"].astype(str).str.lower().str.startswith("jefe")]
+    jefa = en_lista(jefas.iloc[0]["Nombre"]) if not jefas.empty else ""
+    sup_df = supervisores()
+    admins = sup_df[sup_df["Rol"].astype(str).str.upper() == cfg.PERFIL_ADMIN.upper()] if not sup_df.empty else sup_df
+    admin = en_lista(admins.iloc[0]["Nombre"]) if not admins.empty else ""
+    sugerido = {}
+    for _, f in fichas.iterrows():
+        rol = str(f.get("Rol", "")).lower()
+        if rol.startswith("supervisor") and jefa and en_lista(f["Nombre"]) != jefa:
+            sugerido[f["Cedula"]] = jefa
+        elif (rol.startswith("jefe") or rol.startswith("administrativo")) and admin:
+            sugerido[f["Cedula"]] = admin
+    return sugerido
+
+
 def depurar_duplicadas():
     """
     Consolida las fichas repetidas: conserva la más completa de cada cédula y

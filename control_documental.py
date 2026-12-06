@@ -431,6 +431,10 @@ def panel_colaboradores():
                 st.markdown("".join(resumen), unsafe_allow_html=True)
 
         st.write("")
+        rotulo("Equipos en tabla", "Elige el supervisor de cada persona y guarda todo de una vez")
+        panel_equipos_tabla()
+
+        st.write("")
         rotulo("Equipos", "Asigna varios colaboradores a un supervisor de una vez")
         sup_df = pe.supervisores()
         if sup_df.empty:
@@ -1374,6 +1378,58 @@ def pagina_equipo():
     panel_colaboradores()
     panel_carpetas()
     panel_restringida()
+
+
+def panel_equipos_tabla():
+    """Asignación de supervisor persona por persona, en una tabla editable."""
+    lista = pe.nombres_supervisores()
+    fichas = pe.activos()
+    if fichas.empty or not lista:
+        return
+    if "eq_sugerido" not in st.session_state:
+        st.session_state["eq_sugerido"] = {}
+    c1, c2, c3 = st.columns([2, 2, 2])
+    roles = sorted({str(x) for x in fichas["Rol"] if str(x).strip()})
+    filtro_rol = c1.multiselect("Filtrar por rol", roles, placeholder="Todos los roles", key="eq_roles")
+    filtro_sup = c2.selectbox("Filtrar por supervisor actual", ["Todos"] + lista, key="eq_sup")
+    c3.write("")
+    if c3.button("Sugerir según el organigrama", icon=":material/account_tree:", width="stretch",
+                 help="Supervisores → Jefa de Operaciones; Jefa y administrativos → Administrador. "
+                      "Los técnicos se eligen a mano."):
+        st.session_state["eq_sugerido"] = pe.sugerencia_organigrama(fichas, lista)
+    vista = fichas.copy()
+    if filtro_rol:
+        vista = vista[vista["Rol"].isin(filtro_rol)]
+    if filtro_sup != "Todos":
+        vista = vista[vista["Supervisor"].astype(str).str.strip() == filtro_sup]
+    sugerido = st.session_state["eq_sugerido"]
+    tabla = pd.DataFrame({
+        "Cédula": vista["Cedula"].astype(str),
+        "Colaborador": vista["Nombre"],
+        "Rol": vista["Rol"],
+        "Supervisor": [sugerido.get(c, s if s in lista else None) for c, s in
+                       zip(vista["Cedula"], vista["Supervisor"].astype(str).str.strip())],
+    })
+    if sugerido:
+        st.caption("Se cargó la propuesta según el organigrama. Revísela en la tabla y pulse Guardar.")
+    editada = st.data_editor(
+        tabla, hide_index=True, width="stretch", height=420, key="eq_editor", disabled=["Cédula", "Colaborador", "Rol"],
+        column_config={"Supervisor": st.column_config.SelectboxColumn("Supervisor", options=lista, required=False,
+                                                                       help="A quién le llegan sus avisos de vencimiento")})
+    antes = dict(zip(vista["Cedula"].astype(str), vista["Supervisor"].astype(str).str.strip()))
+    nuevos = {c: ("" if pd.isna(s) else str(s).strip()) for c, s in zip(editada["Cédula"], editada["Supervisor"])}
+    cambios = {c: s for c, s in nuevos.items() if s != antes.get(c, "")}
+    g1, g2 = st.columns([1, 3])
+    if g1.button(f"Guardar {len(cambios)} cambio(s)", type="primary", disabled=not cambios, key="eq_guardar",
+                 icon=":material/save:", width="stretch"):
+        with st.spinner("Guardando…"):
+            n = pe.asignar_varios(cambios)
+        st.session_state["eq_sugerido"] = {}
+        aviso("ok", f"{n} ficha(s) actualizadas", "Los avisos de vencimiento llegarán a cada supervisor desde mañana.")
+        st.rerun()
+    sin = sum(1 for s in nuevos.values() if not s)
+    if sin:
+        g2.caption(f"{sin} persona(s) sin supervisor: sus avisos solo llegan al consolidado del Administrador.")
 
 
 def panel_restringida():
