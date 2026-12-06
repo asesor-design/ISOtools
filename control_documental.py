@@ -543,6 +543,21 @@ def panel_colaboradores():
         df = pe.supervisores()
         if not df.empty:
             st.dataframe(df.astype("string"), hide_index=True, width='stretch')
+            with st.container(border=True):
+                st.markdown("**Quitar a un supervisor**")
+                st.caption("Lo saca de la lista de supervisores y de los avisos. Su ficha como colaborador "
+                           "no se toca: si ya no trabaja en STARTEC, márquela INACTIVO en su ficha.")
+                q1, q2 = st.columns([3, 1])
+                quitar = q1.selectbox("Supervisor", pe.nombres_supervisores(), index=None,
+                                      key="s_quitar", placeholder="Elija a quién quitar")
+                q2.write("")
+                if q2.button("Quitar", key="s_quitar_btn", width="stretch", disabled=not quitar):
+                    try:
+                        n = pe.quitar_supervisor(quitar)
+                        aviso("ok", "Supervisor quitado", f"{quitar} · {n} fila(s)")
+                        st.rerun()
+                    except ValueError as e:
+                        aviso("error", "No se quitó", str(e))
 
 
 # ==========================================================================================

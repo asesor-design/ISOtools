@@ -15,7 +15,7 @@ import streamlit as st
 
 import ajustes as cfg
 import reglas as r
-from nucleo import conexiones, ident, ensanchar as nu_ensanchar
+from nucleo import conexiones, ident, ensanchar as nu_ensanchar, reintentar
 
 
 # ==========================================================================================
@@ -566,6 +566,31 @@ def guardar_supervisor(nombre, correo, perfil=None, activo=True):
                     value_input_option="USER_ENTERED")
     invalidar()
     return datos
+
+
+def quitar_supervisor(nombre):
+    """
+    Quita de la hoja de supervisores todas las filas de ese nombre (sin importar tildes o
+    mayúsculas). No toca la ficha de la persona como colaboradora. Se niega si aún tiene
+    colaboradores asignados, para que nadie quede sin supervisor por accidente.
+    Devuelve el número de filas quitadas.
+    """
+    clave = _clave_nombre(nombre)
+    fichas = colaboradores()
+    if not fichas.empty:
+        asignados = fichas[(fichas["Supervisor"].map(_clave_nombre) == clave) & (fichas["Estado"] == cfg.ACTIVO)]
+        if not asignados.empty:
+            raise ValueError(f"Tiene {len(asignados)} colaborador(es) activos asignados: reasígnelos primero "
+                             "en Gestión → Equipos.")
+    hoja, _ = hoja_supervisores()
+    df = supervisores()
+    filas = sorted((_fila_a1(i) for i in df[df["Nombre"].map(_clave_nombre) == clave].index), reverse=True)
+    for fila in filas:          # de abajo hacia arriba, para no correr los números de fila
+        reintentar(lambda: hoja.delete_rows(fila))
+    invalidar()
+    if filas:
+        registrar("QUITAR_SUPERVISOR", str(nombre).strip(), f"{len(filas)} fila(s) quitadas de Supervisores")
+    return len(filas)
 
 
 def establecer_etiqueta(cedulas):

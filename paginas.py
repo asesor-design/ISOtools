@@ -252,6 +252,11 @@ def inicio() -> None:
     saludo = "Buenos días" if hora < 12 else ("Buenas tardes" if hora < 19 else "Buenas noches")
     encabezado("Resumen ejecutivo", f"{saludo}. Así está el SGC hoy",
                "Lo que requiere atención primero, luego los accesos a las tareas más frecuentes.")
+    try:
+        import comunicados as cm
+        cm.aviso_inicio()
+    except Exception:
+        pass
 
     if not st.session_state.get("bienvenida_vista"):
         with st.container(border=True):
