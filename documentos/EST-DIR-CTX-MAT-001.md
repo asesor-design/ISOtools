@@ -1,7 +1,7 @@
 ---
 codigo: EST-DIR-CTX-MAT-001
 titulo: Análisis de contexto y FODA
-version: 1.1
+version: 1.2
 fecha: 04/12/2026
 firma_fecha: 
 firma_version: 
@@ -69,7 +69,7 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | D10 | Gran parte de la operación la hacen terceros, pero el control de proveedores solo mira calidad y precio: no evalúa seguridad, antecedentes, origen de fondos ni la habilitación del personal del tercero. | APO-COM-EVP-PRO-001; APO-COM-EVP-FOR-001 | La calidad final depende de quien no controlamos (8.4); en BASC los terceros son asociados de negocio y deben evaluarse en seguridad. |
 | D9 | Información crítica en una carpeta de Drive de una cuenta personal y app con una sola contraseña compartida por todos. | README de ISOtools | Pérdida o filtración de información; no hay trazabilidad de quién hizo qué (requisito de seguridad de la información en BASC). |
 | D11 | La información está repartida en varias plataformas (Iristrace, apps Streamlit, Drive, sistema contable) sin un inventario que diga qué guarda cada una, quién la administra, quién tiene acceso y cómo se respalda. Las apps propias dependen de una sola persona que las desarrolla. | Sin documento que lo defina | Registros perdidos o no recuperables (7.5.3); persona clave; observación BASC en seguridad de la información. |
-| D12 | El sistema contable no deja rastro de quién cambió qué ni cuándo. | Dato de Gerencia, 30/11/2026 | ISO no exige un software certificado, pero sí que el registro esté protegido y sea trazable. Para BASC y la prevención de lavado de activos se necesita poder seguir cada pago hasta su orden de trabajo. Se compensa con controles manuales (ver estrategias). |
+| D12 | El sistema contable (Contífico) registra quién hizo cada cotización y cuándo pasó a factura, pero falta confirmar si guarda la historia de cambios posteriores en pagos y asientos. | Dato de Gerencia, 30/11/2026; Gestión y Control, 06/12/2026 | ISO no exige un software certificado, pero sí que el registro esté protegido y sea trazable. Para BASC y la prevención de lavado de activos se necesita poder seguir cada pago hasta su orden de trabajo. Se compensa con controles manuales (ver estrategias). |
 
 ## Oportunidades
 
@@ -134,7 +134,7 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | Clientes principales y % de facturación | Pendiente **(validar)** | Contabilidad |
 | Quejas, reclamos y accidentes de los últimos 12 meses | Pendiente | Jefa de Operaciones |
 | Formularios que hoy existen en Iristrace y desde cuándo se usan | Pendiente **(validar)** | Jefa de Operaciones |
-| Nombre del sistema contable y si permite exportar el cierre mensual | Pendiente | Contabilidad |
+| Nombre del sistema contable y si permite exportar el cierre mensual | Contífico; falta confirmar la exportación del cierre mensual | Contabilidad |
 
 ## Registros generados
 
@@ -153,3 +153,4 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | 0.5 | Debilidades; Amenazas; Estrategias | Gestión y Control es agente de cumplimiento del sistema; se retiran las referencias a la UAFE. | 01/12/2026 |
 | 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |
 | 1.1 | Referencias normativas | Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |
+| 1.2 | Debilidades; Datos pendientes | Las cotizaciones se elaboran y guardan en Contífico, que registra quién las hizo, cuándo y cuándo pasaron a factura. | 06/12/2026 |
