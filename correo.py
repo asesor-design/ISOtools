@@ -102,3 +102,48 @@ def correo_acceso(nombre: str, usuario: str, temporal: str, rol: str, nuevo: boo
               + ("" if app else "<p>Ingrese a ISOtools con el enlace que le compartió Gestión y Control.</p>")
               + "<p>No reenvíe este correo ni comparta su contraseña: cada ingreso queda registrado a su nombre.</p>")
     return plantilla("Su acceso a ISOtools", cuerpo, ("Entrar a ISOtools", app) if app else None)
+
+
+def markdown_a_html(texto: str) -> str:
+    """Markdown sencillo (negrita, cursiva, listas, citas, enlaces) a HTML para el correo."""
+    import re
+    e = _html.escape
+
+    def linea(t):
+        t = e(t)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+        t = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?!\w)", r"<i>\1</i>", t)
+        t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', t)
+        return t
+
+    salida, lista, tipo = [], [], ""
+
+    def cerrar():
+        nonlocal lista, tipo
+        if lista:
+            salida.append(f"<{tipo} style='margin:6px 0 12px 18px;padding:0'>"
+                          + "".join(f"<li style='margin:4px 0'>{x}</li>" for x in lista) + f"</{tipo}>")
+        lista, tipo = [], ""
+
+    for bruto in str(texto or "").split("\n"):
+        t = bruto.rstrip()
+        m_ul, m_ol = re.match(r"^\s*[-*•]\s+(.*)", t), re.match(r"^\s*\d+[.)]\s+(.*)", t)
+        if m_ul or m_ol:
+            nuevo = "ul" if m_ul else "ol"
+            if tipo and tipo != nuevo:
+                cerrar()
+            tipo = nuevo
+            lista.append(linea((m_ul or m_ol).group(1)))
+            continue
+        cerrar()
+        if not t.strip():
+            continue
+        if t.startswith(">"):
+            salida.append("<blockquote style='margin:10px 0;padding:10px 14px;background:#F3F5F7;"
+                          f"border-left:4px solid #E8820C'>{linea(t.lstrip('> '))}</blockquote>")
+        elif re.match(r"^#{1,4}\s", t):
+            salida.append(f"<h3 style='margin:16px 0 6px;color:#2F6DAA'>{linea(t.lstrip('# '))}</h3>")
+        else:
+            salida.append(f"<p style='margin:8px 0'>{linea(t)}</p>")
+    cerrar()
+    return "".join(salida)

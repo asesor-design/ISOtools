@@ -167,15 +167,26 @@ def _html_correo(c: dict) -> str:
     boton = (f'<p><a href="{url_app}/comunicados" style="background:#2F6DAA;color:#fff;padding:10px 16px;'
              f'border-radius:6px;text-decoration:none">Leer y confirmar en ISOtools</a></p>' if url_app else
              "<p>Entre a ISOtools → <b>Comunicados</b> para leerlo y confirmar.</p>")
-    doc = (f"<p><b>Documento:</b> {html.escape(c['Documento'])}"
-           f"{' · versión ' + html.escape(c['Version']) if c.get('Version') else ''}</p>" if c.get("Documento") else "")
-    cuerpo = html.escape(c["Mensaje"]).replace("\n", "<br>")
+    doc = ""
+    if c.get("Documento"):
+        try:
+            import paginas as pg
+            titulo_doc = pg.repo().docs[c["Documento"]].titulo
+        except Exception:
+            titulo_doc = ""
+        nombre = html.escape(f"{c['Documento']} · {titulo_doc}" if titulo_doc else c["Documento"])
+        version = f" · versión {html.escape(c['Version'])}" if c.get("Version") else ""
+        enlace = (f'<a href="{url_app}/documentos?doc={html.escape(c["Documento"])}">{nombre}</a>'
+                  if url_app else nombre)
+        doc = (f'<p style="margin:14px 0;padding:10px 14px;border:1px solid #D9DEE3;border-radius:6px">'
+               f'📄 <b>Documento:</b> {enlace}{version}</p>')
+    cuerpo = correo.markdown_a_html(c["Mensaje"])
     return (f'<div style="font-family:Arial,sans-serif;max-width:620px;color:#25292D">'
             f'<div style="border-bottom:3px solid #E8820C;padding-bottom:6px;margin-bottom:12px">'
             f'<span style="font-size:11px;letter-spacing:.12em;color:#2F6DAA">SISTEMA DE GESTIÓN INTEGRADO · '
             f'ISO 9001 · BASC</span><h2 style="margin:4px 0">{html.escape(c["Titulo"])}</h2>'
             f'<span style="color:#5B6470">{html.escape(c["Tipo"])} · {html.escape(c["Fecha"][:10])}</span></div>'
-            f'<p>{cuerpo}</p>{doc}{boton}'
+            f'{cuerpo}{doc}{boton}'
             f'<p style="font-size:12px;color:#5B6470">STARTEC S.A. · Gestión y Control</p></div>')
 
 
