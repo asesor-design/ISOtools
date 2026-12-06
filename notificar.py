@@ -279,6 +279,20 @@ def tabla_html(avisos, con_confidenciales=True):
             + "".join(filas) + "</table>")
 
 
+def url_app():
+    """Dirección de ISOtools (app_url en los secretos), para el botón de los correos."""
+    return str(SECRETOS.get("app_url", "") or os.environ.get("APP_URL", "")).strip().rstrip("/")
+
+
+def boton_app():
+    url = url_app()
+    if not url:
+        return ""
+    return (f'<div class="cuerpo"><p><a href="{url}/personal" style="background:#2F6DAA;color:#fff;'
+            f'padding:10px 16px;border-radius:6px;text-decoration:none">Abrir ISOtools y cargar los '
+            f'documentos</a></p></div>')
+
+
 def cuerpo_html(titulo, intro, avisos, purgas=None, con_confidenciales=True):
     partes = [f'<div class="cuerpo"><p>{intro}</p>{tabla_html(avisos, con_confidenciales)}</div>']
     if purgas:
@@ -293,7 +307,7 @@ def cuerpo_html(titulo, intro, avisos, purgas=None, con_confidenciales=True):
 
     return (f'<html><head><meta charset="utf-8"><style>{ESTILO}</style></head><body>'
             f'<div class="caja"><div class="cab"><span>{cfg.UNIDAD}</span>'
-            f'<h1>{titulo}</h1></div>{"".join(partes)}'
+            f'<h1>{titulo}</h1></div>{"".join(partes)}{boton_app()}'
             f'<p class="pie">{cfg.NOMBRE_EMPRESA} · Generado el '
             f'{r.ahora().strftime("%d-%m-%Y %H:%M")}. Mensaje automático.</p>'
             f'</div></body></html>')

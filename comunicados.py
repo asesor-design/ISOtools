@@ -162,10 +162,8 @@ def correo_disponible() -> bool:
 
 
 def _html_correo(c: dict) -> str:
-    try:
-        url_app = str(st.secrets.get("app_url", "")).strip()
-    except Exception:
-        url_app = ""
+    import correo
+    url_app = correo.url_app()
     boton = (f'<p><a href="{url_app}/comunicados" style="background:#2F6DAA;color:#fff;padding:10px 16px;'
              f'border-radius:6px;text-decoration:none">Leer y confirmar en ISOtools</a></p>' if url_app else
              "<p>Entre a ISOtools → <b>Comunicados</b> para leerlo y confirmar.</p>")
