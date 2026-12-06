@@ -50,7 +50,8 @@ TRANSITORIOS = (ssl.SSLError, socket.timeout, socket.gaierror,
                 ConnectionError, TimeoutError, BrokenPipeError, OSError)
 
 MARCAS_TRANSITORIAS = ("ssl", "record_layer", "timed out", "timeout", "connection",
-                       "broken pipe", "eof occurred", "transport", "503", "500", "502")
+                       "broken pipe", "eof occurred", "transport", "503", "500", "502",
+                       "429", "rate limit", "ratelimit", "quota exceeded", "resource_exhausted")
 
 
 def es_transitorio(error):
@@ -78,7 +79,9 @@ def reintentar(operacion, intentos=3):
             ultimo = e
             conexiones.clear()          # descarta credenciales y sockets muertos
             pestana.clear()             # el handle de la hoja cuelga del cliente viejo
-            time.sleep(0.8 * (intento + 1))
+            #  Cuota de Google (429): la ventana es de un minuto, así que se espera más.
+            cuota = any(m in str(e).lower() for m in ("429", "quota", "rate"))
+            time.sleep((8 if cuota else 0.8) * (intento + 1))
     raise ultimo
 
 

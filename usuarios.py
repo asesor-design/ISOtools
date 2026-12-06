@@ -251,19 +251,50 @@ def auditar(evento: str, pagina: str = "", detalle: str = "", usuario: dict | No
             "Rol": u.get("Rol", ""), "Evento": evento, "Pagina": pagina, "Detalle": str(detalle)[:400],
             "IP": _ip(), "Sesion": st.session_state.get("sesion_id", "")}
 
-    def escribir():
-        try:
-            hoja, cab = hoja_auditoria()
-            nucleo.reintentar(lambda: hoja.append_row([fila.get(c, "") for c in cab],
-                                                      value_input_option="RAW"))
-        except Exception as e:
-            print(f"(Aviso) No se pudo escribir la auditoría: {e}")
+    _cola().append(fila)
+    #  Las visitas se escriben en lote (ahorra cuota de Google); lo demás, en el momento.
+    if evento != "VISITA" or len(_cola()) >= LOTE_AUDITORIA or time.time() - _ultimo_envio()[0] > 60:
+        threading.Thread(target=_vaciar_cola, daemon=True).start()
 
-    threading.Thread(target=escribir, daemon=True).start()
+
+LOTE_AUDITORIA = 10
+
+
+@st.cache_resource(show_spinner=False)
+def _cola() -> list:
+    return []
+
+
+@st.cache_resource(show_spinner=False)
+def _ultimo_envio() -> list:
+    return [time.time()]
+
+
+@st.cache_resource(show_spinner=False)
+def _candado():
+    return threading.Lock()
+
+
+def _vaciar_cola() -> None:
+    with _candado():
+        pendientes = list(_cola())
+        if not pendientes:
+            return
+        del _cola()[:len(pendientes)]
+        _ultimo_envio()[0] = time.time()
+    try:
+        hoja, cab = hoja_auditoria()
+        nucleo.reintentar(lambda: hoja.append_rows([[f.get(c, "") for c in cab] for f in pendientes],
+                                                   value_input_option="RAW"))
+    except Exception as e:
+        print(f"(Aviso) No se pudo escribir la auditoría: {e}")
+        with _candado():                     # se devuelven a la cola para el próximo intento
+            _cola()[:0] = pendientes[-200:]
 
 
 @st.cache_data(ttl=60, show_spinner=False)
 def leer_auditoria() -> pd.DataFrame:
+    _vaciar_cola()
     try:
         hoja, _ = hoja_auditoria()
         valores = nucleo.reintentar(lambda: hoja.get_all_values())

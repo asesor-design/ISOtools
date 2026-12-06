@@ -85,6 +85,9 @@ def multiselect_con_todos(etiqueta, opciones, base, ayuda="", proporcion=(4, 1))
 def selector_persona(clave, solo_activos=True, etiqueta="Colaborador"):
     """Desplegable de colaboradores. Devuelve la ficha completa o None."""
     opciones = pe.opciones(solo_activos)
+    vis = pe.cedulas_visibles()
+    if vis is not None:   # un supervisor solo carga documentos de su equipo
+        opciones = [o for o in opciones if r.clave_cedula(pe.cedula_de(o)) in vis]
     if not opciones:
         vacio("Aún no hay colaboradores",
               "Los documentos se cargan siempre sobre una ficha. Crea la primera en "
@@ -1008,8 +1011,12 @@ def panel_expediente(tabla, fichas):
 
 
 def panel_dashboard():
-    fichas = pe.colaboradores()
+    fichas = pe.filtrar_visibles(pe.colaboradores())
     tabla = nu.tabla_control(fichas)
+    if pe.cedulas_visibles() is not None and not tabla.empty and "Cédula" in tabla:
+        tabla = tabla[tabla["Cédula"].map(r.clave_cedula).isin(pe.cedulas_visibles())]
+    if pe.cedulas_visibles() is not None:
+        st.caption(f"Vista de supervisor: solo su equipo ({len(fichas)} persona(s)).")
 
     if tabla.empty and fichas.empty:
         vacio("Todavía no hay nada que controlar",
@@ -1246,8 +1253,10 @@ def migracion_inicial():
 
 def titular_riesgo():
     """Lo que requiere gestión hoy. Devuelve True si mostró algo."""
-    _fichas = pe.colaboradores()
+    _fichas = pe.filtrar_visibles(pe.colaboradores())
     _tabla = nu.tabla_control(_fichas)
+    if pe.cedulas_visibles() is not None and not _tabla.empty and "Cédula" in _tabla:
+        _tabla = _tabla[_tabla["Cédula"].map(r.clave_cedula).isin(pe.cedulas_visibles())]
     _m = nu.indicadores(_tabla)
     criticos = _m["vencidos"] + _m["revision"]
     if not (criticos or _m["renovar"]):
