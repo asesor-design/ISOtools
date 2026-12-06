@@ -1,7 +1,7 @@
 """
 ISOtools · STARTEC S.A.
 
-Sistema de gestión de calidad ISO 9001:2015 en una sola aplicación:
+Sistema de gestión de calidad ISO 9001 en una sola aplicación:
   · Sistema documental: repositorio, listado maestro, registros y códigos.
   · Gestión: riesgos, indicadores, calendario de revisión y responsabilidades por cargo.
   · Personal habilitado: control de certificados de colaboradores (APO-THU-CER-INS-001).
@@ -216,20 +216,20 @@ SECCIONES = {
     "Personal habilitado": (["hab_control", "hab_cargar", "hab_equipo"],
                             "Gestión de Talento Humano · APO-THU-CER-INS-001", "Personal habilitado",
                             "Certificados y documentos habilitantes de los colaboradores"),
-    "Gestión": (["nc", "riesgos", "indicadores", "organigrama", "cargo"], "Sistema de Gestión de Calidad · ISO 9001:2015",
+    "Gestión": (["nc", "riesgos", "indicadores", "organigrama", "cargo"], "Sistema de Gestión de Calidad · ISO 9001",
                 "Gestión del SGC", "No conformidades, riesgos, indicadores y responsabilidades"),
-    "Aprende": (["iso", "glosario", "prueba"], "Formación · ISO 9001:2015", "Aprende el SGC",
+    "Aprende": (["iso", "glosario", "prueba"], "Formación · ISO 9001", "Aprende el SGC",
                 "La norma explicada con los documentos de STARTEC"),
     "Comunicados": (["comunicados"], "Sistema de Gestión Integrado · ISO 9001 · BASC", "Comunicados",
                     "Cambios en la política y en el sistema, con confirmación de lectura"),
     "Administración": (["admin"], "Sistema de Gestión Integrado · ISO 9001 · BASC", "Usuarios y auditoría",
                        "Quién entra, qué consulta y qué cambia"),
-    "Sistema documental": (["documentos", "listado", "firmas", "registros", "codigos"], "Sistema de Gestión de Calidad · ISO 9001:2015",
+    "Sistema documental": (["documentos", "listado", "firmas", "registros", "codigos"], "Sistema de Gestión de Calidad · ISO 9001",
                            "Sistema documental", "Políticas, manuales, procedimientos, formatos y registros"),
 }
 actual = next(((u, t, d) for _, (ks, u, t, d) in SECCIONES.items()
                if any(P[k].url_path == nav.url_path for k in ks)),
-              ("Sistema de Gestión de Calidad · ISO 9001:2015", "ISOtools", "STARTEC S.A. · Gestión de calidad"))
+              ("Sistema de Gestión de Calidad · ISO 9001", "ISOtools", "STARTEC S.A. · Gestión de calidad"))
 st.markdown(estilos.cabecera(None, titulo=actual[1], unidad=actual[0], detalle=actual[2]), unsafe_allow_html=True)
 
 nav.run()

@@ -21,7 +21,7 @@ resumen: Una sola estructura de mando para ISO 9001 y BASC (alta dirección, age
 
 ## Objetivo
 
-Evitar que STARTEC tenga dos sistemas paralelos. ISO 9001:2015 y la Norma BASC V6-2022 tienen la misma estructura de alto nivel: contexto, liderazgo, planificación, apoyo, operación, evaluación y mejora. Este documento establece:
+Evitar que STARTEC tenga dos sistemas paralelos. ISO 9001 y la Norma BASC V6-2022 tienen la misma estructura de alto nivel: contexto, liderazgo, planificación, apoyo, operación, evaluación y mejora. Este documento establece:
 
 1. una sola estructura de roles para los dos sistemas,
 2. quién elabora, revisa y aprueba cada documento y cada decisión sensible, y
@@ -29,7 +29,7 @@ Evitar que STARTEC tenga dos sistemas paralelos. ISO 9001:2015 y la Norma BASC V
 
 ## Aclaración: alta dirección y agente de cumplimiento no compiten
 
-- **ISO 9001:2015 no exige un representante de la dirección.** La versión 2015 eliminó la figura del "representante de la dirección". Lo que exige es que la **alta dirección** (quien dirige la empresa al más alto nivel) se responsabilice del sistema y asigne roles (5.1 y 5.3). En STARTEC, la alta dirección es el Gerente General, que revisa y aprueba todos los documentos del sistema. El Representante Legal no interviene en el sistema.
+- **ISO 9001 no exige un representante de la dirección.** Desde la edición 2015 no existe la figura del "representante de la dirección". Lo que exige es que la **alta dirección** (quien dirige la empresa al más alto nivel) se responsabilice del sistema y asigne roles (5.1 y 5.3). En STARTEC, la alta dirección es el Gerente General, que revisa y aprueba todos los documentos del sistema. El Representante Legal no interviene en el sistema.
 - **BASC tampoco crea un segundo jefe.** Pide que la misma alta dirección lidere el Sistema de Gestión en Control y Seguridad y asigne responsabilidades y autoridades.
 - **El agente de cumplimiento cuida el sistema; la alta dirección lo dirige.** Vela por que el Sistema de Gestión Integrado se mantenga vivo y se cumpla: que los procesos apliquen lo documentado, que los registros se lleven, que las no conformidades se cierren y que las auditorías se hagan. Informa a la Gerencia General y la alerta cuando algo no se cumple; las decisiones siguen siendo de la alta dirección.
 
@@ -169,4 +169,4 @@ Con este esquema STARTEC tendría **una política, un manual, una matriz de ries
 | 0.4 | Mapa de documentos | Formatos de confiabilidad, encuesta de satisfacción, instructivo de Iristrace y acta de designación (EST-SGC-INT-REG-001) creados. | 01/12/2026 |
 | 0.5 | Aclaración; Roles; Aprobación; Decisiones sensibles | El rol de Gestión y Control es agente de cumplimiento del Sistema de Gestión Integrado: vela por que el sistema se mantenga y se cumpla. Se eliminan las funciones de antisoborno, lavado de activos y UAFE que se le habían atribuido. | 01/12/2026 |
 | 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |
-| 1.1 | Aclaración; Roles; Aprobación | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. | 06/12/2026 |
+| 1.1 | Aclaración; Roles; Aprobación | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |

@@ -1,7 +1,7 @@
 ---
 codigo: EST-DIR-CTX-MAT-001
 titulo: Análisis de contexto y FODA
-version: 1.0
+version: 1.1
 fecha: 04/12/2026
 firma_fecha: 
 firma_version: 
@@ -21,7 +21,7 @@ resumen: Fortalezas, debilidades, oportunidades y amenazas de STARTEC, las estra
 
 ## Objetivo
 
-Determinar las cuestiones internas y externas que afectan la capacidad de STARTEC S.A. para lograr los resultados de su Sistema de Gestión de Calidad (ISO 9001:2015, cláusula 4.1) y de su futuro Sistema de Gestión en Control y Seguridad (Norma BASC V6-2022, contexto de la organización), y convertirlas en riesgos, oportunidades y objetivos concretos.
+Determinar las cuestiones internas y externas que afectan la capacidad de STARTEC S.A. para lograr los resultados de su Sistema de Gestión de Calidad (ISO 9001, cláusula 4.1) y de su futuro Sistema de Gestión en Control y Seguridad (Norma BASC V6-2022, contexto de la organización), y convertirlas en riesgos, oportunidades y objetivos concretos.
 
 ## Alcance
 
@@ -152,3 +152,4 @@ Toda la organización: procesos estratégicos, misional (Operaciones y Servicios
 | 0.4 | Debilidades, Estrategias | D1 y su estrategia: Gestión y Control es también oficial de cumplimiento. | 30/11/2026 |
 | 0.5 | Debilidades; Amenazas; Estrategias | Gestión y Control es agente de cumplimiento del sistema; se retiran las referencias a la UAFE. | 01/12/2026 |
 | 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |
+| 1.1 | Referencias normativas | Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |

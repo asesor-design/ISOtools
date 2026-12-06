@@ -611,7 +611,7 @@ def clausulas(repo: "Repositorio") -> dict[str, dict[str, set[str]]]:
 
 GLOSARIO_BASE = {
     "Sistema de Gestión de Calidad (SGC)": "Conjunto de políticas, procesos, documentos y responsables con que STARTEC asegura que sus servicios cumplen lo que el cliente necesita.",
-    "ISO 9001:2015": "Norma internacional que define los requisitos de un sistema de gestión de calidad. Es la base de la certificación.",
+    "ISO 9001": "Norma internacional que define los requisitos de un sistema de gestión de calidad. Es la base de la certificación.",
     "Ciclo PHVA": "Planificar, Hacer, Verificar y Actuar. Es la lógica de mejora continua sobre la que está construida la norma.",
     "Información documentada": "Todo documento o registro que el sistema debe controlar: políticas, manuales, procedimientos, formatos y evidencias.",
     "Registro": "Evidencia de que algo se hizo (un checklist firmado, un acta, una evaluación). Se archiva y no se modifica.",

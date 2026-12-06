@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-LEG-MAT-001
 titulo: Matriz de requisitos legales y otros requisitos
-version: 1.0
+version: 1.1
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -48,7 +48,7 @@ Identificar los requisitos legales y otros requisitos aplicables a los servicios
 
 | N° | Requisito | Qué exige | Responsable | Evidencia |
 |---|---|---|---|---|
-| 12 | ISO 9001:2015 | Sistema de gestión de calidad | Gestión y Control | EST-SGC-CUM-MAT-001 |
+| 12 | ISO 9001 | Sistema de gestión de calidad | Gestión y Control | EST-SGC-CUM-MAT-001 |
 | 13 | Norma y Estándares BASC V6-2022 | Sistema de gestión en control y seguridad | Gestión y Control | EST-SGC-CUM-MAT-001 |
 | 14 | Requisitos de cada cliente (contratos, reglamentos internos, registro de personal como el de Diebold) | Lo que cada contrato pide | Jefa de Operaciones | Contrato y orden de trabajo |
 
@@ -71,3 +71,4 @@ Cada 6 meses, Gestión y Control revisa el Registro Oficial y los portales del M
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/12/2026 |
+| 1.1 | Referencias normativas | Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |

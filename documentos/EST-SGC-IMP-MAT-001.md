@@ -21,7 +21,7 @@ resumen: Qué falta para certificar, en qué orden, quién lo hace y para cuánd
 
 ## Objetivo
 
-Llevar a STARTEC S.A. a la auditoría de certificación ISO 9001:2015 y a la certificación BASC V6-2022 con un sistema aprobado, difundido, operando y auditado internamente.
+Llevar a STARTEC S.A. a la auditoría de certificación ISO 9001 y a la certificación BASC V6-2022 con un sistema aprobado, difundido, operando y auditado internamente.
 
 ## Responsables
 
@@ -168,4 +168,4 @@ El sistema cita 27 registros que no son documentos sino evidencia que ya vive en
 | 0.3 | Fases 0 y 2 | Agente de cumplimiento; se retira la consulta sobre la UAFE. | 01/12/2026 |
 | 0.4 | Fases 1, 2 y 3 | Fase 3 completada en documentos el 01/12/2026; se agrega la aprobación de los documentos nuevos. | 01/12/2026 |
 | 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |
-| 1.1 | Responsables; Fases 0 a 2 | El Gerente General revisa y aprueba todos los documentos; se reprograman las fases 0 y 1 al 7–18 de diciembre y se actualiza el estado de la fase 2. | 06/12/2026 |
+| 1.1 | Responsables; Fases 0 a 2 | El Gerente General revisa y aprueba todos los documentos; se reprograman las fases 0 y 1 al 7–18 de diciembre y se actualiza el estado de la fase 2. Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |
