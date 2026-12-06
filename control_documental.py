@@ -1427,10 +1427,13 @@ def panel_restringida():
                 r = nu.mover_confidenciales(aplicar=True)
             us.auditar("MOVER_CONFIDENCIALES", "Equipo", f"{r['movidos']} movido(s)")
             pe.registrar("MOVER_CONFIDENCIALES", f"{r['movidos']} documento(s)", "a Confiabilidad (restringido)")
-            st.success(f"Listo: {r['movidos']} documento(s) movidos; {r['ya_restringidos']} ya estaban. "
-                       "Los enlaces siguen funcionando.")
-            for err in r["errores"][:10]:
-                st.warning(err)
+            if r.get("sin_permiso") and not r["movidos"]:
+                st.error(r["errores"][0])
+            else:
+                st.success(f"Listo: {r['movidos']} documento(s) movidos; {r['ya_restringidos']} ya estaban. "
+                           "Los enlaces siguen funcionando.")
+                for err in r["errores"][:10]:
+                    st.warning(err)
 
 
 def panel_carpetas():
