@@ -130,7 +130,7 @@ ISO 9001 (7.1.3 y 7.5) no exige un software certificado: exige que cada registro
 | ISOtools (Streamlit) | Sistema documental, no conformidades, riesgos, indicadores, personal habilitado | Listado maestro, registro de no conformidades, certificados del personal | Gestión y Control |
 | Otras apps Streamlit (informes de inspección, gestión de datos) **(validar uso actual)** | Apoyo operativo | Por definir | Gestión y Control |
 | Google Drive (carpeta iso y carpetas de certificados) | Originales controlados y archivos de soporte | Documentos aprobados y certificados | Gestión y Control |
-| Sistema contable | Facturación, pagos y estados financieros | Facturas, pagos y cierres mensuales | Contabilidad |
+| Contífico (sistema contable) | Cotizaciones, facturación, pagos y estados financieros | Cotizaciones con su autor, fecha y paso a factura; facturas, pagos y cierres mensuales | Contabilidad |
 
 ### Controles mínimos para todos los sistemas
 
@@ -140,7 +140,7 @@ ISO 9001 (7.1.3 y 7.5) no exige un software certificado: exige que cada registro
 4. **Cuentas de la empresa, no personales:** las cuentas de administración de cada sistema deben estar a nombre de STARTEC.
 5. **Continuidad de las apps propias:** el código en GitHub de la empresa, con instrucciones de despliegue y una segunda persona que sepa publicarlas.
 
-### Controles que compensan el sistema contable no auditable
+### Controles que refuerzan la trazabilidad del sistema contable
 
 1. Cada factura y cada pago lleva el número de la orden de trabajo de Iristrace.
 2. Conciliación mensual entre los trabajos cerrados en Iristrace y lo facturado, revisada y firmada por Gerencia General.
@@ -169,4 +169,4 @@ Con este esquema STARTEC tendría **una política, un manual, una matriz de ries
 | 0.4 | Mapa de documentos | Formatos de confiabilidad, encuesta de satisfacción, instructivo de Iristrace y acta de designación (EST-SGC-INT-REG-001) creados. | 01/12/2026 |
 | 0.5 | Aclaración; Roles; Aprobación; Decisiones sensibles | El rol de Gestión y Control es agente de cumplimiento del Sistema de Gestión Integrado: vela por que el sistema se mantenga y se cumpla. Se eliminan las funciones de antisoborno, lavado de activos y UAFE que se le habían atribuido. | 01/12/2026 |
 | 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |
-| 1.1 | Aclaración; Roles; Aprobación | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |
+| 1.1 | Aclaración; Roles; Aprobación | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. Las cotizaciones se elaboran y guardan en Contífico, que registra quién las hizo, cuándo y cuándo pasaron a factura. | 06/12/2026 |

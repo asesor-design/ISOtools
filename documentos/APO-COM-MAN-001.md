@@ -86,9 +86,11 @@ Anual, o antes si cambian las condiciones del mercado de proveedores o la estruc
 
 ## Control y retención de la información documentada
 
+Las cotizaciones se elaboran y guardan en **Contífico**, el sistema contable, que registra quién hizo cada cotización, cuándo y cuándo pasó a factura. Esa trazabilidad es el registro; no se lleva otra copia.
+
 | Código del registro | Nombre del registro | Responsable del archivo | Retención |
 |---|---|---|---|
-| APO-COM-COT-REG-001 | Cotización emitida | Gestión y Control | 5 años |
+| APO-COM-COT-REG-001 | Cotización emitida (en Contífico) | Gestión y Control | 5 años |
 | APO-COM-EVP-FOR-001 | Formato de evaluación de proveedor | Gestión y Control | 5 años |
 | APO-COM-EVP-REG-001 | Lista de proveedores aprobados | Gestión y Control | Permanente |
 | APO-COM-PRE-REG-001 | Presupuesto aprobado | Gerencia General | 5 años |
@@ -104,4 +106,4 @@ El incumplimiento de estas políticas se trata como no conformidad y se gestiona
 | 1.0 | — | Emisión inicial del documento | |
 | 2.0 | 1, 5, 10 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas. | 01/09/2026 |
 | 2.1 | Objetivos; Políticas 2 y 3 | Cláusula 8.3 (diseño y desarrollo, excluida del SGC) reemplazada por 8.2.3 (revisión de los requisitos). Pendiente de aprobación. | 30/11/2026 |
-| 2.2 | Referencias normativas | Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |
+| 2.2 | Referencias normativas | Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. Las cotizaciones se elaboran y guardan en Contífico, que registra quién las hizo, cuándo y cuándo pasaron a factura. | 06/12/2026 |

@@ -149,7 +149,8 @@ El sistema cita 27 registros que no son documentos sino evidencia que ya vive en
 | Base de personal, certificados y control de habilitantes | APO-THU-CER-REG-001, APO-THU-CER-REG-002, APO-THU-GDR-REG-001 | ISOtools (hoja de Google y Drive) | Ninguna |
 | Expediente del colaborador y de confiabilidad | APO-THU-SEL-REG-001, APO-THU-CRI-REG-001 | Drive (expediente general y carpeta restringida) | Fase 2.4 |
 | Listado maestro y registro de no conformidades | EST-SGC-DOC-REG-001, EST-SGC-NCF-REG-001 | ISOtools | Ninguna |
-| Cotizaciones y presupuestos aprobados | APO-COM-COT-REG-001, APO-COM-PRE-REG-001 | Por confirmar (correo, Drive o sistema contable) | Definir carpeta única |
+| Cotizaciones | APO-COM-COT-REG-001 | Contífico (sistema contable): registra quién elaboró cada cotización, cuándo y cuándo pasó a factura | Definido |
+| Presupuestos aprobados | APO-COM-PRE-REG-001 | Por confirmar | Definir dónde se guarda la aprobación del Gerente General |
 | Libros, estados financieros, facturas y comprobantes de egreso | APO-FIN-CTB-REG-001, APO-FIN-CTB-REG-002, APO-FIN-FAD-REG-001, APO-FIN-TES-REG-001 | Sistema contable | Exportar el cierre mensual (Fase 4.8) |
 | Inventario del archivo y recepción de documentos | APO-ADM-CLA-REG-001, APO-ADM-RDO-REG-001 | Por confirmar | Definir dónde se llevan |
 | Lista de verificación de datos, incidentes reputacionales y auditoría muestral | EST-DIR-REP-FOR-001, EST-DIR-REP-REG-001, EST-DIR-REP-REG-003 | Por confirmar | Definir dónde se llevan |
@@ -168,4 +169,4 @@ El sistema cita 27 registros que no son documentos sino evidencia que ya vive en
 | 0.3 | Fases 0 y 2 | Agente de cumplimiento; se retira la consulta sobre la UAFE. | 01/12/2026 |
 | 0.4 | Fases 1, 2 y 3 | Fase 3 completada en documentos el 01/12/2026; se agrega la aprobación de los documentos nuevos. | 01/12/2026 |
 | 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |
-| 1.1 | Responsables; Fases 0 a 2 | El Gerente General revisa y aprueba todos los documentos; se reprograman las fases 0 y 1 al 7–18 de diciembre y se actualiza el estado de la fase 2. Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |
+| 1.1 | Responsables; Fases 0 a 2 | El Gerente General revisa y aprueba todos los documentos; se reprograman las fases 0 y 1 al 7–18 de diciembre y se actualiza el estado de la fase 2. Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. Las cotizaciones se elaboran y guardan en Contífico, que registra quién las hizo, cuándo y cuándo pasaron a factura. | 06/12/2026 |
