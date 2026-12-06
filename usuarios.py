@@ -287,3 +287,57 @@ def rol() -> str:
 
 def es_admin() -> bool:
     return rol() == ADMIN
+
+
+# ------------------------------------------------------------------ hoja de supervisores
+def _fichas_tokens(nombre: str) -> set[str]:
+    t = unicodedata.normalize("NFKD", str(nombre or "")).encode("ascii", "ignore").decode().lower()
+    return {p for p in t.replace(".", " ").split() if len(p) > 1}
+
+
+def sincronizar_supervisores() -> list[dict]:
+    """
+    Lleva a la hoja «Supervisores» el correo de cada usuario activo con rol Supervisor o
+    Administrador, para que reciba los avisos de su equipo (y los administradores, el
+    consolidado). El nombre del usuario se busca dentro de los nombres de la hoja sin
+    importar el orden ni las tildes («Adrianna Plaza» = «Plaza Arce Adrianna Patricia»);
+    si no aparece, se agrega una fila nueva.
+    """
+    import ajustes as cfg
+    import personas
+    resultado = []
+    df = tabla_usuarios()
+    if df.empty:
+        return resultado
+    candidatos = df[(df["Estado"].astype(str).str.upper() == "ACTIVO") & (df["Rol"].isin([ADMIN, SUPERVISOR]))]
+    for _, u in candidatos.iterrows():
+        nombre, correo = str(u["Nombre"]).strip(), str(u["Usuario"]).strip()
+        perfil = cfg.PERFIL_ADMIN if u["Rol"] == ADMIN else cfg.PERFIL_SUPERVISOR
+        hoja = personas.supervisores()
+        buscadas = _fichas_tokens(nombre)
+        coinciden = [] if hoja.empty else [
+            str(n).strip() for n in hoja["Nombre"] if buscadas and buscadas <= _fichas_tokens(n)]
+        coinciden = list(dict.fromkeys(coinciden))
+        if len(coinciden) > 1:
+            resultado.append({"Usuario": correo, "Nombre en la hoja": ", ".join(coinciden),
+                              "Resultado": "Varios nombres coinciden: corríjalo a mano en Equipo → Supervisores"})
+            continue
+        destino = coinciden[0] if coinciden else nombre
+        previo = None if hoja.empty else hoja[hoja["Nombre"].astype(str).str.strip() == destino]
+        if previo is not None and not previo.empty:
+            fila = previo.iloc[0]
+            #  Un administrador también puede supervisar, pero su perfil manda para el consolidado.
+            if (str(fila.get("Correo", "")).strip().lower() == correo.lower()
+                    and str(fila.get("Rol", "")).strip() == perfil
+                    and str(fila.get("Estado", "")).strip().upper() == cfg.ACTIVO):
+                resultado.append({"Usuario": correo, "Nombre en la hoja": destino, "Resultado": "Ya estaba al día"})
+                continue
+        personas.guardar_supervisor(destino, correo, perfil=perfil, activo=True)
+        resultado.append({"Usuario": correo, "Nombre en la hoja": destino,
+                          "Resultado": "Correo actualizado" if coinciden else "Agregado como supervisor nuevo"})
+    try:
+        personas.registrar("SINCRONIZAR_SUPERVISORES", f"{len(resultado)} usuario(s)",
+                           "; ".join(f"{r['Usuario']}: {r['Resultado']}" for r in resultado)[:400])
+    except Exception:
+        pass
+    return resultado

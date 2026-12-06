@@ -68,6 +68,7 @@ def _usuarios() -> None:
                 try:
                     temporal = us.crear(usuario, nombre, rol, actual.get("Usuario", ""))
                     us.auditar("USUARIO_CREADO", "Administración", f"{us.normalizar_usuario(usuario)} · {rol}")
+                    _sincronizar(silencioso=True)
                     st.session_state["adm_temporal"] = (us.normalizar_usuario(usuario), temporal)
                     st.rerun()
                 except ValueError as e:
@@ -76,6 +77,14 @@ def _usuarios() -> None:
     if df.empty:
         st.info("Aún no hay usuarios. Cree el suyo como Administrador.")
         return
+
+    with st.container(border=True):
+        st.markdown("**Correos para los avisos**")
+        st.caption("Los usuarios con rol Supervisor o Administrador pasan con su correo a la hoja de "
+                   "supervisores: así cada supervisor recibe los vencimientos de su equipo y el "
+                   "Administrador, el consolidado. Se hace solo al crear o editar un usuario.")
+        if st.button("Sincronizar ahora", icon=":material/sync:", key="adm_sync"):
+            _sincronizar(silencioso=False)
 
     vista = df[["Usuario", "Nombre", "Rol", "Estado", "Ultimo_Acceso", "Creado"]].rename(
         columns={"Ultimo_Acceso": "Último acceso"})
@@ -98,6 +107,7 @@ def _usuarios() -> None:
             else:
                 us.editar(elegido, Rol=nuevo_rol, Estado=nuevo_estado)
                 us.auditar("USUARIO_EDITADO", "Administración", f"{elegido} · {nuevo_rol} · {nuevo_estado}")
+                _sincronizar(silencioso=True)
                 st.success("Cambios guardados.")
                 st.rerun()
         if st.button("Restablecer contraseña", key="adm_reset", icon=":material/lock_reset:"):
@@ -105,6 +115,19 @@ def _usuarios() -> None:
             us.auditar("CLAVE_RESTABLECIDA", "Administración", elegido)
             st.session_state["adm_temporal"] = (elegido, temporal)
             st.rerun()
+
+
+def _sincronizar(silencioso: bool) -> None:
+    try:
+        res = us.sincronizar_supervisores()
+        us.auditar("SINCRONIZAR_SUPERVISORES", "Administración", f"{len(res)} usuario(s)")
+        if not silencioso:
+            if res:
+                st.dataframe(pd.DataFrame(res), hide_index=True, width="stretch")
+            else:
+                st.info("No hay usuarios activos con rol Supervisor o Administrador.")
+    except Exception as e:
+        st.error(f"No se pudo actualizar la hoja de supervisores: {e}")
 
 
 # ------------------------------------------------------------------ auditoría
