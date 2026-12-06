@@ -281,7 +281,11 @@ def tabla_html(avisos, con_confidenciales=True):
 
 def url_app():
     """Dirección de ISOtools (app_url en los secretos), para el botón de los correos."""
-    return str(SECRETOS.get("app_url", "") or os.environ.get("APP_URL", "")).strip().rstrip("/")
+    url = SECRETOS.get("app_url", "") or os.environ.get("APP_URL", "")
+    if not url:   # quedó dentro de un bloque, p. ej. debajo de [correo]
+        url = next((v.get("app_url") for v in SECRETOS.values() if isinstance(v, dict) and v.get("app_url")), "")
+    url = str(url).strip().rstrip("/")
+    return url if not url or url.startswith("http") else "https://" + url
 
 
 def boton_app():
