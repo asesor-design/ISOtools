@@ -962,7 +962,7 @@ def ayuda() -> None:
 # ------------------------------------------------------------------------------ APRENDE
 def iso9001() -> None:
     r = repo()
-    encabezado("Aprende · ISO 9001:2015", "ISO 9001 explicada con los documentos de STARTEC",
+    encabezado("Aprende · ISO 9001", "ISO 9001 explicada con los documentos de STARTEC",
                "La norma se organiza en capítulos del 4 al 10 que siguen el ciclo Planificar, Hacer, Verificar y "
                "Actuar. Aquí verá qué pide cada capítulo, en lenguaje simple, y qué documentos de STARTEC lo cumplen.",
                ["Lea el ciclo de arriba: es la lógica de toda la norma.",

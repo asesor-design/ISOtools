@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-CUM-MAT-001
 titulo: Matriz de cumplimiento ISO 9001 y BASC
-version: 2.0
+version: 2.1
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -11,12 +11,12 @@ dueno: Gestión y Control
 padre: EST-SGC-INT-MAT-001
 relacion: Desarrolla
 revision: Cada mes hasta la certificación; luego, antes de cada auditoría
-resumen: Cada requisito de ISO 9001:2015 y de la Norma y Estándares BASC V6-2022, resumido en palabras propias, con el documento de STARTEC que lo cubre y su estado. Muestra de un vistazo qué falta para certificar.
+resumen: Cada requisito de ISO 9001 y de la Norma y Estándares BASC V6-2022, resumido en palabras propias, con el documento de STARTEC que lo cubre y su estado. Muestra de un vistazo qué falta para certificar.
 ---
 
 # Matriz de cumplimiento ISO 9001 y BASC
 
-> **Sobre el texto de las normas.** La norma ISO 9001:2015 está protegida por derechos de autor: su texto oficial se compra a ISO o, en Ecuador, al Servicio Ecuatoriano de Normalización (INEN), que publica la versión NTE INEN-ISO 9001. La Norma y los Estándares BASC V6-2022 los entrega el capítulo BASC al afiliarse. Aquí cada requisito está **resumido con palabras propias** para saber qué se pide y dónde se cumple; para la auditoría se usa el texto oficial.
+> **Sobre el texto de las normas.** La norma ISO 9001 está protegida por derechos de autor: su texto oficial se compra a ISO o, en Ecuador, al Servicio Ecuatoriano de Normalización (INEN), que publica la versión NTE INEN-ISO 9001. La Norma y los Estándares BASC V6-2022 los entrega el capítulo BASC al afiliarse. Aquí cada requisito está **resumido con palabras propias** para saber qué se pide y dónde se cumple; para la auditoría se usa el texto oficial.
 
 ## Cómo leer esta matriz
 
@@ -27,7 +27,9 @@ resumen: Cada requisito de ISO 9001:2015 y de la Norma y Estándares BASC V6-202
 
 Para certificar, cada fila debe estar en ✅ **y** tener registros reales del período de operación.
 
-## ISO 9001:2015
+## ISO 9001
+
+> Las cláusulas siguen la numeración de la estructura común de ISO 9001. Al adquirir la edición 2026 (publicada el 16/09/2026), Gestión y Control verifica cada fila contra el texto vigente.
 
 | Cláusula | Qué pide, en pocas palabras | Documento de STARTEC | Estado |
 |---|---|---|---|
@@ -98,7 +100,7 @@ Organizado por tema. El texto oficial y su numeración los entrega el capítulo 
 
 | Norma | ✅ Documentado | 🟡 Parcial | 🔴 Falta | ⚪ No aplica |
 |---|---|---|---|---|
-| ISO 9001:2015 (38 filas) | 36 | 1 | 0 | 1 |
+| ISO 9001 (38 filas) | 36 | 1 | 0 | 1 |
 | BASC V6-2022 (17 temas) | 15 | 1 | 0 | 1 |
 
 **Documentado no es certificado.** Todos los requisitos tienen ya un documento, pero ninguno está aprobado ni firmado, y el sistema aún no tiene registros de operación. Eso es lo que falta (ver la sección siguiente).
@@ -197,3 +199,4 @@ Con estos, los documentos que sirven a las dos normas pasan a 27, los propios de
 | 1.0 | — | Emisión inicial | 01/12/2026 |
 | 1.1 | Documentos compartidos | Clasificación de los documentos por norma y lista de documentos por crear; requisitos legales sin referencia a la UAFE. | 01/12/2026 |
 | 2.0 | ISO 9001; BASC; Resumen; Documentos creados; Qué falta | Brechas documentales cerradas con 9 documentos nuevos y 3 ampliados; queda la aprobación, la confirmación legal y la operación con registros. | 01/12/2026 |
+| 2.1 | Referencias normativas | Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |

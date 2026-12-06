@@ -1,6 +1,6 @@
 # ISOtools · STARTEC S.A.
 
-Sistema de Gestión de Calidad ISO 9001:2015 de STARTEC S.A. en una sola aplicación de Streamlit.
+Sistema de Gestión de Calidad ISO 9001 de STARTEC S.A. en una sola aplicación de Streamlit.
 Une dos herramientas que antes estaban separadas:
 
 - el **sistema documental** del SGC (políticas, manuales, procedimientos, formatos y registros), y

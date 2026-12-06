@@ -1,7 +1,7 @@
 ---
 codigo: APO-COM-MAN-001
 titulo: Manual de Políticas de Compras y Contratación
-version: 2.1
+version: 2.2
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -19,7 +19,7 @@ resumen: Cotizaciones, presupuestos con aprobación gerencial y todo el ciclo de
 
 ## Propósito
 
-Establecer los lineamientos que aseguren la correcta gestión del proceso de cotización y de contratación de proveedores, garantizando que los requerimientos del cliente sean revisados, analizados, evaluados y presupuestados de manera técnica, económica y documentada, conforme a los requisitos de ISO 9001:2015.
+Establecer los lineamientos que aseguren la correcta gestión del proceso de cotización y de contratación de proveedores, garantizando que los requerimientos del cliente sean revisados, analizados, evaluados y presupuestados de manera técnica, económica y documentada, conforme a los requisitos de ISO 9001.
 
 Estas políticas persiguen la coherencia entre los requisitos del cliente, la viabilidad técnica del proyecto, la selección adecuada de proveedores y la aprobación gerencial de los presupuestos, promoviendo la transparencia, la trazabilidad y el control del riesgo.
 
@@ -104,3 +104,4 @@ El incumplimiento de estas políticas se trata como no conformidad y se gestiona
 | 1.0 | — | Emisión inicial del documento | |
 | 2.0 | 1, 5, 10 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas. | 01/09/2026 |
 | 2.1 | Objetivos; Políticas 2 y 3 | Cláusula 8.3 (diseño y desarrollo, excluida del SGC) reemplazada por 8.2.3 (revisión de los requisitos). Pendiente de aprobación. | 30/11/2026 |
+| 2.2 | Referencias normativas | Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |

@@ -12,7 +12,7 @@ dueno: Gerente General
 padre: 
 relacion: Documento raíz
 revision: Anual
-resumen: Documento raíz del sistema integrado. Una sola política para ISO 9001:2015 (calidad) y la Norma BASC V6-2022 (control y seguridad): compromisos con el cliente, con la prevención de actividades ilícitas y con la mejora continua. Todo documento del sistema deriva o se relaciona con esta política.
+resumen: Documento raíz del sistema integrado. Una sola política para ISO 9001 (calidad) y la Norma BASC V6-2022 (control y seguridad): compromisos con el cliente, con la prevención de actividades ilícitas y con la mejora continua. Todo documento del sistema deriva o se relaciona con esta política.
 ---
 
 # Política del Sistema Integrado de Calidad, Control y Seguridad
@@ -23,7 +23,7 @@ STARTEC S.A. es una empresa dedicada a la prestación de servicios de mantenimie
 
 Nuestros servicios son críticos para la continuidad operativa de quienes nos contratan, y nuestro personal entra a sus instalaciones y trabaja con sus equipos. Por eso asumimos dos compromisos inseparables: que cada intervención se haga bien, y que nadie pueda usar a STARTEC, a su gente o a sus proveedores para cometer un delito o dañar a un cliente.
 
-La alta dirección de STARTEC S.A. declara su compromiso con el cumplimiento de los requisitos aplicables y con la mejora continua de su Sistema de Gestión Integrado, conforme a la norma ISO 9001:2015 y a la Norma BASC V6-2022.
+La alta dirección de STARTEC S.A. declara su compromiso con el cumplimiento de los requisitos aplicables y con la mejora continua de su Sistema de Gestión Integrado, conforme a la norma ISO 9001 y a la Norma BASC V6-2022.
 
 ## Política en breve
 
@@ -112,4 +112,4 @@ Esta política se comunica a todo el personal en una sesión de difusión con re
 | 2.0 | 6 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas de codificación y de forma detectadas en el análisis de brechas. | 01/09/2026 |
 | 2.1 | Declaración | Alcance unificado: mantenimiento y adecuaciones de interiores según especificación del cliente, igual que en el Manual del SGC. | 30/11/2026 |
 | 3.0 | Todas | Pasa a ser la política del sistema integrado: se agregan los compromisos de control y seguridad (Norma BASC V6-2022), la política en breve, los proveedores y contratistas en el alcance, el agente de cumplimiento y el registro de difusión. Requiere aprobación del Representante Legal antes de difundirse. | 30/11/2026 |
-| 3.1 | Responsabilidades | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. Sus responsabilidades se reúnen en una sola fila del Gerente General. | 06/12/2026 |
+| 3.1 | Responsabilidades | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. Sus responsabilidades se reúnen en una sola fila del Gerente General. Se cita «ISO 9001» sin edición: la edición 2026 se publicó el 16/09/2026 y la certificación se hará con la edición vigente. | 06/12/2026 |
