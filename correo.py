@@ -20,11 +20,39 @@ def disponible() -> bool:
     return bool(configuracion()[0])
 
 
-def url_app() -> str:
+def _buscar_url(secretos) -> str:
+    """app_url donde sea que haya quedado en los secretos (arriba o dentro de un bloque)."""
     try:
-        return str(st.secrets.get("app_url", "")).strip().rstrip("/")
+        valor = secretos.get("app_url", "")
+        if valor:
+            return str(valor)
+        for clave in list(secretos.keys()):
+            bloque = secretos.get(clave)
+            if hasattr(bloque, "get") and bloque.get("app_url", ""):
+                return str(bloque.get("app_url"))
     except Exception:
-        return ""
+        pass
+    return ""
+
+
+def url_app() -> str:
+    """
+    Dirección de ISOtools para los botones de los correos: la de los secretos (app_url,
+    aunque haya quedado dentro de un bloque) o, si no, la de la propia página abierta.
+    """
+    url = _buscar_url(st.secrets) if hasattr(st, "secrets") else ""
+    if not url:
+        try:
+            from urllib.parse import urlsplit
+            partes = urlsplit(str(st.context.url or ""))
+            if partes.scheme.startswith("http") and partes.netloc and "localhost" not in partes.netloc:
+                url = f"{partes.scheme}://{partes.netloc}"
+        except Exception:
+            pass
+    url = url.strip().rstrip("/")
+    if url and not url.startswith("http"):
+        url = "https://" + url
+    return url
 
 
 def enviar(destinos: list[str], asunto: str, cuerpo_html: str) -> int:
