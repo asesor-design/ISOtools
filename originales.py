@@ -125,6 +125,28 @@ def _paginas_pdf(datos: bytes, maximo: int = 6) -> tuple[list[bytes], int]:
     return imagenes, total
 
 
+def puede_ver_confidenciales() -> bool:
+    """Solo el Administrador abre antecedentes, Fiscalía y demás documentos de confiabilidad."""
+    try:
+        import usuarios
+        return usuarios.es_admin()
+    except Exception:
+        return False
+
+
+def ocultar_confidenciales(tabla, columna_enlace: str = "Documento"):
+    """Quita el enlace de los documentos confidenciales a quien no es Administrador (se ve el estado)."""
+    import ajustes as cfg
+    if tabla is None or tabla.empty or puede_ver_confidenciales():
+        return tabla
+    col_tipo = next((c for c in ("Tipo de Documento", "Tipo_Documento") if c in tabla), None)
+    if not col_tipo or columna_enlace not in tabla:
+        return tabla
+    tabla = tabla.copy()
+    tabla.loc[tabla[col_tipo].isin(cfg.TIPOS_CONFIDENCIALES), columna_enlace] = ""
+    return tabla
+
+
 def visor(tabla, clave: str, columna_enlace: str = "Documento") -> None:
     """
     Selector «Ver archivo» bajo una tabla de certificados: descarga el archivo con la
@@ -132,6 +154,7 @@ def visor(tabla, clave: str, columna_enlace: str = "Documento") -> None:
     """
     if tabla is None or tabla.empty or columna_enlace not in tabla:
         return
+    tabla = ocultar_confidenciales(tabla, columna_enlace)
     filas = tabla[tabla[columna_enlace].astype(str).str.len() > 0]
     if filas.empty:
         return

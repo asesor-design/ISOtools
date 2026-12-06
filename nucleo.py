@@ -243,8 +243,140 @@ def _crear_carpeta(nombre, padre):
 
 @st.cache_data(ttl=cfg.TTL_CACHE, show_spinner=False)
 def raiz_confiabilidad():
-    """Carpeta restringida de confiabilidad, o cadena vacía si no está configurada."""
-    return str(ident("carpeta_confiabilidad_id", cfg.CARPETA_CONFIABILIDAD_ID) or "").strip()
+    """
+    Carpeta restringida de confiabilidad, o cadena vacía si no existe.
+    Se toma de los secretos (carpeta_confiabilidad_id) o, si no está ahí, se busca por su
+    nombre dentro de la carpeta de Personal habilitado (la crea Administración).
+    """
+    propia = str(ident("carpeta_confiabilidad_id", cfg.CARPETA_CONFIABILIDAD_ID) or "").strip()
+    if propia:
+        return propia
+    try:
+        hallada = _buscar_carpeta(ident("carpeta_raiz_id", cfg.CARPETA_RAIZ_ID), nombre=cfg.NOMBRE_CONFIABILIDAD)
+        return hallada["id"] if hallada else ""
+    except Exception:
+        return ""
+
+
+def _cuenta_servicio():
+    try:
+        return str(st.secrets["gcp_service_account"]["client_email"])
+    except Exception:
+        return ""
+
+
+def preparar_carpeta_restringida(correos_admin):
+    """
+    Crea (si no existe) la carpeta «Confiabilidad (restringido)» y la deja con ACCESO
+    LIMITADO: solo la abren la cuenta de la app y los correos indicados (los administradores).
+    Quien tiene acceso a Personal habilitado la ve en gris, pero no puede abrirla.
+    Devuelve un dict con lo hecho y, si Drive no dejó limitar el acceso, el motivo.
+    """
+    _, servicio = conexiones()
+    raiz = ident("carpeta_raiz_id", cfg.CARPETA_RAIZ_ID)
+    salida = {"creada": False, "limitada": False, "con_acceso": [], "aviso": ""}
+    carpeta = raiz_confiabilidad()
+    if not carpeta:
+        carpeta = _crear_carpeta(cfg.NOMBRE_CONFIABILIDAD, raiz)["id"]
+        salida["creada"] = True
+        raiz_confiabilidad.clear()
+    salida["id"] = carpeta
+
+    #  1) Acceso directo a la carpeta: la app (para seguir guardando) y cada administrador.
+    actuales = reintentar(lambda: servicio.permissions().list(
+        fileId=carpeta, supportsAllDrives=True,
+        fields="permissions(id,emailAddress,role,permissionDetails)").execute()).get("permissions", [])
+    directos = {str(p.get("emailAddress", "")).lower() for p in actuales
+                if any(not d.get("inherited") for d in p.get("permissionDetails", [{"inherited": False}]))}
+    for correo in [c for c in [_cuenta_servicio(), *correos_admin] if c]:
+        if correo.lower() in directos:
+            salida["con_acceso"].append(correo)
+            continue
+        try:
+            reintentar(lambda: servicio.permissions().create(
+                fileId=carpeta, supportsAllDrives=True, sendNotificationEmail=False,
+                body={"type": "user", "role": "writer", "emailAddress": correo}).execute())
+            salida["con_acceso"].append(correo)
+        except Exception as e:
+            salida["aviso"] += f"No se pudo dar acceso a {correo}: {str(e)[:120]}. "
+
+    #  2) Acceso limitado: se corta el acceso heredado de la carpeta superior.
+    try:
+        reintentar(lambda: servicio.files().update(
+            fileId=carpeta, supportsAllDrives=True, fields="id,inheritedPermissionsDisabled",
+            body={"inheritedPermissionsDisabled": True}).execute())
+        salida["limitada"] = True
+    except Exception as e:
+        salida["aviso"] += ("Drive no dejó limitar el acceso con la cuenta de la app (hace falta ser "
+                            f"Administrador de la unidad compartida): {str(e)[:160]}")
+    return salida
+
+
+def estado_carpeta_restringida():
+    """(id, limitada, correos con acceso directo) de la carpeta restringida, o None si no existe."""
+    carpeta = raiz_confiabilidad()
+    if not carpeta:
+        return None
+    _, servicio = conexiones()
+    info = reintentar(lambda: servicio.files().get(
+        fileId=carpeta, supportsAllDrives=True, fields="id,name,webViewLink,inheritedPermissionsDisabled").execute())
+    try:
+        perms = reintentar(lambda: servicio.permissions().list(
+            fileId=carpeta, supportsAllDrives=True,
+            fields="permissions(emailAddress,role,permissionDetails)").execute()).get("permissions", [])
+        directos = sorted({p.get("emailAddress", "") for p in perms if p.get("emailAddress")
+                           and any(not d.get("inherited") for d in p.get("permissionDetails", [{"inherited": False}]))})
+    except Exception:
+        directos = []
+    return {"id": carpeta, "enlace": info.get("webViewLink", ""), "limitada": bool(info.get("inheritedPermissionsDisabled")),
+            "directos": directos}
+
+
+def mover_confidenciales(tabla=None, aplicar=False):
+    """
+    Lleva a la carpeta restringida los documentos confidenciales que ya estaban en la
+    carpeta normal del colaborador (antecedentes, Fiscalía, visita domiciliaria,
+    declaración anual). Con aplicar=False solo cuenta lo que se movería.
+    El enlace del archivo no cambia, así que la hoja sigue sirviendo sin tocarla.
+    """
+    restringida = raiz_confiabilidad()
+    if not restringida:
+        raise RuntimeError("Primero cree la carpeta restringida.")
+    _, servicio = conexiones()
+    df = leer_hoja() if tabla is None else tabla
+    df = df[df["Tipo_Documento"].isin(cfg.TIPOS_CONFIDENCIALES) & (df["ID_Archivo"].astype(str).str.strip() != "")]
+    dentro = {c["id"] for c in _hijos(restringida, solo_carpetas=True)} | {restringida}
+    resumen = {"revisados": 0, "ya_restringidos": 0, "movidos": 0, "por_mover": 0, "errores": []}
+    for _, fila in df.iterrows():
+        resumen["revisados"] += 1
+        fid = str(fila["ID_Archivo"]).strip()
+        try:
+            padres = reintentar(lambda: servicio.files().get(
+                fileId=fid, fields="parents", supportsAllDrives=True).execute()).get("parents", [])
+            padre = padres[0] if padres else ""
+            #  Ya está en la restringida (o en el Histórico de una persona dentro de ella)
+            if padre in dentro:
+                resumen["ya_restringidos"] += 1
+                continue
+            if padre:
+                abuelo = reintentar(lambda: servicio.files().get(
+                    fileId=padre, fields="name,parents", supportsAllDrives=True).execute())
+                if abuelo.get("name") == cfg.NOMBRE_HISTORICO and (abuelo.get("parents") or [""])[0] in dentro:
+                    resumen["ya_restringidos"] += 1
+                    continue
+            if not aplicar:
+                resumen["por_mover"] += 1
+                continue
+            destino, _ = carpeta_colaborador(fila["Cedula"], fila["Nombre"], fila.get("Rol", ""),
+                                             tipo=fila["Tipo_Documento"])
+            dentro.add(destino)
+            reintentar(lambda: servicio.files().update(
+                fileId=fid, addParents=destino, removeParents=",".join(padres), fields="id",
+                supportsAllDrives=True).execute())
+            resumen["movidos"] += 1
+        except Exception as e:
+            resumen["errores"].append(f"{fila.get('Nombre', '')} · {fila['Tipo_Documento']}: {str(e)[:120]}")
+    return resumen
 
 
 def carpeta_colaborador(cedula, nombre, rol, tipo=None):

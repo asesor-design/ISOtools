@@ -981,8 +981,9 @@ def panel_expediente(tabla, fichas):
     historico = docs[docs["Registro"] == "Histórico"] if not docs.empty else docs
     if not historico.empty:
         with st.expander(f"Historial de renovaciones ({len(historico)})"):
-            st.dataframe(historico[["Tipo de Documento", "Emisión", "Caducidad",
-                                    "Estado", "Documento"]],
+            import originales as og
+            st.dataframe(og.ocultar_confidenciales(historico[["Tipo de Documento", "Emisión", "Caducidad",
+                                                           "Estado", "Documento"]]),
                          hide_index=True, width='stretch',
                          column_config={"Documento": st.column_config.LinkColumn(
                              "Archivo", display_text="Abrir ↗")})
@@ -1124,6 +1125,8 @@ def panel_vencimientos(tabla):
     vista = nu.aplicar_filtros(tabla, estado, tipo, busqueda, historico,
                                supervisor, etiqueta, inactivos)
 
+    import originales as og
+    vista = og.ocultar_confidenciales(vista)
     st.dataframe(
         vista, hide_index=True, width='stretch', height=440,
         column_config={
@@ -1346,6 +1349,73 @@ def pagina_equipo():
     preparar()
     panel_colaboradores()
     panel_carpetas()
+    panel_restringida()
+
+
+def panel_restringida():
+    """Carpeta de confiabilidad con acceso limitado a los administradores (BASC)."""
+    import usuarios as us
+    if not us.es_admin():
+        return
+    with st.expander("Carpeta restringida de confiabilidad", icon=":material/lock:"):
+        st.markdown(
+            "Guarda aparte los **" + ", ".join(cfg.TIPOS_CONFIDENCIALES) + "** de cada colaborador. "
+            "La carpeta queda con **acceso limitado**: solo la abren la cuenta de la app y los usuarios "
+            "con rol **Administrador**. Quien tenga acceso a Personal habilitado la ve en gris, sin poder abrirla. "
+            "En la app, solo el Administrador ve el enlace y puede abrir estos documentos; los demás ven su estado.")
+        try:
+            estado = nu.estado_carpeta_restringida()
+        except Exception as e:
+            st.error(f"No se pudo consultar Drive: {str(e)[:200]}")
+            return
+        admins = []
+        try:
+            u = us.tabla_usuarios()
+            admins = [x for x in u.loc[(u["Rol"] == us.ADMIN) & (u["Estado"].str.upper() == "ACTIVO"), "Usuario"]]
+        except Exception:
+            pass
+        if estado:
+            c1, c2 = st.columns(2)
+            c1.metric("Acceso limitado", "Sí" if estado["limitada"] else "No")
+            c2.metric("Personas con acceso directo", len(estado["directos"]))
+            st.caption("Con acceso: " + (", ".join(estado["directos"]) or "—"))
+            if estado["enlace"]:
+                st.link_button("Abrir la carpeta en Drive", estado["enlace"], icon=":material/open_in_new:")
+        else:
+            st.info("La carpeta todavía no existe.")
+        st.caption("Administradores que tendrán acceso: " + (", ".join(admins) or "ninguno (cree los usuarios primero)"))
+        b1, b2, b3 = st.columns(3)
+        if b1.button("Crear o actualizar la carpeta", type="primary", icon=":material/lock:", width="stretch",
+                     disabled=not admins):
+            with st.spinner("Preparando la carpeta…"):
+                try:
+                    r = nu.preparar_carpeta_restringida(admins)
+                    us.auditar("CARPETA_RESTRINGIDA", "Equipo", f"limitada={r['limitada']} · {', '.join(r['con_acceso'])}")
+                    pe.registrar("CARPETA_RESTRINGIDA", "Confiabilidad (restringido)",
+                                 f"Acceso limitado: {'sí' if r['limitada'] else 'no'} · {', '.join(r['con_acceso'])}")
+                    if r["limitada"]:
+                        st.success("Carpeta lista con acceso limitado a: " + ", ".join(r["con_acceso"]))
+                    else:
+                        st.warning("La carpeta existe y los administradores tienen acceso, pero falta **limitar el "
+                                   "acceso** a mano: en Drive, clic derecho en la carpeta → Compartir → ⚙ "
+                                   "Configuración → «Limitar el acceso». " + r["aviso"])
+                except Exception as e:
+                    st.error(f"No se pudo preparar la carpeta: {str(e)[:200]}")
+        if b2.button("Revisar qué falta mover", icon=":material/search:", width="stretch", disabled=not estado):
+            with st.spinner("Revisando los documentos confidenciales…"):
+                r = nu.mover_confidenciales(aplicar=False)
+            st.info(f"{r['revisados']} documento(s) confidenciales: {r['ya_restringidos']} ya están en la carpeta "
+                    f"restringida y {r['por_mover']} siguen en la carpeta normal del colaborador.")
+        if b3.button("Mover a la carpeta restringida", icon=":material/drive_file_move:", width="stretch",
+                     disabled=not estado):
+            with st.spinner("Moviendo los documentos (puede tardar unos minutos)…"):
+                r = nu.mover_confidenciales(aplicar=True)
+            us.auditar("MOVER_CONFIDENCIALES", "Equipo", f"{r['movidos']} movido(s)")
+            pe.registrar("MOVER_CONFIDENCIALES", f"{r['movidos']} documento(s)", "a Confiabilidad (restringido)")
+            st.success(f"Listo: {r['movidos']} documento(s) movidos; {r['ya_restringidos']} ya estaban. "
+                       "Los enlaces siguen funcionando.")
+            for err in r["errores"][:10]:
+                st.warning(err)
 
 
 def panel_carpetas():

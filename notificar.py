@@ -257,7 +257,7 @@ ESTILO = """
 """
 
 
-def tabla_html(avisos):
+def tabla_html(avisos, con_confidenciales=True):
     filas = []
     for a in avisos:
         clase = "v" if a["dias"] <= 0 else "e"
@@ -265,8 +265,11 @@ def tabla_html(avisos):
         marca = f' <small>({cfg.ETIQUETA_ESPECIAL})</small>' if a["etiqueta"] else ""
         fecha = a["revision"] if (a["revision"] and a["estado"] == cfg.ESTADO_REVISION) \
             else a["caducidad"]
-        enlace = (f'<a href="{a["enlace"]}">Abrir</a>' if a["enlace"].startswith("http")
-                  else "—")
+        if not con_confidenciales and a["tipo"] in cfg.TIPOS_CONFIDENCIALES:
+            enlace = "Restringido"          # solo los administradores abren estos documentos
+        else:
+            enlace = (f'<a href="{a["enlace"]}">Abrir</a>' if a["enlace"].startswith("http")
+                      else "—")
         filas.append(
             f'<tr><td>{a["nombre"]}{marca}<br><small>{a["cedula"]}</small></td>'
             f'<td>{a["tipo"]}</td><td>{fecha}</td>'
@@ -276,8 +279,8 @@ def tabla_html(avisos):
             + "".join(filas) + "</table>")
 
 
-def cuerpo_html(titulo, intro, avisos, purgas=None):
-    partes = [f'<div class="cuerpo"><p>{intro}</p>{tabla_html(avisos)}</div>']
+def cuerpo_html(titulo, intro, avisos, purgas=None, con_confidenciales=True):
+    partes = [f'<div class="cuerpo"><p>{intro}</p>{tabla_html(avisos, con_confidenciales)}</div>']
     if purgas:
         filas = "".join(
             f'<tr><td>{p.get("Nombre","")}</td><td>{p.get("Cedula","")}</td>'
@@ -420,7 +423,7 @@ def main():
             enviar(correo, asunto, cuerpo_html(
                 "Certificados por renovar",
                 f"Tienes {len(lista)} documento(s) que requieren gestión en tu equipo.",
-                lista))
+                lista, con_confidenciales=correo.lower() in destinos_admin_previos))
             enviados += 1
             print(f"  Enviado a {correo} ({len(lista)} documentos)")
         except Exception as e:
