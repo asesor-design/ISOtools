@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-INT-MAT-001
 titulo: Matriz de integración ISO 9001 – BASC, roles y aprobaciones
-version: 1.0
+version: 1.1
 fecha: 04/12/2026
 firma_fecha: 
 firma_version: 
@@ -27,9 +27,9 @@ Evitar que STARTEC tenga dos sistemas paralelos. ISO 9001:2015 y la Norma BASC V
 2. quién elabora, revisa y aprueba cada documento y cada decisión sensible, y
 3. qué documentos son comunes, cuáles se amplían y cuáles son propios de cada norma.
 
-## Aclaración: Representante Legal y agente de cumplimiento no compiten
+## Aclaración: alta dirección y agente de cumplimiento no compiten
 
-- **ISO 9001:2015 no exige que el Representante Legal maneje el sistema.** La versión 2015 eliminó la figura del "representante de la dirección". Lo que exige es que la **alta dirección** (quien dirige la empresa al más alto nivel) se responsabilice del sistema y asigne roles (5.1 y 5.3). En STARTEC, la alta dirección son el Representante Legal y la Gerencia General.
+- **ISO 9001:2015 no exige un representante de la dirección.** La versión 2015 eliminó la figura del "representante de la dirección". Lo que exige es que la **alta dirección** (quien dirige la empresa al más alto nivel) se responsabilice del sistema y asigne roles (5.1 y 5.3). En STARTEC, la alta dirección es el Gerente General, que revisa y aprueba todos los documentos del sistema. El Representante Legal no interviene en el sistema.
 - **BASC tampoco crea un segundo jefe.** Pide que la misma alta dirección lidere el Sistema de Gestión en Control y Seguridad y asigne responsabilidades y autoridades.
 - **El agente de cumplimiento cuida el sistema; la alta dirección lo dirige.** Vela por que el Sistema de Gestión Integrado se mantenga vivo y se cumpla: que los procesos apliquen lo documentado, que los registros se lleven, que las no conformidades se cierren y que las auditorías se hagan. Informa a la Gerencia General y la alerta cuando algo no se cumple; las decisiones siguen siendo de la alta dirección.
 
@@ -37,8 +37,7 @@ Evitar que STARTEC tenga dos sistemas paralelos. ISO 9001:2015 y la Norma BASC V
 
 | Nivel | Cargo | Rol en ISO 9001 | Rol en BASC |
 |---|---|---|---|
-| Alta dirección | Representante Legal | Aprueba la política integrada y los manuales; responde ante terceros. | Firma el compromiso de control y seguridad. |
-| Alta dirección | Gerencia General | Lidera la revisión por la dirección; aprueba procedimientos, presupuestos, proveedores y pagos; atiende el canal de denuncias. | Asigna recursos; decide sobre los riesgos de seguridad. |
+| Alta dirección | Gerente General | Revisa y aprueba la política integrada, los manuales y todos los documentos del sistema; lidera la revisión por la dirección; aprueba presupuestos, proveedores y pagos; atiende el canal de denuncias. | Firma el compromiso de control y seguridad; asigna recursos; decide sobre los riesgos de seguridad. |
 | Cumplimiento | Gestión y Control, como **agente de cumplimiento del Sistema de Gestión Integrado** | Mantiene el sistema: control documental, riesgos, indicadores, no conformidades, auditorías internas y preparación de la revisión por la dirección; verifica que cada proceso cumpla lo documentado. | Lo mismo para el sistema de control y seguridad: evaluación de riesgos de seguridad, controles del personal y de asociados de negocio, capacitación. |
 | Procesos | Jefa de Operaciones, Contabilidad | Dueños de su proceso, objetivos e indicadores. | Aplican los controles de seguridad de su proceso (acceso a sitio, pagos, terceros en campo). |
 | Todos | Colaboradores y terceros en sitio | Cumplir los procedimientos y reportar desviaciones. | Reportar actividades sospechosas e incidentes de seguridad. |
@@ -59,11 +58,11 @@ El mismo cargo participa en compras y en selección de personal, así que se apl
 
 | Tipo de documento | Elabora | Revisa | Aprueba |
 |---|---|---|---|
-| Políticas (POL) | Agente de cumplimiento | Gerencia General | Representante Legal |
-| Manuales (MAN) | Dueño del proceso | Agente de cumplimiento y Gerencia General | Representante Legal |
-| Procedimientos e instructivos (PRO, INS) | Dueño del proceso | Agente de cumplimiento | Gerencia General |
-| Matrices (MAT) | Agente de cumplimiento | Dueños de proceso | Gerencia General |
-| Formatos y registros (FOR, REG) | Dueño del proceso | Agente de cumplimiento | Dueño del proceso |
+| Políticas (POL) | Gestión y Control (agente de cumplimiento) | Gerente General | Gerente General |
+| Manuales (MAN) | Gestión y Control con el dueño del proceso | Gerente General | Gerente General |
+| Procedimientos e instructivos (PRO, INS) | Gestión y Control con el dueño del proceso | Gerente General | Gerente General |
+| Matrices (MAT) | Gestión y Control | Gerente General | Gerente General |
+| Formatos y registros (FOR, REG) | Gestión y Control con el dueño del proceso | Gerente General | Con el documento que los origina |
 
 ## Matriz de decisiones sensibles
 
@@ -170,3 +169,4 @@ Con este esquema STARTEC tendría **una política, un manual, una matriz de ries
 | 0.4 | Mapa de documentos | Formatos de confiabilidad, encuesta de satisfacción, instructivo de Iristrace y acta de designación (EST-SGC-INT-REG-001) creados. | 01/12/2026 |
 | 0.5 | Aclaración; Roles; Aprobación; Decisiones sensibles | El rol de Gestión y Control es agente de cumplimiento del Sistema de Gestión Integrado: vela por que el sistema se mantenga y se cumpla. Se eliminan las funciones de antisoborno, lavado de activos y UAFE que se le habían atribuido. | 01/12/2026 |
 | 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |
+| 1.1 | Aclaración; Roles; Aprobación | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. | 06/12/2026 |

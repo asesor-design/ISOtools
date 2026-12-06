@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-DOC-PRO-001
 titulo: Procedimiento de control de información documentada
-version: 1.4
+version: 1.5
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -28,7 +28,7 @@ Aplica a toda política, manual, procedimiento, instructivo, formato, matriz y r
 ## Responsables
 
 - **Gestión y Control:** mantener el listado maestro de documentos, asignar códigos, controlar versiones, distribuir documentos vigentes y retirar copias obsoletas.
-- **Gerencia General / Representante Legal:** aprobar los documentos de mayor jerarquía (políticas y manuales) y sus cambios mayores.
+- **Gerente General:** revisar y aprobar todos los documentos del sistema y sus cambios.
 - **Jefa de Operaciones / Contabilidad:** elaborar el contenido técnico del documento de su proceso, con el apoyo de Gestión y Control para la forma y codificación.
 - **Todo el personal:** utilizar únicamente la versión vigente disponible en el repositorio controlado.
 
@@ -49,7 +49,7 @@ El dueño del proceso, con el apoyo de Gestión y Control, redacta el documento.
 
 ### 5.3 Aprobación
 
-La versión inicial (1.0) y todo cambio mayor de una política o manual requiere la aprobación del Representante Legal, con revisión previa de la Gerencia General. Los procedimientos, instructivos y matrices los aprueba la Gerencia General; los formatos y registros, el dueño del proceso. El agente de cumplimiento revisa todos los documentos antes de su aprobación (matriz completa en EST-SGC-INT-MAT-001).
+Gestión y Control (agente de cumplimiento) elabora los documentos con el dueño de cada proceso, y el **Gerente General los revisa y aprueba**: políticas, manuales, procedimientos, instructivos y matrices. Los formatos y registros se aprueban junto con el documento que los origina. La aprobación queda con la firma del Gerente General en la versión vigente (matriz completa en EST-SGC-INT-MAT-001).
 
 Un documento sin fecha de aprobación es un borrador: no se aplica ni se audita hasta tenerla.
 
@@ -104,3 +104,4 @@ Las versiones reemplazadas se retiran de circulación y se archivan por Gestión
 | 1.2 | 5.3, 5.4, 5.6, 5.7 | Aprobación por tipo de documento, repositorio real y registros en sistemas digitales. | 30/11/2026 |
 | 1.3 | 5.3 | Registro de la firma de los documentos y su indicador en ISOtools. | 30/11/2026 |
 | 1.4 | 5.3 | El agente de cumplimiento revisa los documentos antes de su aprobación. | 01/12/2026 |
+| 1.5 | Responsabilidades; Aprobación | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. | 06/12/2026 |
