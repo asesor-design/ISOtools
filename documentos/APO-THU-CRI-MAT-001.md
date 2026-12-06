@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-CRI-MAT-001
 titulo: Matriz de cargos críticos y seguimiento de confiabilidad
-version: 1.0
+version: 1.1
 fecha: 04/12/2026
 firma_fecha: 
 firma_version: 
@@ -154,7 +154,7 @@ Todo control con vencimiento se lleva en ISOtools (Personal habilitado). Ahí ti
 | APO-THU-CRI-FOR-001 | Consentimiento informado para verificación de confiabilidad | Gestión y Control | 5 años después de la salida del colaborador |
 | APO-THU-CRI-FOR-002 | Informe de visita domiciliaria | Gestión y Control | 5 años después de la salida del colaborador |
 | APO-THU-CRI-FOR-003 | Declaración anual de confiabilidad | Gestión y Control | 5 años después de la salida del colaborador |
-| APO-THU-CRI-REG-001 | Expediente de confiabilidad por colaborador (visitas, declaraciones, consultas y consentimientos) | Gestión y Control (el de Gestión y Control lo custodia la Gerencia General) | 5 años después de la salida del colaborador |
+| APO-THU-CRI-REG-001 | Expediente de confiabilidad por colaborador (visitas, declaraciones, consultas y consentimientos); el expediente de Gestión y Control lo custodia el Gerente General | Gestión y Control | 5 años después de la salida del colaborador |
 
 ## Bitácora de cambios
 
@@ -165,3 +165,4 @@ Todo control con vencimiento se lleva en ISOtools (Personal habilitado). Ahí ti
 | 0.3 | Controles por nivel; Personas con contrato de servicios profesionales; Registros | Antecedentes y Fiscalía pasan de cada 3 meses a cada año; formatos de consentimiento, visita domiciliaria y declaración anual. | 01/12/2026 |
 | 0.4 | Evaluación; Señales de alerta; Servicios profesionales | Sin referencias al oficial de cumplimiento ni a la UAFE; las señales de alerta las revisa la Gerencia General. | 01/12/2026 |
 | 1.0 | Todo el documento | Versión para revisión y aprobación de la Gerencia General. | 04/12/2026 |
+| 1.1 | Registros generados | Responsable del archivo unificado; custodia del expediente de Gestión y Control por el Gerente General. | 05/12/2026 |

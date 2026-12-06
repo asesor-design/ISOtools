@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-GDR-MAT-001
 titulo: Matriz de documentos habilitantes por cargo
-version: 1.1
+version: 1.2
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -21,7 +21,7 @@ resumen: Qué certificado exige cada cargo antes de asignarle trabajo: médico, 
 
 Referencia para el instructivo APO-THU-CER-INS-001 (ISOtools): define qué certificado exige cada cargo antes de asignar trabajo.
 
-Elaboró: Gestión y Control · Aprobó: Gerencia General.
+Elaboró: Gestión y Control · Revisó y aprobó: Gerente General.
 
 ## Matriz
 
@@ -43,3 +43,4 @@ Elaboró: Gestión y Control · Aprobó: Gerencia General.
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/09/2026 |
 | 1.1 | Matriz | Nivel de criticidad, visita domiciliaria y declaración anual por cargo; fila de Asistente contable. Pendiente de aprobación. | 30/11/2026 |
+| 1.2 | Aprobación | El documento lo revisa y aprueba el Gerente General. | 05/12/2026 |

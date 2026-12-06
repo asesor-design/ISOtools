@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-CAP-REG-001
 titulo: Registro de asistencia y plan de capacitación
-version: 1.0
+version: 1.1
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -21,7 +21,7 @@ resumen: Hoja de cálculo con dos pestañas: el plan anual de capacitación y el
 
 Metodología en APO-THU-CAP-PRO-001. En el archivo Excel, complete las columnas de fondo amarillo.
 
-Elaboró: Gestión y Control · Aprobó: Gerencia General.
+Elaboró: Gestión y Control · Revisó y aprobó: Gerente General.
 
 ## Pestaña "Plan anual"
 
@@ -43,3 +43,4 @@ Un registro por participante y sesión.
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/09/2026 |
+| 1.1 | Aprobación | El documento lo revisa y aprueba el Gerente General. | 05/12/2026 |

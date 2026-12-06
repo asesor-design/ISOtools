@@ -32,10 +32,10 @@ FUENTE = "Calibri"
 
 TIPOS = {"POL": "Política", "MAN": "Manual", "PRO": "Procedimiento", "INS": "Instructivo",
          "MAT": "Matriz", "FOR": "Formato", "REG": "Registro"}
-#  Esquema de aprobación de STARTEC: Gestión y Control elabora; la Gerencia General revisa y aprueba.
+#  Esquema de aprobación de STARTEC: Gestión y Control elabora; el Gerente General revisa y aprueba.
 ELABORA = "Gestión y Control"
-REVISA = "Gerencia General"
-APRUEBA = "Gerencia General"
+REVISA = "Gerente General"
+APRUEBA = "Gerente General"
 
 
 # ---------------------------------------------------------------- utilidades XML

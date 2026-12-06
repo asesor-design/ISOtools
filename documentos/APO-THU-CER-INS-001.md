@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-CER-INS-001
 titulo: Instructivo de control de certificados (ISOtools)
-version: 2.0
+version: 2.1
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -90,13 +90,14 @@ El sistema **no bloquea** asignaciones: las asignaciones se hacen en Iristrace. 
 
 ## Registros generados
 
-| Código del registro | Nombre del registro | Soporte | Retención |
-|---|---|---|---|
-| APO-THU-CER-REG-001 | Base de datos de personal y estado de certificados | Hoja de Google vinculada a ISOtools | Permanente (histórico) |
-| APO-THU-CER-REG-002 | Repositorio de certificados (PDF) | Google Drive (carpeta por persona) | Vigencia + 3 años |
+| Código del registro | Nombre del registro | Responsable del archivo | Soporte | Retención |
+|---|---|---|---|---|
+| APO-THU-CER-REG-001 | Base de datos de personal y estado de certificados | Gestión y Control | Hoja de Google vinculada a ISOtools | Permanente (histórico) |
+| APO-THU-CER-REG-002 | Repositorio de certificados (PDF) | Gestión y Control | Google Drive (carpeta por persona) | Vigencia + 3 años |
 
 ## Bitácora de cambios
 
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 2.0 | Todas | Reescrito según el funcionamiento real de ISOtools: sin «Nuevo Registro» ni usuario individual, caducidad calculada por el sistema, estados reales del semáforo y aclaración de que el sistema no bloquea asignaciones. Pendiente de aprobación. | 30/11/2026 |
+| 2.1 | Registros generados | Se separa el responsable del archivo (Gestión y Control) del soporte. | 05/12/2026 |
