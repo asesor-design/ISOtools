@@ -21,11 +21,17 @@ import pagina_mejora as pm
 import paginas as pg
 
 RAIZ = Path(__file__).parent
-#  Logo e ícono servidos como archivos estáticos (carpeta static/): su dirección no caduca,
-#  a diferencia de las imágenes que Streamlit guarda en memoria por sesión.
-st.set_page_config(page_title="ISOtools · STARTEC", page_icon="/app/static/icono_startec.png",
+#  Logo e ícono incrustados (data URI): no dependen de la memoria de la sesión ni de la
+#  configuración del servidor, así que nunca se muestran rotos.
+def _incrustada(nombre: str) -> str:
+    import base64
+    return "data:image/png;base64," + base64.b64encode((RAIZ / "assets" / nombre).read_bytes()).decode()
+
+
+LOGO, ICONO = _incrustada("logo_startec_web.png"), _incrustada("icono_startec_web.png")
+st.set_page_config(page_title="ISOtools · STARTEC", page_icon=ICONO,
                    layout="wide", initial_sidebar_state="expanded")
-st.logo("/app/static/logo_startec.png", icon_image="/app/static/icono_startec.png",
+st.logo(LOGO, icon_image=ICONO,
         size="large")
 st.markdown(estilos.CSS, unsafe_allow_html=True)
 st.markdown("""
