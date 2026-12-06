@@ -1,7 +1,7 @@
 ---
 codigo: APO-COM-EVP-REG-001
 titulo: Lista de proveedores aprobados
-version: 1.0
+version: 1.1
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -21,7 +21,7 @@ resumen: Hoja de cálculo con los proveedores vigentes; "Próxima reevaluación"
 
 Metodología de evaluación en APO-COM-EVP-PRO-001. En el archivo Excel, complete las columnas de fondo amarillo; las columnas "Próxima reevaluación" y "Estado" se calculan solas.
 
-Elaboró: Gestión y Control · Aprobó: Gerencia General.
+Elaboró: Gestión y Control · Revisó y aprobó: Gerente General.
 
 ## Contenido actual
 
@@ -37,3 +37,4 @@ Las dos filas marcadas "EJEMPLO" muestran cómo llenar la lista; reemplácelas c
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/09/2026 |
+| 1.1 | Aprobación | El documento lo revisa y aprueba el Gerente General. | 05/12/2026 |

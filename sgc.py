@@ -184,7 +184,7 @@ class Repositorio:
                     continue
                 for cells in rows:
                     row = dict(zip(head, cells))
-                    resp = row.get("Responsable del archivo") or f"Gestión y Control ({row.get('Soporte', '')})"
+                    resp = row.get("Responsable del archivo") or "Gestión y Control"
                     reg = self.registros.setdefault(
                         cells[0], Registro(cells[0], cells[1], resp, cells[-1], []))
                     if d.codigo not in reg.origen:

@@ -510,10 +510,10 @@ def ficha(code: str) -> None:
                         f"**Revisión:** {d.revision}  \n"
                         f"**Próxima revisión:** {prox['Próxima revisión'].strftime('%d/%m/%Y') if prox and prox['Próxima revisión'] else prox['Estado'] if prox else '—'}  \n"
                         f"**Archivo:** .{d.formato} en Drive")
-        if d.tipo in ("POL", "MAN"):
+        if d.tipo in sgc.REQUIERE_FIRMA:
             with st.container(border=True):
                 st.caption("AUTORIZACIONES")
-                st.markdown("**Elaboró:** Gestión y Control  \n**Revisó:** Gerente General  \n**Aprobó:** Representante Legal")
+                st.markdown("**Elaboró:** Gestión y Control  \n**Revisó:** Gerente General  \n**Aprobó:** Gerente General")
         with st.container(border=True):
             st.caption("RELACIONES")
             partes = [f"<small>{html.escape(d.relacion)} de</small><br>{link(d.padre)}" if d.padre
@@ -1087,7 +1087,7 @@ def firmas_pagina() -> None:
     pendientes = [d for d in firmables if d.estado_firma[1] != "Firmado"]
 
     st.subheader("Firmas de los documentos")
-    st.caption("Gestión y Control elabora; la Gerencia General revisa y aprueba. La firma vale solo para la "
+    st.caption("Gestión y Control elabora; el Gerente General revisa y aprueba. La firma vale solo para la "
                "versión firmada: si el documento cambia de versión, vuelve a quedar pendiente. Los formatos y "
                "registros no aparecen aquí porque se firman cada vez que se llenan.")
     c1, c2, c3 = st.columns(3)
@@ -1110,7 +1110,7 @@ def firmas_pagina() -> None:
                                       placeholder="Elija uno o varios documentos")
             a, b = st.columns(2)
             fecha = a.date_input("Fecha de la firma", value=hoy(), format="DD/MM/YYYY")
-            aprobo = b.text_input("Revisó y aprobó", value="Ec. Fernando Zapatier · Gerencia General")
+            aprobo = b.text_input("Revisó y aprobó", value="Ec. Fernando Zapatier · Gerente General")
             elaboro = a.text_input("Elaboró", value="Gestión y Control")
             obs = b.text_input("Observación (opcional)")
             pdfs = st.file_uploader(
