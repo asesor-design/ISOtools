@@ -375,8 +375,19 @@ def mover_confidenciales(tabla=None, aplicar=False):
                 supportsAllDrives=True).execute())
             resumen["movidos"] += 1
         except Exception as e:
+            if "403" in str(e):
+                #  Mismo motivo para todos: se explica una vez y se detiene.
+                resumen["errores"].insert(0, PERMISO_MOVER)
+                resumen["sin_permiso"] = True
+                break
             resumen["errores"].append(f"{fila.get('Nombre', '')} · {fila['Tipo_Documento']}: {str(e)[:120]}")
     return resumen
+
+
+PERMISO_MOVER = ("La cuenta de la app no tiene permiso para MOVER archivos en la unidad compartida: hoy es "
+                 "«Colaborador» y para mover hace falta «Gestor de contenido». En Drive: unidad compartida → "
+                 "Administrar miembros → control-documental@… → cambiar a «Gestor de contenido». Luego vuelva a "
+                 "pulsar «Mover a la carpeta restringida». No se movió ni se perdió nada.")
 
 
 def carpeta_colaborador(cedula, nombre, rol, tipo=None):
