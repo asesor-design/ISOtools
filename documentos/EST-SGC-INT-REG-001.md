@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-INT-REG-001
 titulo: Acta de designación de responsables del sistema integrado
-version: 1.1
+version: 1.2
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -22,7 +22,7 @@ resumen: Acta en la que la alta dirección nombra al agente de cumplimiento del 
 |---|---|
 | Fecha | |
 | Lugar | |
-| Firma la designación | Representante Legal y Gerencia General |
+| Firma la designación | Gerente General |
 
 ## Designaciones
 
@@ -48,8 +48,7 @@ La alta dirección de STARTEC S.A. designa a las siguientes personas, con las re
 
 | | |
 |---|---|
-| Representante Legal | |
-| Gerencia General | |
+| Gerente General | |
 
 ## Bitácora de cambios
 
@@ -57,3 +56,4 @@ La alta dirección de STARTEC S.A. designa a las siguientes personas, con las re
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/12/2026 |
 | 1.1 | Designaciones; Condiciones | Agente de cumplimiento del Sistema de Gestión Integrado y su suplente. | 01/12/2026 |
+| 1.2 | Firmas | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. | 06/12/2026 |

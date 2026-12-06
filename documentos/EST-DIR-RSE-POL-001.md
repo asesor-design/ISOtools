@@ -1,14 +1,14 @@
 ---
 codigo: EST-DIR-RSE-POL-001
 titulo: Política de Responsabilidad Social Corporativa
-version: 2.3
+version: 2.4
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
 firma_drive: 
 drive: 15uBiRDOBWa_SqBmVvVl41BZnXhmgLVw3
 formato: docx
-dueno: Representante Legal
+dueno: Gerente General
 padre: EST-SGC-POL-001
 relacion: Documento par
 revision: Cada 2 años
@@ -47,7 +47,7 @@ Se extiende a proveedores, contratistas y subcontratistas, cuyo cumplimiento de 
 
 | Responsable | Responsabilidad |
 |---|---|
-| Representante Legal | Aprobar esta política y responder por su cumplimiento ante las partes interesadas. |
+| Gerente General | Aprobar esta política y responder por su cumplimiento ante las partes interesadas. |
 | Gestión y Control | Aplicar estos principios en los procesos de selección, contratación y relación laboral, y atender las denuncias que se reciban. |
 | Gestión y Control | Verificar que proveedores y contratistas cumplan estos principios como condición de su aprobación. |
 | Todo el personal | Observar estos principios y denunciar cualquier incumplimiento del que tenga conocimiento. |
@@ -83,3 +83,4 @@ Esta política se comunica a todos los colaboradores durante la inducción, se d
 | 2.1 | Declaración; Compromisos; Seguimiento | Alcance unificado; trabajo infantil sin la referencia a 13–15 años (se fija mayoría de edad por los trabajos de riesgo); canal de denuncias con vía alterna a la Gerencia General. Pendiente de aprobación del Representante Legal. | 30/11/2026 |
 | 2.2 | Seguimiento | Canal de denuncias con dos vías: oficial de cumplimiento (Gestión y Control) y Gerencia General. Corrige la versión 2.1, que atribuía el rol de oficial de cumplimiento a la Gerencia General. Pendiente de aprobación. | 01/12/2026 |
 | 2.3 | Seguimiento | El canal de denuncias lo atiende la Gerencia General; si la involucra, la Junta de Accionistas. Pendiente de aprobación. | 01/12/2026 |
+| 2.4 | Responsabilidades | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. | 06/12/2026 |

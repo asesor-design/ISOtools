@@ -1,7 +1,7 @@
 ---
 codigo: EST-DIR-PLA-REG-001
 titulo: Acta de revisión por la dirección
-version: 1.0
+version: 1.1
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -28,7 +28,6 @@ Aplica a la revisión que la alta dirección realiza sobre la conveniencia, adec
 ## Responsables
 
 - **Gerencia General:** lidera la revisión y toma las decisiones sobre recursos y cambios estratégicos.
-- **Representante Legal:** participa y aprueba las decisiones de mayor jerarquía.
 - **Gestión y Control:** prepara la información de entrada, redacta el acta y da seguimiento a las acciones acordadas.
 
 ## Documentos de referencia
@@ -91,7 +90,7 @@ Complete esta sección en cada ciclo de revisión. Conserve las versiones anteri
 |---|---|---|---|
 | | | | |
 
-Firmas: Gerencia General y Representante Legal.
+Firma: Gerente General.
 
 ## Registros generados
 
@@ -104,3 +103,4 @@ Firmas: Gerencia General y Representante Legal.
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | |
+| 1.1 | Participantes; Firmas | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. | 06/12/2026 |

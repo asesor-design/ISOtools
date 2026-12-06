@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-MAN-001
 titulo: Manual del Sistema de Gestión de Calidad
-version: 1.3
+version: 1.4
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -76,14 +76,13 @@ La cláusula 5.3 de ISO 9001 no exige una estructura departamental determinada: 
 | Técnicos de campo | Supervisor de campo | MIS | — | Ejecución del servicio |
 | Asistente contable | Contabilidad | APO | 1 | Registro, facturación y archivo |
 
-El Representante Legal no figura como un cargo aparte del organigrama: las funciones que los documentos le asignan las ejerce quien tenga la representación legal de la compañía, que forma la alta dirección junto con la Gerencia General. **Gestión y Control** es el **agente de cumplimiento del Sistema de Gestión Integrado**: vela por que el sistema se mantenga y se cumpla, lleva las certificaciones ISO 9001 y BASC e informa a la Gerencia General. Como el mismo cargo participa en compras y en selección de personal, se aplican las salvaguardas de independencia de la sección siguiente.
+La alta dirección del sistema es el Gerente General: revisa y aprueba todos los documentos. El Representante Legal no interviene en el sistema. **Gestión y Control** es el **agente de cumplimiento del Sistema de Gestión Integrado**: vela por que el sistema se mantenga y se cumpla, lleva las certificaciones ISO 9001 y BASC e informa a la Gerencia General. Como el mismo cargo participa en compras y en selección de personal, se aplican las salvaguardas de independencia de la sección siguiente.
 
 ### Rol de cada cargo en el sistema
 
 | Cargo real | Rol dentro del SGC |
 |---|---|
-| Representante Legal | Aprueba la política integrada y los documentos de mayor jerarquía; responde por el sistema ante las partes interesadas externas. |
-| Gerencia General | Alta dirección: aprueba presupuestos, proveedores nuevos, contrataciones y pagos; lidera la revisión por la dirección; decide sobre los riesgos de calidad y de seguridad. |
+| Gerente General | Alta dirección: revisa y aprueba la política integrada y todos los documentos del sistema; aprueba presupuestos, proveedores nuevos, contrataciones y pagos; lidera la revisión por la dirección; decide sobre los riesgos de calidad y de seguridad. |
 | Jefa de Operaciones | Dueña del proceso misional: requisitos del cliente, ejecución del servicio, satisfacción del cliente y supervisión de Supervisores de campo y Técnicos de campo. |
 | Supervisor de campo | Verifica el checklist previo, la habilitación del personal propio y de terceros, y supervisa la ejecución en sitio. |
 | Técnicos de campo | Ejecutan el servicio de mantenimiento y adecuación conforme a los procedimientos y registran la evidencia. |
@@ -176,3 +175,4 @@ El incumplimiento de este manual se trata como no conformidad y se gestiona seg�
 | 1.1 | Estructura organizacional y responsabilidades | Organigrama vigente con Supervisores de campo y Asistente contable; Gestión y Control como oficial de cumplimiento, con salvaguardas de independencia; funciones transversales de calidad, seguridad e infraestructura digital; alcance unificado (mantenimiento y adecuaciones de interiores) y exclusión de 8.3 justificada (borrador, pendiente de aprobación). | 30/11/2026 |
 | 1.2 | Estructura organizacional y responsabilidades | Gestión y Control es agente de cumplimiento del Sistema de Gestión Integrado (vela por que el sistema se mantenga y se cumpla); el canal de denuncias lo atiende la Gerencia General. Pendiente de aprobación. | 01/12/2026 |
 | 1.3 | Partes interesadas; Planificación de los cambios; Conocimientos de la organización | Partes interesadas con requisitos y seguimiento; planificación de cambios (6.3) y conocimientos de la organización (7.1.6). Pendiente de aprobación. | 01/12/2026 |
+| 1.4 | Estructura organizacional | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. | 06/12/2026 |

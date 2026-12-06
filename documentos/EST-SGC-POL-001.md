@@ -1,14 +1,14 @@
 ---
 codigo: EST-SGC-POL-001
 titulo: Política del Sistema Integrado de Calidad, Control y Seguridad
-version: 3.0
+version: 3.1
 fecha: 
 firma_fecha: 
 firma_version: 
 firma_drive: 
 drive: 1xCrQaSRc4q84KsS16325nOSZlDV7HHtS
 formato: docx
-dueno: Representante Legal
+dueno: Gerente General
 padre: 
 relacion: Documento raíz
 revision: Anual
@@ -65,7 +65,7 @@ STARTEC S.A. se compromete también a:
 
 | Responsable | Responsabilidad |
 |---|---|
-| Representante Legal | Aprobar esta política, asegurar los recursos y responder por el sistema ante las partes interesadas. |
+| Gerente General | Aprobar esta política, asegurar los recursos y responder por el sistema ante las partes interesadas. |
 | Gerencia General | Asegurar su comprensión en toda la organización, liderar la revisión por la dirección, decidir sobre los riesgos de calidad y de seguridad y atender el canal de denuncias. |
 | Gestión y Control | Como agente de cumplimiento, velar por que el Sistema de Gestión Integrado se mantenga y se cumpla: controlar la información documentada, dar seguimiento a riesgos, indicadores y no conformidades, y coordinar las auditorías internas. |
 | Jefa de Operaciones y Contabilidad | Desplegar esta política en objetivos y controles concretos dentro de su proceso, y responder por su cumplimiento. |
@@ -113,3 +113,4 @@ Esta política se comunica a todo el personal en una sesión de difusión con re
 | 2.0 | 6 | Actualización de dueños de control y responsabilidades conforme al organigrama vigente; corrección de erratas de codificación y de forma detectadas en el análisis de brechas. | 01/09/2026 |
 | 2.1 | Declaración | Alcance unificado: mantenimiento y adecuaciones de interiores según especificación del cliente, igual que en el Manual del SGC. | 30/11/2026 |
 | 3.0 | Todas | Pasa a ser la política del sistema integrado: se agregan los compromisos de control y seguridad (Norma BASC V6-2022), la política en breve, los proveedores y contratistas en el alcance, el agente de cumplimiento y el registro de difusión. Requiere aprobación del Representante Legal antes de difundirse. | 30/11/2026 |
+| 3.1 | Responsabilidades | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. | 06/12/2026 |

@@ -1,14 +1,14 @@
 ---
 codigo: EST-DIR-GOB-POL-001
 titulo: Política Antisoborno y Código de Conducta
-version: 2.3
+version: 2.4
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
 firma_drive: 
 drive: 1i-LQmX3lutxCoHW75wlTKs-mShR7-zLH
 formato: docx
-dueno: Representante Legal
+dueno: Gerente General
 padre: EST-SGC-POL-001
 relacion: Documento par
 revision: Cada 2 años
@@ -46,7 +46,7 @@ STARTEC S.A. establece las siguientes prohibiciones y obligaciones de conducta:
 
 | Responsable | Responsabilidad |
 |---|---|
-| Representante Legal | Aprobar esta política, dar ejemplo de su cumplimiento y resolver los casos que se eleven a su conocimiento. |
+| Gerente General | Aprobar esta política, dar ejemplo de su cumplimiento y resolver los casos que se eleven a su conocimiento. |
 | Gerencia General | Autorizar los pagos y contrataciones conforme a los niveles de aprobación establecidos, sin excepción. |
 | Gestión y Control | Aplicar el proceso de evaluación de proveedores y rechazar toda contratación que lo eluda. |
 | Gestión y Control | Difundir esta política en la inducción y tramitar las denuncias recibidas. |
@@ -83,3 +83,4 @@ Esta política se comunica en la inducción de todo colaborador y se refuerza an
 | 2.1 | Compromisos; Seguimiento | La denuncia ya no va al jefe inmediato (podía ser el denunciado) sino al canal; vías alternas a la Gerencia General y a la Junta. Pendiente de aprobación del Representante Legal. | 30/11/2026 |
 | 2.2 | Seguimiento | Canal de denuncias con dos vías: oficial de cumplimiento (Gestión y Control) y Gerencia General. Corrige la versión 2.1, que atribuía el rol de oficial de cumplimiento a la Gerencia General. Pendiente de aprobación. | 01/12/2026 |
 | 2.3 | Seguimiento | El canal de denuncias lo atiende la Gerencia General; si la involucra, la Junta de Accionistas. Pendiente de aprobación. | 01/12/2026 |
+| 2.4 | Responsabilidades | El Gerente General revisa y aprueba todos los documentos del sistema; el Representante Legal no interviene en las aprobaciones. | 06/12/2026 |
