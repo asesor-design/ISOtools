@@ -21,9 +21,11 @@ import pagina_mejora as pm
 import paginas as pg
 
 RAIZ = Path(__file__).parent
-st.set_page_config(page_title="ISOtools · STARTEC", page_icon=str(RAIZ / "assets" / "icono_startec.png"),
+#  Logo e ícono servidos como archivos estáticos (carpeta static/): su dirección no caduca,
+#  a diferencia de las imágenes que Streamlit guarda en memoria por sesión.
+st.set_page_config(page_title="ISOtools · STARTEC", page_icon="/app/static/icono_startec.png",
                    layout="wide", initial_sidebar_state="expanded")
-st.logo(str(RAIZ / "assets" / "logo_startec.png"), icon_image=str(RAIZ / "assets" / "icono_startec.png"),
+st.logo("/app/static/logo_startec.png", icon_image="/app/static/icono_startec.png",
         size="large")
 st.markdown(estilos.CSS, unsafe_allow_html=True)
 st.markdown("""
