@@ -41,6 +41,35 @@ def vacio(titulo, detalle):
     st.markdown(estilos.vacio(titulo, detalle), unsafe_allow_html=True)
 
 
+def cedulas_en_pdf(datos: bytes) -> list[str]:
+    """Cédulas ecuatorianas (10 dígitos, con dígito verificador válido) que aparecen en un PDF."""
+    import re
+    try:
+        import pypdfium2 as pdfium
+        pdf = pdfium.PdfDocument(datos)
+        texto = " ".join(pdf[i].get_textpage().get_text_range() for i in range(len(pdf)))
+    except Exception:
+        return []
+    vistas = []
+    for c in re.findall(r"(?<!\d)(\d{10})(?!\d)", texto):
+        if _cedula_valida(c):
+            k = r.clave_cedula(c)
+            if k not in vistas:
+                vistas.append(k)
+    return vistas
+
+
+def _cedula_valida(c: str) -> bool:
+    """Dígito verificador de la cédula ecuatoriana (módulo 10)."""
+    if len(c) != 10 or not c.isdigit() or not (1 <= int(c[:2]) <= 24 or c[:2] == "30"):
+        return False
+    suma = 0
+    for i, d in enumerate(c[:9]):
+        v = int(d) * (2 if i % 2 == 0 else 1)
+        suma += v - 9 if v > 9 else v
+    return (10 - suma % 10) % 10 == int(c[9])
+
+
 def multiselect_con_todos(etiqueta, opciones, base, ayuda="", proporcion=(4, 1)):
     """
     Multiselect con un botón «Todos».
@@ -814,6 +843,38 @@ def panel_compartido():
               "Registra al menos uno en el panel <b>Equipo</b> para poder cargar "
               "documentos compartidos.")
         return
+
+    if archivo is not None and archivo.name.lower().endswith(".pdf"):
+        if st.button("Marcar a las personas que aparecen en el PDF", icon=":material/document_scanner:",
+                     key="k_leer", help="Lee las cédulas del archivo (p. ej. la planilla del IESS) y marca a "
+                                        "los colaboradores activos que aparecen en él."):
+            cedulas = cedulas_en_pdf(archivo.getvalue())
+            por_clave = {r.clave_cedula(pe.cedula_de(o)): o for o in opciones}
+            marcadas = [por_clave[c] for c in cedulas if c in por_clave]
+            st.session_state["k_personas_sel"] = marcadas
+            st.session_state["k_personas_ver"] = st.session_state.get("k_personas_ver", 0) + 1
+            fichas_todas = pe.colaboradores()
+            claves_fichas = set(fichas_todas["Cedula"].map(r.clave_cedula)) if not fichas_todas.empty else set()
+            st.session_state["k_informe"] = {
+                "en_pdf": len(cedulas), "marcadas": len(marcadas),
+                "sin_ficha": [c for c in cedulas if c not in claves_fichas],
+                "inactivos": [c for c in cedulas if c in claves_fichas and c not in por_clave],
+                "faltan": sorted(o for c, o in por_clave.items() if c not in set(cedulas)),
+            }
+        inf = st.session_state.get("k_informe")
+        if inf:
+            aviso("ok", f"{inf['marcadas']} colaborador(es) marcados",
+                  f"El PDF tiene {inf['en_pdf']} cédula(s).")
+            if inf["faltan"]:
+                with st.expander(f"⚠️ {len(inf['faltan'])} colaborador(es) activos NO aparecen en el PDF"):
+                    st.markdown("\n".join(f"- {x}" for x in inf["faltan"]))
+            if inf["sin_ficha"]:
+                with st.expander(f"🆕 {len(inf['sin_ficha'])} cédula(s) del PDF sin ficha en ISOtools"):
+                    st.caption("Créelas en Equipo para que queden cubiertas en la próxima carga.")
+                    st.markdown("\n".join(f"- {c}" for c in inf["sin_ficha"]))
+            if inf["inactivos"]:
+                with st.expander(f"⛔ {len(inf['inactivos'])} cédula(s) del PDF con ficha INACTIVA"):
+                    st.markdown("\n".join(f"- {c}" for c in inf["inactivos"]))
 
     seleccion = multiselect_con_todos(
         f"Colaboradores cubiertos (hasta {cfg.MAX_COMPARTIDO})", opciones, "k_personas",

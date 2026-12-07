@@ -334,6 +334,6 @@ ASUNTO_PURGA = "Colaboradores inactivos para depurar · {empresa}"
 TTL_CACHE = 120
 TTL_LOGO = 3600
 MAX_LOTE = 10
-MAX_COMPARTIDO = 60               # colaboradores por documento compartido
+MAX_COMPARTIDO = 150              # colaboradores por documento compartido (planilla del IESS)
 EXTENSIONES = ["pdf", "png", "jpg", "jpeg", "webp"]
 LOGO_ALTURA = 96
