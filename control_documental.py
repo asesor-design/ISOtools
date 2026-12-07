@@ -684,7 +684,7 @@ def panel_individual():
                     aviso("error", "No se pudo completar la carga", str(e))
                 else:
                     dias, estado = r.calcular_estado(fila["Fecha_Caducidad"],
-                                                     fila["Fecha_Revision"])
+                                                     fila["Fecha_Revision"], tipo=fila.get("Tipo_Documento"))
                     detalle = (f'Carpeta «{carpeta}» · vence el '
                                f'{caducidad.strftime(cfg.FORMATO_FECHA)} '
                                f'({dias} días) · {estado}')
@@ -786,7 +786,8 @@ def procesar_lote(ficha, archivos, filas_detalle, observaciones):
                 observaciones)
             filas.append(fila)
             tipos.add(tipo)
-            _, estado = r.calcular_estado(fila["Fecha_Caducidad"], fila["Fecha_Revision"])
+            _, estado = r.calcular_estado(fila["Fecha_Caducidad"], fila["Fecha_Revision"],
+                                          tipo=fila.get("Tipo_Documento"))
             exitos.append(f'<li><strong>{archivo.name}</strong> → {tipo} · vence '
                           f'{caducidad.strftime(cfg.FORMATO_FECHA)} · {estado}</li>')
         except Exception as e:

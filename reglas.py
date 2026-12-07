@@ -225,7 +225,7 @@ def caducidad_efectiva(tipo, emision, guardada):
     return str(guardada or "")
 
 
-def calcular_estado(fecha_caducidad, fecha_revision=None, referencia=None):
+def calcular_estado(fecha_caducidad, fecha_revision=None, referencia=None, tipo=None):
     """
     Semáforo del documento. Devuelve (días restantes, etiqueta).
 
@@ -247,7 +247,7 @@ def calcular_estado(fecha_caducidad, fecha_revision=None, referencia=None):
         if dias_cad is not None and dias_cad > 0:
             return dias, cfg.ESTADO_REVISION
         return dias, cfg.ESTADO_VENCIDO
-    if dias <= cfg.DIAS_ALERTA:
+    if dias <= getattr(cfg, "DIAS_AVISO_POR_TIPO", {}).get(str(tipo or ""), cfg.DIAS_ALERTA):
         return dias, cfg.ESTADO_POR_RENOVAR
     return dias, cfg.ESTADO_VIGENTE
 
