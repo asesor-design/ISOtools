@@ -137,7 +137,8 @@ def campo_caducidad(tipo, emision, clave):
         regla = cfg.VIGENCIAS.get(tipo)
         st.date_input("Fecha de caducidad", value=automatica.date(), format="DD-MM-YYYY",
                       disabled=True, key=f"{clave}_auto",
-                      help=f"Calculada: emisión + {regla[0]} {regla[1].replace('anios','años')}")
+                      help=("Calculada: día 15 del mes siguiente a la emisión" if regla[1] == "dia15"
+                            else f"Calculada: emisión + {regla[0]} {regla[1].replace('anios','años')}"))
         return automatica
     elegida = st.date_input("Fecha de caducidad", value=None, format="DD-MM-YYYY",
                             key=clave, help="Este tipo no tiene vigencia fija")
