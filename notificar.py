@@ -189,11 +189,12 @@ def recopilar():
 
         caducidad = r.caducidad_efectiva(doc.get("Tipo_Documento"), doc.get("Fecha_Emision"),
                                          doc.get("Fecha_Caducidad"))
-        dias, estado = r.calcular_estado(caducidad, doc.get("Fecha_Revision"))
+        tipo_doc = str(doc.get("Tipo_Documento", "")).strip()
+        dias, estado = r.calcular_estado(caducidad, doc.get("Fecha_Revision"), tipo=tipo_doc)
         if dias is None:
             conteo["sin_fecha"] += 1
             continue
-        if dias > umbral:
+        if dias > getattr(cfg, "DIAS_AVISO_POR_TIPO", {}).get(tipo_doc, umbral):
             conteo["lejanos"] += 1
             continue
 

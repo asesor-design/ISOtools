@@ -330,6 +330,11 @@ FORMATO_FECHA = "%d-%m-%Y"
 # NOTIFICACIONES  (las usa notificar.py desde GitHub Actions)
 # ==========================================================================================
 DIAS_AVISO = [30, 15, 7, 1]       # se avisa cuando faltan estos días o menos
+
+#  Documentos de vigencia corta: se avisa (y se pintan en amarillo) solo cuando faltan
+#  estos días o menos. La planilla del IESS dura un mes: avisar con 30 días sería
+#  avisar todos los días.
+DIAS_AVISO_POR_TIPO = {"Afiliación IESS": 3}
 ASUNTO_RECORDATORIO = "Certificados por renovar · {empresa}"
 ASUNTO_PURGA = "Colaboradores inactivos para depurar · {empresa}"
 

@@ -736,7 +736,7 @@ def tabla_control(fichas=None):
 
         caducidad = r.caducidad_efectiva(campo("Tipo_Documento"), campo("Fecha_Emision"),
                                          campo("Fecha_Caducidad"))
-        dias, estado = r.calcular_estado(caducidad, revision)
+        dias, estado = r.calcular_estado(caducidad, revision, tipo=campo("Tipo_Documento"))
         vigencia = campo("Vigencia_Registro").strip().upper() or "ACTUAL"
 
         filas.append({
