@@ -1,7 +1,7 @@
 ---
 codigo: MIS-OPS-IRI-INS-001
 titulo: Instructivo de reporte y seguimiento de trabajos en Iristrace
-version: 1.1
+version: 1.2
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -55,29 +55,35 @@ Todos los servicios de mantenimiento preventivo y correctivo y de adecuaciones d
 | Acta de entrega y conformidad (MIS-OPS-ENT-FOR-001) | Trabajo entregado conforme a lo acordado (sí, con observaciones, no); observaciones del cliente; nombre, cargo y firma de quien recibe; fecha y hora. |
 | Encuesta de satisfacción (MIS-OPS-SAT-FOR-001) | Las 5 preguntas del formato MIS-OPS-SAT-FOR-001. |
 
-## Plantillas de Iristrace
+## Plantillas de Iristrace: formato libre con datos mínimos
 
-Cada formulario se crea en Iristrace importando su plantilla en formato JSON. El nombre de la plantilla lleva el código y la versión del registro, por ejemplo «MIS-OPS-CHK-FOR-001 · Checklist previo al servicio». Así cada registro queda ligado a su documento del sistema.
+Cada cliente trabaja a su manera, así que las plantillas de servicio no son iguales para todos. Lo que no cambia son los datos que STARTEC necesita recoger en cada servicio. Toda plantilla de servicio parte de la plantilla «BASE STARTEC · Servicio» y tiene cuatro secciones:
 
-| N° | Plantilla | Fase | Quién la llena | Frecuencia |
-|---|---|---|---|---|
-| 1 | MIS-OPS-EJE-REG-001 · Orden de trabajo | 1 | Jefa de Operaciones | Cada servicio |
-| 2 | MIS-OPS-CHK-FOR-001 · Checklist previo al servicio | 1 | Supervisor de campo | Cada servicio |
-| 3 | MIS-OPS-EJE-REG-002 · Informe técnico de servicio | 1 | Supervisor de campo y técnicos | Cada servicio |
-| 4 | MIS-OPS-ENT-FOR-001 · Acta de entrega y conformidad | 1 | Supervisor de campo | Cada servicio |
-| 5 | MIS-OPS-SAT-FOR-001 · Encuesta de satisfacción | 1 | Cliente | Cada servicio |
-| 6 | MIS-OPS-SNC-REG-001 · Trabajo no conforme y garantía | 2 | Jefa de Operaciones | Cuando ocurra |
-| 7 | APO-ADM-SEG-REG-003 · Inventario mensual de herramientas | 2 | Jefa de Operaciones | Mensual |
-| 8 | MIS-OPS-EQM-REG-002 · Inspección de arneses y líneas de vida | 2 | Jefa de Operaciones o Supervisor | Semestral |
-| 9 | MIS-OPS-EQM-REG-002 · Verificación interna de equipos de medición | 3 | Jefa de Operaciones | Semestral |
-| 10 | EST-DIR-EME-REG-001 · Simulacro de emergencia | 3 | Gestión y Control | Anual |
+| Sección | ¿Se puede cambiar? | Qué recoge | Registro que cubre |
+|---|---|---|---|
+| Datos del servicio (STARTEC) | No | ID de ticket, cliente, sitio, tipo de servicio, técnico responsable, personal que asiste, ubicación y hora de inicio | MIS-OPS-EJE-REG-001 |
+| Seguridad antes de empezar (STARTEC) | No | Personal habilitado e identificado, equipo de protección, autorización de ingreso, herramientas y equipos | MIS-OPS-CHK-FOR-001 |
+| Trabajo según el formato del cliente | Sí, libre | Las preguntas propias de cada cliente: inspección, mediciones, equipos, formato del banco, fotos del antes | MIS-OPS-EJE-REG-002 |
+| Cierre y conformidad (STARTEC) | No | Fotos del después, materiales, novedades, herramientas de regreso, hora de fin, conformidad, nombre y firma de quien recibe, calificación del cliente | MIS-OPS-EJE-REG-002, MIS-OPS-ENT-FOR-001 y MIS-OPS-SAT-FOR-001 |
 
-Reglas de las plantillas:
+Reglas:
 
-- **Respuestas críticas:** toda respuesta que detiene el trabajo («No» en EPP, personal habilitado, autorización de ingreso, equipo vencido o «Retirar de uso») está marcada como alerta. La alerta aparece en el reporte y en el tablero, y se trata como dice la descripción de la pregunta.
-- **Personas:** los nombres del personal no se escriben como opciones de la plantilla. Iristrace registra quién llena cada formulario, y el personal se escribe en texto. Así la plantilla no cambia cada vez que entra o sale alguien.
-- **Cambios:** toda modificación de una plantilla sube su versión en Iristrace y se anota en la bitácora de este instructivo. Una plantilla nueva o modificada se prueba primero llenándola una vez en el celular.
-- **Plantillas anteriores:** «Servicios de Mantenimiento Correctivo» y «Hoja de ruta - Servicio de logística de transporte» siguen en uso hasta que las plantillas 1 a 5 estén publicadas. Después se archivan; sus registros no se borran.
+- **Nombres fijos:** las preguntas de las secciones (STARTEC) se escriben siempre igual en todas las plantillas. El tablero de seguimiento las usa para unir los datos de todos los clientes.
+- **Una plantilla por cliente y tipo de servicio,** por ejemplo «Banco X · Inspección». Se crea duplicando la base y cambiando solo la sección libre.
+- **Respuestas críticas:** un «No» en personal habilitado, equipo de protección, autorización de ingreso o herramientas detiene el trabajo y queda como alerta. Un «No» en la conformidad del cliente y una calificación de 1 o 2 también son alertas.
+- **Personas:** los nombres del personal no se escriben como opciones de la plantilla. Iristrace registra quién llena cada formulario.
+- **Cambios:** toda modificación de una plantilla sube su versión en Iristrace. Si cambia una sección (STARTEC), se anota en la bitácora de este instructivo.
+- **Plantillas anteriores:** las de mantenimiento correctivo, inspección y hoja de ruta siguen en uso hasta tener su versión con los bloques (STARTEC). Después se archivan; sus registros no se borran.
+
+Formularios internos, que no dependen del cliente:
+
+| Plantilla | Quién la llena | Frecuencia |
+|---|---|---|
+| MIS-OPS-SNC-REG-001 · Trabajo no conforme y garantía | Jefa de Operaciones | Cuando ocurra |
+| APO-ADM-SEG-REG-003 · Inventario mensual de herramientas | Jefa de Operaciones | Mensual |
+| MIS-OPS-EQM-REG-002 · Inspección de arneses y líneas de vida | Jefa de Operaciones o Supervisor | Semestral |
+| MIS-OPS-EQM-REG-002 · Verificación interna de equipos de medición | Jefa de Operaciones | Semestral |
+| EST-DIR-EME-REG-001 · Simulacro de emergencia | Gestión y Control | Anual |
 
 ## Seguimiento semanal
 
@@ -126,3 +132,4 @@ Se calculan cada mes con los datos de Iristrace:
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/12/2026 |
 | 1.1 | Plantillas de Iristrace; Respaldo y acceso; Registros generados | Se agregan las 10 plantillas con su código y sus reglas; Iristrace queda como registro original y el tablero de Looker Studio como herramienta de seguimiento; se agregan los registros de las fases 2 y 3. | 07/12/2026 |
+| 1.2 | Plantillas de Iristrace | Formato libre por cliente con cuatro secciones, tres de ellas fijas de STARTEC; los formularios internos se mantienen. | 07/12/2026 |
