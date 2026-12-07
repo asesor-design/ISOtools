@@ -1,7 +1,7 @@
 ---
 codigo: MIS-OPS-IRI-INS-001
 titulo: Instructivo de reporte y seguimiento de trabajos en Iristrace
-version: 1.0
+version: 1.1
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -55,6 +55,30 @@ Todos los servicios de mantenimiento preventivo y correctivo y de adecuaciones d
 | Acta de entrega y conformidad (MIS-OPS-ENT-FOR-001) | Trabajo entregado conforme a lo acordado (sí, con observaciones, no); observaciones del cliente; nombre, cargo y firma de quien recibe; fecha y hora. |
 | Encuesta de satisfacción (MIS-OPS-SAT-FOR-001) | Las 5 preguntas del formato MIS-OPS-SAT-FOR-001. |
 
+## Plantillas de Iristrace
+
+Cada formulario se crea en Iristrace importando su plantilla en formato JSON. El nombre de la plantilla lleva el código y la versión del registro, por ejemplo «MIS-OPS-CHK-FOR-001 · Checklist previo al servicio». Así cada registro queda ligado a su documento del sistema.
+
+| N° | Plantilla | Fase | Quién la llena | Frecuencia |
+|---|---|---|---|---|
+| 1 | MIS-OPS-EJE-REG-001 · Orden de trabajo | 1 | Jefa de Operaciones | Cada servicio |
+| 2 | MIS-OPS-CHK-FOR-001 · Checklist previo al servicio | 1 | Supervisor de campo | Cada servicio |
+| 3 | MIS-OPS-EJE-REG-002 · Informe técnico de servicio | 1 | Supervisor de campo y técnicos | Cada servicio |
+| 4 | MIS-OPS-ENT-FOR-001 · Acta de entrega y conformidad | 1 | Supervisor de campo | Cada servicio |
+| 5 | MIS-OPS-SAT-FOR-001 · Encuesta de satisfacción | 1 | Cliente | Cada servicio |
+| 6 | MIS-OPS-SNC-REG-001 · Trabajo no conforme y garantía | 2 | Jefa de Operaciones | Cuando ocurra |
+| 7 | APO-ADM-SEG-REG-003 · Inventario mensual de herramientas | 2 | Jefa de Operaciones | Mensual |
+| 8 | MIS-OPS-EQM-REG-002 · Inspección de arneses y líneas de vida | 2 | Jefa de Operaciones o Supervisor | Semestral |
+| 9 | MIS-OPS-EQM-REG-002 · Verificación interna de equipos de medición | 3 | Jefa de Operaciones | Semestral |
+| 10 | EST-DIR-EME-REG-001 · Simulacro de emergencia | 3 | Gestión y Control | Anual |
+
+Reglas de las plantillas:
+
+- **Respuestas críticas:** toda respuesta que detiene el trabajo («No» en EPP, personal habilitado, autorización de ingreso, equipo vencido o «Retirar de uso») está marcada como alerta. La alerta aparece en el reporte y en el tablero, y se trata como dice la descripción de la pregunta.
+- **Personas:** los nombres del personal no se escriben como opciones de la plantilla. Iristrace registra quién llena cada formulario, y el personal se escribe en texto. Así la plantilla no cambia cada vez que entra o sale alguien.
+- **Cambios:** toda modificación de una plantilla sube su versión en Iristrace y se anota en la bitácora de este instructivo. Una plantilla nueva o modificada se prueba primero llenándola una vez en el celular.
+- **Plantillas anteriores:** «Servicios de Mantenimiento Correctivo» y «Hoja de ruta - Servicio de logística de transporte» siguen en uso hasta que las plantillas 1 a 5 estén publicadas. Después se archivan; sus registros no se borran.
+
 ## Seguimiento semanal
 
 Cada lunes, la Jefa de Operaciones revisa en Iristrace:
@@ -68,7 +92,10 @@ Cada lunes, la Jefa de Operaciones revisa en Iristrace:
 
 - Cada persona usa su propio usuario de Iristrace; nadie comparte cuentas.
 - Al dar de baja a un colaborador o a un tercero, su usuario se desactiva el mismo día.
-- El primer día hábil de cada mes, la Jefa de Operaciones exporta los registros del mes anterior (PDF o Excel) a la carpeta de Drive «Registros de operaciones», para conservarlos aunque cambie la plataforma (EST-SGC-INT-MAT-001).
+- **Dónde está el registro:** el registro original de cada servicio es el formulario llenado en Iristrace. No hace falta guardar cada reporte por separado.
+- **Tablero de seguimiento:** el tablero de Looker Studio consulta los datos de Iristrace y conserva su historial. Es la herramienta de seguimiento y análisis de los indicadores (ISO 9001, 9.1). Solo lo ven los usuarios autorizados, nunca cualquiera con el enlace.
+- **Respaldo:** el primer día hábil de cada mes, la Jefa de Operaciones exporta los datos del mes anterior (Excel o CSV) a la carpeta de Drive «Registros de operaciones». Así se conservan aunque termine la suscripción o cambie la plataforma (EST-SGC-INT-MAT-001).
+- **Integridad:** un formulario cerrado no se edita. Si hay que corregir algo, se agrega un comentario en Iristrace con la corrección, y queda registrado quién la hizo.
 
 ## Indicadores de gestión
 
@@ -87,9 +114,15 @@ Se calculan cada mes con los datos de Iristrace:
 | MIS-OPS-EJE-REG-002 | Informe técnico de servicio (Iristrace) | Jefa de Operaciones | 5 años |
 | MIS-OPS-ENT-FOR-001 | Acta de entrega y conformidad (Iristrace) | Jefa de Operaciones | 5 años |
 | MIS-OPS-SAT-FOR-001 | Encuesta de satisfacción del cliente (Iristrace) | Jefa de Operaciones | 5 años |
+| MIS-OPS-CHK-FOR-001 | Checklist previo al servicio (Iristrace) | Jefa de Operaciones | 5 años |
+| MIS-OPS-SNC-REG-001 | Trabajo no conforme y garantía (Iristrace) | Jefa de Operaciones | 5 años |
+| APO-ADM-SEG-REG-003 | Inventario mensual de herramientas (Iristrace) | Jefa de Operaciones | 5 años |
+| MIS-OPS-EQM-REG-002 | Inspección de arneses y verificación de equipos de medición (Iristrace) | Jefa de Operaciones | 5 años |
+| EST-DIR-EME-REG-001 | Informe de simulacro de emergencia (Iristrace) | Gestión y Control | 5 años |
 
 ## Bitácora de cambios
 
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/12/2026 |
+| 1.1 | Plantillas de Iristrace; Respaldo y acceso; Registros generados | Se agregan las 10 plantillas con su código y sus reglas; Iristrace queda como registro original y el tablero de Looker Studio como herramienta de seguimiento; se agregan los registros de las fases 2 y 3. | 07/12/2026 |
