@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-CER-INS-001
 titulo: Instructivo de control de certificados (ISOtools)
-version: 2.1
+version: 2.2
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -56,6 +56,7 @@ Este instructivo es de aplicación obligatoria para el ingreso, validación y se
 1. Elegir el modo: **Un documento**, **Varios de una persona** o **Uno que cubre a varias personas** (planilla del IESS y similares).
 2. Elegir a la persona, el tipo de documento (el sistema lo propone por el nombre del archivo) y la **fecha de emisión**. La fecha de caducidad la calcula el sistema según el tipo; solo el tipo «Otros» pide la fecha a mano.
 3. Adjuntar el archivo (PDF o imagen) y guardar. Si ya había uno vigente del mismo tipo, el anterior pasa al historial.
+4. **Planilla del IESS (cada mes):** en «Uno que cubre a varias personas», con tipo *Afiliación IESS* y la fecha de emisión del comprobante, pulsar **Marcar a las personas que aparecen en el PDF**. La app marca a los colaboradores activos que figuran en la planilla y lista quién falta, quién no tiene ficha y quién está inactivo. La planilla vence el **día 15 del mes siguiente** a su emisión (emitida el 04-11-2026 → vence el 15-12-2026).
 
 ### 5.4 Consultar y abrir certificados (página Panel de control)
 
@@ -101,3 +102,4 @@ El sistema **no bloquea** asignaciones: las asignaciones se hacen en Iristrace. 
 |---|---|---|---|
 | 2.0 | Todas | Reescrito según el funcionamiento real de ISOtools: sin «Nuevo Registro» ni usuario individual, caducidad calculada por el sistema, estados reales del semáforo y aclaración de que el sistema no bloquea asignaciones. Pendiente de aprobación. | 30/11/2026 |
 | 2.1 | Registros generados | Se separa el responsable del archivo (Gestión y Control) del soporte. | 05/12/2026 |
+| 2.2 | 5.3 Cargar certificados | Carga mensual de la planilla del IESS: lectura de cédulas del PDF y vigencia hasta el día 15 del mes siguiente a la emisión. | 06/12/2026 |

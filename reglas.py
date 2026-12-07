@@ -167,6 +167,10 @@ def aplicar_vigencia(emision, regla):
         return sumar_meses(emision, cantidad)
     if unidad == "dias":
         return emision + timedelta(days=cantidad)
+    if unidad == "dia15":
+        #  Planilla del IESS: vale hasta el día 15 del mes siguiente al de su emisión
+        #  (p. ej. emitida el 04-11-2026 → vence el 15-12-2026), cuando se paga la próxima.
+        return sumar_meses(emision.replace(day=1), cantidad).replace(day=15)
     return None
 
 

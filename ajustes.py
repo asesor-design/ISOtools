@@ -74,7 +74,7 @@ VIGENCIAS = {
     "Certificado de Riesgos de Trabajo Eléctrico": (4, "anios"),
     "Certificado de Riesgos de Trabajo en Caliente y Soldadura": (4, "anios"),
     "Certificado de Riesgos de Trabajo en Obra Gris y Construcción": (4, "anios"),
-    "Afiliación IESS": (1, "meses"),      # planilla mensual
+    "Afiliación IESS": (1, "dia15"),      # planilla mensual: vence el 15 del mes siguiente a su emisión
     # Confiabilidad de cargos sensibles y críticos (APO-THU-CRI-MAT-001, BASC)
     "Visita Domiciliaria": (2, "anios"),
     "Declaración Anual de Confiabilidad": (1, "anios"),
