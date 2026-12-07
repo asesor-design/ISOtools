@@ -216,6 +216,8 @@ def caducidad_efectiva(tipo, emision, guardada):
     la que quedó guardada al cargar. Devuelve texto en FORMATO_FECHA.
     """
     regla = cfg.VIGENCIAS.get(str(tipo or ""))
+    if str(tipo or "") in getattr(cfg, "TIPOS_CADUCIDAD_EDITABLE", []) and str(guardada or "").strip():
+        return str(guardada)            # se respeta la fecha que se escribió al cargar
     if getattr(cfg, "VIGENCIA_VIVA", False) and regla:
         nueva = aplicar_vigencia(parsear_fecha(emision), regla)
         if nueva:

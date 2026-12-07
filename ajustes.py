@@ -104,6 +104,11 @@ TIPOS_HISTORICOS = ["Competencias"]
 # Tipos que se cargan normalmente como documento compartido de varios colaboradores
 TIPOS_COMPARTIBLES = ["Afiliación IESS", "Otros"]
 
+#  Tipos cuya caducidad se propone sola pero se puede corregir a mano al cargar
+#  (la planilla del IESS vence cuando toca pagar la siguiente, que puede variar).
+#  Para ellos manda la fecha guardada, no el recálculo de VIGENCIA_VIVA.
+TIPOS_CADUCIDAD_EDITABLE = ["Afiliación IESS"]
+
 # ==========================================================================================
 # ETIQUETA DIEBOLD  ·  ahora es una propiedad del COLABORADOR, no del documento
 # ------------------------------------------------------------------------------------------

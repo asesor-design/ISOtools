@@ -133,6 +133,11 @@ def campo_caducidad(tipo, emision, clave):
     va bloqueado y calculado; solo se pide a mano en los tipos sin regla fija.
     """
     automatica = r.caducidad_automatica(tipo, emision) if tipo else None
+    if automatica and tipo in getattr(cfg, "TIPOS_CADUCIDAD_EDITABLE", []):
+        elegida = st.date_input("Fecha de caducidad", value=automatica.date(), format="DD-MM-YYYY",
+                                key=f"{clave}_{tipo}_{automatica.date()}",
+                                help="Propuesta: día 15 del mes siguiente a la emisión. Puede corregirla.")
+        return r.parsear_fecha(elegida)
     if automatica:
         regla = cfg.VIGENCIAS.get(tipo)
         st.date_input("Fecha de caducidad", value=automatica.date(), format="DD-MM-YYYY",
