@@ -69,7 +69,11 @@ def enviar(destinos: list[str], asunto: str, cuerpo_html: str) -> int:
     with urllib.request.urlopen(pedido, timeout=60) as resp:
         r = json.loads(resp.read().decode("utf-8", "replace"))
     if not r.get("ok"):
-        raise RuntimeError(r.get("error", "el Apps Script rechazó el envío"))
+        error = str(r.get("error", "el Apps Script rechazó el envío"))
+        if "no permitido" in error:
+            error += (" · Es un correo de fuera de STARTEC: agréguelo a la lista EXTERNOS del Apps Script "
+                      "(soporte/correo_apps_script.gs) y publique una versión nueva.")
+        raise RuntimeError(error)
     return len(destinos)
 
 
