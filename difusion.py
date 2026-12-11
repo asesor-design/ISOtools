@@ -85,10 +85,41 @@ def compromisos(repo) -> list[str]:
     return salida
 
 
+MACRO = {"EST": "Estratégico", "MIS": "Misional (operaciones)", "APO": "Apoyo"}
+
+
+def cargos_organigrama(repo) -> list[str]:
+    """Cargos en el orden del organigrama del Manual (EST-SGC-MAN-001)."""
+    import sgc
+    lista = [f["Cargo"] for f in sgc.organigrama(repo) if f.get("Cargo")]
+    return lista or [c for c in sgc.CARGOS if c != "Representante Legal"]
+
+
+def posicion(repo, cargo: str) -> dict:
+    """Lugar del cargo en el organigrama: a quién reporta, quién le reporta, proceso y función."""
+    import sgc
+    filas = sgc.organigrama(repo)
+    f = next((x for x in filas if sgc.norm(x["Cargo"]) == sgc.norm(cargo)), None)
+    if not f:
+        return {}
+    return {"Reporta a": f.get("Reporta a", "—"),
+            "Le reportan": ", ".join(x["Cargo"] for x in filas if sgc.norm(x.get("Reporta a", "")) == sgc.norm(cargo)),
+            "Proceso": MACRO.get(f.get("Macroproceso", ""), f.get("Macroproceso", "")),
+            "Función principal": f.get("Función principal", "")}
+
+
 def contenido(repo, cargo: str) -> dict:
     """Lo que el sistema le asigna al cargo, con los documentos que lo vinculan."""
     import sgc
     x = sgc.responsabilidades(repo, cargo)
+    if not x["rol"]:
+        man = repo.docs.get("EST-SGC-MAN-001")
+        claves = sgc.CARGOS.get(cargo, [sgc.norm(cargo)])
+        for _, _, head, filas in (sgc.tablas_con_seccion(man) if man else []):
+            if head and head[0] == "Cargo real":
+                for f in filas:
+                    if any(k in sgc.norm(f["Cargo real"]) for k in claves):
+                        x["rol"] = f["Rol dentro del SGC"]
     transv = sgc.transversales(repo).get(cargo, {})
     tareas = x["politicas"] + x["tareas"]
     codigos = []
@@ -103,7 +134,7 @@ def contenido(repo, cargo: str) -> dict:
         if c not in codigos:
             codigos.insert(0, c)
     documentos = [(c, repo.docs[c].titulo) for c in codigos if c in repo.docs]
-    return {"rol": x["rol"], "transversales": {k: v for k, v in transv.items() if v and v != "—"},
+    return {"rol": x["rol"], "posicion": posicion(repo, cargo), "transversales": {k: v for k, v in transv.items() if v and v != "—"},
             "tareas": tareas, "registros": x["registros"], "documentos": documentos,
             "habilitantes": {k: v for k, v in x["habilitantes"].items()
                              if v and v not in ("No", "—") and "criticidad" not in k.lower()},
@@ -141,6 +172,12 @@ def html_personal(repo, nombre: str, cargo: str, url_app: str, max_tareas: int =
     h.append(f"<p>Léala completa: {enlace(POLITICA, f'{POLITICA} · versión {version}')}.</p>")
 
     h.append(f"<h3 style='margin:16px 0 6px;color:#2F6DAA'>2. Su cargo: {e(cargo)}</h3>")
+    if c["posicion"]:
+        pos = {k: v for k, v in c["posicion"].items() if v and v != "—"}
+        h.append("<p style='margin:6px 0 2px'><b>Su lugar en el organigrama</b></p>"
+                 "<table style='border-collapse:collapse;margin:4px 0 8px;font-size:13px'>" + "".join(
+                     f"<tr><td style='padding:4px 10px;background:#F3F5F7'><b>{e(k)}</b></td>"
+                     f"<td style='padding:4px 10px'>{e(v)}</td></tr>" for k, v in pos.items()) + "</table>")
     if c["rol"]:
         h.append(f"<p><b>Su rol en el sistema:</b> {e(c['rol'])}</p>")
     if c["transversales"]:
@@ -185,6 +222,37 @@ def calificar(respuestas: list[int], claves: list[int]) -> int:
     return sum(1 for r, k in zip(respuestas, claves) if r == k)
 
 
+PALABRAS_CARGO = [("asistente contable", "Asistente contable"), ("contab", "Contabilidad"),
+                  ("jefe de operaciones", "Jefa de Operaciones"), ("jefa de operaciones", "Jefa de Operaciones"),
+                  ("gerente general", "Gerencia General"), ("gerencia", "Gerencia General"),
+                  ("supervisor", "Supervisor de campo"), ("tecnic", "Técnicos de campo"),
+                  ("ayudante", "Técnicos de campo"), ("operativo", "Técnicos de campo"),
+                  ("gestion y control", "Gestión y Control"), ("cumplimiento", "Gestión y Control")]
+
+
+def cargo_desde_texto(texto: str) -> str:
+    import sgc
+    t = sgc.norm(texto)
+    return next((c for k, c in PALABRAS_CARGO if k in t), "")
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def _cargos_fichas() -> dict[str, str]:
+    """Nombre normalizado → cargo del organigrama, según el campo Rol de la ficha del colaborador."""
+    import personas
+    import sgc
+    try:
+        df = personas.colaboradores()
+    except Exception:
+        return {}
+    out = {}
+    for _, f in df.iterrows():
+        cargo = cargo_desde_texto(f.get("Rol", ""))
+        if cargo and str(f.get("Estado", "")).upper() != "INACTIVO":
+            out[" ".join(sorted(sgc.norm(f.get("Nombre", "")).split()))] = cargo
+    return out
+
+
 def cargo_sugerido(fila: dict) -> str:
     """Cargo probable de un usuario, para no empezar en blanco."""
     import sgc
@@ -193,6 +261,11 @@ def cargo_sugerido(fila: dict) -> str:
         return "Gerencia General"
     if usuario.startswith("asesor@") or "vega castro" in nombre:
         return "Gestión y Control"
+    tokens = set(nombre.split())
+    if len(tokens) >= 2:
+        for clave, cargo in _cargos_fichas().items():
+            if tokens <= set(clave.split()) or (len(tokens & set(clave.split())) >= 3):
+                return cargo
     if fila.get("Rol") == us.SUPERVISOR:
         return "Supervisor de campo"
     return ""
@@ -328,12 +401,19 @@ def panel_admin() -> None:
     m4.metric("Cobertura", f"{(df['Estado'] == 'Aprobó').mean():.0%}")
 
     st.markdown("##### 1. Cargo de cada persona")
-    st.caption("Revise el cargo sugerido y guárdelo. El cargo decide qué responsabilidades y documentos recibe.")
+    st.caption("Los cargos son los del organigrama del Manual (EST-SGC-MAN-001). La sugerencia sale de la ficha del "
+               "colaborador y del rol en la app: revísela y guárdela. El cargo decide qué responsabilidades, "
+               "documentos y lugar en el organigrama recibe cada persona.")
+    with st.expander("Ver el organigrama"):
+        filas_org = [{"Cargo": c, **posicion(r, c)} for c in cargos_organigrama(r)]
+        st.dataframe(pd.DataFrame(filas_org), hide_index=True, width="stretch")
     editado = st.data_editor(
         df[["Usuario", "Nombre", "Rol app", "Cargo", "Estado", "Correctas", "Aprobó el"]],
         hide_index=True, width="stretch", key="dif_cargos",
         disabled=["Usuario", "Nombre", "Rol app", "Estado", "Correctas", "Aprobó el"],
-        column_config={"Cargo": st.column_config.SelectboxColumn("Cargo", options=list(sgc.CARGOS), required=False)})
+        column_config={"Cargo": st.column_config.SelectboxColumn(
+            "Cargo (organigrama)", options=cargos_organigrama(r), required=False,
+            help="Cargos del organigrama del Manual del Sistema (EST-SGC-MAN-001).")})
     cambios = []
     for (_, a), (_, b) in zip(df.iterrows(), editado.iterrows()):
         nuevo = b["Cargo"] if isinstance(b["Cargo"], str) else ""
