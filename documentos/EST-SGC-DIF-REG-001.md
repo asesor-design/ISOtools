@@ -1,7 +1,7 @@
 ---
 codigo: EST-SGC-DIF-REG-001
 titulo: Registro de difusión y comprensión de la política
-version: 1.0
+version: 1.1
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -30,6 +30,17 @@ Dejar evidencia de que cada persona conoce la Política del Sistema Integrado de
 5. Los proveedores y contratistas reciben la política por correo y devuelven el acuse firmado; queda en su expediente de proveedor.
 6. La hoja firmada se escanea y se guarda en la carpeta iso ▸ Registros ▸ Difusión de la política.
 
+## Difusión personalizada en ISOtools
+
+Quien tiene usuario en ISOtools recibe la difusión por correo, persona por persona:
+
+1. Gestión y Control asigna a cada usuario su cargo del sistema (EST-SGC-MAN-001) en Comunicados ▸ Socialización de la política.
+2. Cada persona recibe un correo propio con la política en breve, su rol, lo que le toca según los documentos, los certificados que necesita y los documentos que la vinculan.
+3. La persona responde en ISOtools, en «La política y mi cargo», las mismas cinco preguntas de este registro. Con 4 correctas aprueba; si no, ve las respuestas correctas y vuelve a intentarlo.
+4. Cada envío y cada evaluación quedan con fecha, usuario, cargo, respuestas y versión de la política en la hoja «Difusión política». La evidencia se descarga en CSV desde la misma pantalla.
+
+El personal de campo sin usuario recibe la sesión presencial con la hoja de asistencia de este registro, dirigida por su supervisor o por Gestión y Control.
+
 ## Guion de la sesión (25 minutos)
 
 | Tiempo | Tema | Quién |
@@ -47,7 +58,7 @@ Dejar evidencia de que cada persona conoce la Política del Sistema Integrado de
 |---|---|
 | Fecha | |
 | Lugar | |
-| Versión de la política difundida | EST-SGC-POL-001 versión 3.0 |
+| Versión de la política difundida | EST-SGC-POL-001, versión vigente: |
 | Dirigió | |
 | Grupo | Administración / Campo / Otro: |
 
@@ -100,3 +111,4 @@ Firma de quien dirigió la sesión: ____________________
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial para la difusión de la política 3.0 | 30/11/2026 |
+| 1.1 | Cómo se usa; Datos de la sesión | Se agrega la difusión personalizada en ISOtools con evaluación en línea; la versión de la política se anota al llenar la hoja. | 11/12/2026 |

@@ -257,6 +257,11 @@ def inicio() -> None:
         cm.aviso_inicio()
     except Exception:
         pass
+    try:
+        import difusion
+        difusion.aviso_inicio()
+    except Exception:
+        pass
 
     if not st.session_state.get("bienvenida_vista"):
         with st.container(border=True):

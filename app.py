@@ -15,6 +15,7 @@ import streamlit as st
 import acceso
 import administracion
 import comunicados as cm
+import difusion
 import usuarios as us
 import control_documental as cd
 import estilos
@@ -159,13 +160,14 @@ P.update({
     "prueba": st.Page(pg.prueba, title="Ponte a prueba", icon=":material/quiz:", url_path="prueba"),
     "ayuda": st.Page(pg.ayuda, title="Ayuda", icon=":material/help:", url_path="ayuda"),
     "comunicados": st.Page(cm.pagina, title="Comunicados", icon=":material/campaign:", url_path="comunicados"),
+    "difusion": st.Page(difusion.pagina, title="La política y mi cargo", icon=":material/verified:", url_path="difusion"),
     "admin": st.Page(administracion.pagina, title="Usuarios y auditoría", icon=":material/admin_panel_settings:",
                      url_path="administracion"),
 })
 
 #  Menú según el rol del usuario (usuarios.py)
 MENU = {
-    "": ["inicio", "comunicados"],
+    "": ["inicio", "comunicados", "difusion"],
     "Sistema documental": ["documentos", "listado", "firmas", "registros", "codigos"],
     "Gestión": ["nc", "riesgos", "indicadores", "organigrama", "cargo"],
     "Personal habilitado": ["hab_control", "hab_cargar", "hab_equipo"],
@@ -174,9 +176,9 @@ MENU = {
     "Administración": ["admin"],
 }
 PERMISOS = {
-    us.COLABORADOR: {"inicio", "comunicados", "documentos", "listado", "registros", "codigos", "nc", "organigrama", "cargo",
+    us.COLABORADOR: {"inicio", "comunicados", "difusion", "documentos", "listado", "registros", "codigos", "nc", "organigrama", "cargo",
                      "iso", "glosario", "prueba", "ayuda"},
-    us.SUPERVISOR: {"inicio", "comunicados", "documentos", "listado", "firmas", "registros", "codigos", "nc", "riesgos",
+    us.SUPERVISOR: {"inicio", "comunicados", "difusion", "documentos", "listado", "firmas", "registros", "codigos", "nc", "riesgos",
                     "indicadores", "organigrama", "cargo", "hab_control", "hab_cargar", "iso", "glosario",
                     "prueba", "ayuda"},
 }
@@ -220,7 +222,7 @@ SECCIONES = {
                 "Gestión del SGC", "No conformidades, riesgos, indicadores y responsabilidades"),
     "Aprende": (["iso", "glosario", "prueba"], "Formación · ISO 9001", "Aprende el SGC",
                 "La norma explicada con los documentos de STARTEC"),
-    "Comunicados": (["comunicados"], "Sistema de Gestión Integrado · ISO 9001 · BASC", "Comunicados",
+    "Comunicados": (["comunicados", "difusion"], "Sistema de Gestión Integrado · ISO 9001 · BASC", "Comunicados",
                     "Cambios en la política y en el sistema, con confirmación de lectura"),
     "Administración": (["admin"], "Sistema de Gestión Integrado · ISO 9001 · BASC", "Usuarios y auditoría",
                        "Quién entra, qué consulta y qué cambia"),
