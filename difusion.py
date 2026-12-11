@@ -298,9 +298,26 @@ def _leer(hoja_cab, columnas) -> pd.DataFrame:
     return df
 
 
-@st.cache_data(ttl=60, show_spinner=False)
 def cargos() -> dict[str, str]:
-    df = _leer(_hoja_cargos(), COLUMNAS_CARGOS)
+    """Cargo del organigrama de cada usuario: el de la pestaña Usuarios (Administración) y, si falta, el de la
+    hoja «Cargos usuarios» de la primera versión de esta pantalla."""
+    out = dict(_cargos_hoja_antigua())
+    try:
+        u = us.tabla_usuarios()
+        for _, f in u.iterrows():
+            if str(f.get("Cargo", "")).strip():
+                out[us.normalizar_usuario(f["Usuario"])] = str(f["Cargo"]).strip()
+    except Exception:
+        pass
+    return out
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def _cargos_hoja_antigua() -> dict[str, str]:
+    try:
+        df = _leer(_hoja_cargos(), COLUMNAS_CARGOS)
+    except Exception:
+        return {}
     out = {}
     for _, f in df.iterrows():          # la última fila de cada usuario manda
         if str(f["Usuario"]).strip():
@@ -317,14 +334,22 @@ def eventos() -> pd.DataFrame:
 
 
 def guardar_cargos(cambios: list[tuple[str, str, str]]) -> None:
-    import nucleo
-    hoja, cab = _hoja_cargos()
-    filas = [[{"Usuario": u, "Nombre": n, "Cargo": c, "Actualizado": us._ahora()}.get(k, "") for k in cab]
-             for u, n, c in cambios]
-    if filas:
-        nucleo.reintentar(lambda: hoja.append_rows(filas, value_input_option="RAW"))
-        cargos.clear()
-        us.auditar("DIFUSION_CARGOS", "Comunicados", f"{len(filas)} cargo(s) asignado(s)")
+    """Guarda el cargo en la pestaña Usuarios (columna Cargo)."""
+    for u, _, c in cambios:
+        us.editar(u, Cargo=c)
+    if cambios:
+        us.auditar("DIFUSION_CARGOS", "Comunicados", f"{len(cambios)} cargo(s) asignado(s)")
+
+
+def enviar_personal(usuario: str, nombre: str, cargo: str) -> None:
+    """Envía a una persona su comunicado de cargo y deja la evidencia del envío."""
+    import correo
+    r = _repo()
+    pol = r.docs.get(POLITICA)
+    version = pol.version if pol else ""
+    cuerpo = html_personal(r, nombre or usuario, cargo, correo.url_app())
+    correo.enviar([usuario], f"STARTEC · La política del Sistema Integrado y su cargo ({cargo})", cuerpo)
+    registrar(usuario, nombre, cargo, "ENVIADO", version=version)
 
 
 def registrar(usuario: str, nombre: str, cargo: str, evento: str, respuestas: str = "", correctas="",
@@ -401,9 +426,10 @@ def panel_admin() -> None:
     m4.metric("Cobertura", f"{(df['Estado'] == 'Aprobó').mean():.0%}")
 
     st.markdown("##### 1. Cargo de cada persona")
-    st.caption("Los cargos son los del organigrama del Manual (EST-SGC-MAN-001). La sugerencia sale de la ficha del "
-               "colaborador y del rol en la app: revísela y guárdela. El cargo decide qué responsabilidades, "
-               "documentos y lugar en el organigrama recibe cada persona.")
+    st.caption("Los cargos son los del organigrama del Manual (EST-SGC-MAN-001) y se guardan en el usuario: también "
+               "se eligen en Usuarios y auditoría. La sugerencia sale de la ficha del colaborador y del rol en la app: "
+               "revísela y guárdela. El cargo decide qué responsabilidades, documentos y lugar en el organigrama "
+               "recibe cada persona.")
     with st.expander("Ver el organigrama"):
         filas_org = [{"Cargo": c, **posicion(r, c)} for c in cargos_organigrama(r)]
         st.dataframe(pd.DataFrame(filas_org), hide_index=True, width="stretch")
@@ -456,10 +482,7 @@ def panel_admin() -> None:
         barra = st.progress(0.0)
         for i, (_, f) in enumerate(a_quien.iterrows(), 1):
             try:
-                cuerpo = html_personal(r, f["Nombre"] or f["Usuario"], f["Cargo"], url)
-                correo.enviar([f["Usuario"]], f"STARTEC · La política del Sistema Integrado y su cargo ({f['Cargo']})",
-                              cuerpo)
-                registrar(f["Usuario"], f["Nombre"], f["Cargo"], "ENVIADO", version=version)
+                enviar_personal(f["Usuario"], f["Nombre"], f["Cargo"])
                 ok += 1
             except Exception as e:
                 errores.append(f"{f['Usuario']}: {str(e)[:120]}")

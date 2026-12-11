@@ -30,7 +30,7 @@ import nucleo
 
 HOJA_USUARIOS = "Usuarios"
 COLUMNAS_USUARIOS = ["Usuario", "Nombre", "Rol", "Estado", "Clave_Hash", "Debe_Cambiar",
-                     "Creado", "Creado_Por", "Ultimo_Acceso"]
+                     "Creado", "Creado_Por", "Ultimo_Acceso", "Cargo"]
 HOJA_AUDITORIA = "Auditoría"
 COLUMNAS_AUDITORIA = ["Marca_Temporal", "Usuario", "Nombre", "Rol", "Evento", "Pagina", "Detalle",
                       "IP", "Sesion"]
@@ -159,7 +159,7 @@ def _ahora() -> str:
         return time.strftime("%d-%m-%Y %H:%M:%S")
 
 
-def crear(usuario: str, nombre: str, rol: str, creado_por: str) -> str:
+def crear(usuario: str, nombre: str, rol: str, creado_por: str, cargo: str = "") -> str:
     """Crea el usuario con una contraseña temporal y la devuelve (se muestra una sola vez)."""
     usuario = normalizar_usuario(usuario)
     if buscar(usuario):
@@ -168,7 +168,7 @@ def crear(usuario: str, nombre: str, rol: str, creado_por: str) -> str:
     hoja, cab = hoja_usuarios()
     datos = {"Usuario": usuario, "Nombre": nombre.strip(), "Rol": rol, "Estado": "ACTIVO",
              "Clave_Hash": huella(temporal), "Debe_Cambiar": "SI", "Creado": _ahora(),
-             "Creado_Por": creado_por, "Ultimo_Acceso": ""}
+             "Creado_Por": creado_por, "Ultimo_Acceso": "", "Cargo": cargo}
     nucleo.reintentar(lambda: hoja.append_row([datos.get(c, "") for c in cab], value_input_option="RAW"))
     tabla_usuarios.clear()
     return temporal
