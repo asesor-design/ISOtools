@@ -51,6 +51,26 @@ def _enviar_acceso(usuario: str, temporal: str, nuevo: bool) -> str:
         return f"No se pudo enviar el correo a {usuario}: {str(e)[:150]}. Entréguele la contraseña en persona."
 
 
+def _cargos() -> list[str]:
+    """Cargos del organigrama del Manual (EST-SGC-MAN-001)."""
+    try:
+        import difusion
+        import paginas as pg
+        return difusion.cargos_organigrama(pg.repo())
+    except Exception:
+        return []
+
+
+def _enviar_cargo(usuario: str, nombre: str, cargo: str) -> str:
+    try:
+        import difusion
+        difusion.enviar_personal(usuario, nombre, cargo)
+        us.auditar("DIFUSION_ENVIO", "Administración", f"{usuario} · {cargo}")
+        return f"Comunicado de cargo ({cargo}) enviado a {usuario}."
+    except Exception as e:
+        return f"No se pudo enviar el comunicado de cargo: {str(e)[:150]}"
+
+
 def _usuarios() -> None:
     try:
         df = us.tabla_usuarios()
@@ -73,23 +93,32 @@ def _usuarios() -> None:
     with st.container(border=True):
         st.markdown("**Nuevo usuario**")
         with st.form("nuevo_usuario", clear_on_submit=True):
-            a, b, c = st.columns([2.2, 2.2, 1.3])
+            a, b = st.columns(2)
             usuario = a.text_input("Usuario (correo)", placeholder="nombre@startec.com.ec")
             nombre = b.text_input("Nombre completo")
-            rol = c.selectbox("Rol", us.ROLES, index=2)
+            c, d = st.columns(2)
+            rol = c.selectbox("Rol en la app", us.ROLES, index=2, help="Qué puede ver y hacer en ISOtools.")
+            cargo = d.selectbox("Cargo (organigrama)", _cargos(), index=None, placeholder="Elija el cargo",
+                                help="El papel que desempeña según el organigrama: decide qué comunicado de "
+                                     "cargo recibe y qué responsabilidades y documentos le corresponden.")
             import correo as _c
             avisar = st.checkbox("Enviarle por correo su usuario y contraseña temporal", value=_c.disponible(),
                                  disabled=not _c.disponible())
+            avisar_cargo = st.checkbox("Enviarle también su comunicado de cargo (política, rol y documentos)",
+                                       value=_c.disponible(), disabled=not _c.disponible())
             crear = st.form_submit_button("Crear usuario", type="primary", icon=":material/person_add:")
         if crear:
             if "@" not in usuario or not nombre.strip():
                 st.error("Escriba un correo válido y el nombre.")
             else:
                 try:
-                    temporal = us.crear(usuario, nombre, rol, actual.get("Usuario", ""))
-                    us.auditar("USUARIO_CREADO", "Administración", f"{us.normalizar_usuario(usuario)} · {rol}")
+                    temporal = us.crear(usuario, nombre, rol, actual.get("Usuario", ""), cargo or "")
+                    us.auditar("USUARIO_CREADO", "Administración",
+                               f"{us.normalizar_usuario(usuario)} · {rol} · {cargo or 'sin cargo'}")
                     _sincronizar(silencioso=True)
                     enviado = _enviar_acceso(us.normalizar_usuario(usuario), temporal, True) if avisar else ""
+                    if avisar_cargo and cargo:
+                        enviado += " " + _enviar_cargo(us.normalizar_usuario(usuario), nombre.strip(), cargo)
                     st.session_state["adm_temporal"] = (us.normalizar_usuario(usuario), temporal, enviado)
                     st.rerun()
                 except ValueError as e:
@@ -107,30 +136,57 @@ def _usuarios() -> None:
         if st.button("Sincronizar ahora", icon=":material/sync:", key="adm_sync"):
             _sincronizar(silencioso=False)
 
-    vista = df[["Usuario", "Nombre", "Rol", "Estado", "Ultimo_Acceso", "Creado"]].rename(
-        columns={"Ultimo_Acceso": "Último acceso"})
+    vista = df[["Usuario", "Nombre", "Rol", "Cargo", "Estado", "Ultimo_Acceso", "Creado"]].rename(
+        columns={"Rol": "Rol en la app", "Cargo": "Cargo (organigrama)", "Ultimo_Acceso": "Último acceso"})
+    sin_cargo = df[(df["Estado"].astype(str).str.upper() == "ACTIVO") & (df["Cargo"].astype(str).str.strip() == "")]
+    if not sin_cargo.empty:
+        st.warning(f"{len(sin_cargo)} usuario(s) activo(s) sin cargo del organigrama: " + ", ".join(sin_cargo["Usuario"])
+                   + ". Asígneselo abajo para poder enviarles su comunicado de cargo.")
     st.dataframe(vista, hide_index=True, width="stretch")
 
     with st.container(border=True):
         st.markdown("**Editar un usuario**")
         elegido = st.selectbox("Usuario", df["Usuario"].tolist(), key="adm_sel")
         u = us.buscar(elegido) or {}
-        a, b, c = st.columns(3)
-        nuevo_rol = a.selectbox("Rol", us.ROLES, index=us.ROLES.index(u.get("Rol")) if u.get("Rol") in us.ROLES else 2,
+        a, b, c, d = st.columns([1, 1.4, 1, 1])
+        nuevo_rol = a.selectbox("Rol en la app", us.ROLES,
+                                index=us.ROLES.index(u.get("Rol")) if u.get("Rol") in us.ROLES else 2,
                                 key=f"adm_rol_{elegido}")
-        nuevo_estado = b.selectbox("Estado", ["ACTIVO", "INACTIVO"],
+        opciones = _cargos()
+        cargo_actual = str(u.get("Cargo", "")).strip()
+        if not cargo_actual:
+            try:
+                import difusion
+                cargo_actual = difusion.cargo_sugerido(u)
+            except Exception:
+                cargo_actual = ""
+        nuevo_cargo = b.selectbox("Cargo (organigrama)", opciones,
+                                  index=opciones.index(cargo_actual) if cargo_actual in opciones else None,
+                                  placeholder="Elija el cargo", key=f"adm_cargo_{elegido}")
+        nuevo_estado = c.selectbox("Estado", ["ACTIVO", "INACTIVO"],
                                    index=0 if str(u.get("Estado", "")).upper() == "ACTIVO" else 1,
                                    key=f"adm_est_{elegido}")
-        c.write("")
-        if c.button("Guardar cambios", key="adm_guardar", width="stretch"):
+        d.write("")
+        if d.button("Guardar cambios", key="adm_guardar", width="stretch"):
             if elegido == actual.get("Usuario") and (nuevo_rol != us.ADMIN or nuevo_estado != "ACTIVO"):
                 st.error("No puede quitarse a sí mismo el rol de Administrador ni desactivarse.")
             else:
-                us.editar(elegido, Rol=nuevo_rol, Estado=nuevo_estado)
-                us.auditar("USUARIO_EDITADO", "Administración", f"{elegido} · {nuevo_rol} · {nuevo_estado}")
+                us.editar(elegido, Rol=nuevo_rol, Estado=nuevo_estado, Cargo=nuevo_cargo or "")
+                us.auditar("USUARIO_EDITADO", "Administración",
+                           f"{elegido} · {nuevo_rol} · {nuevo_cargo or 'sin cargo'} · {nuevo_estado}")
                 _sincronizar(silencioso=True)
                 st.success("Cambios guardados.")
                 st.rerun()
+        import correo as _c
+        if st.button(f"Enviarle su comunicado de cargo{f' ({nuevo_cargo})' if nuevo_cargo else ''}",
+                     key="adm_cargo_mail", icon=":material/badge:", width="stretch",
+                     disabled=not (nuevo_cargo and _c.disponible()),
+                     help="Correo propio con la política, su lugar en el organigrama, lo que le toca hacer y los "
+                          "documentos que lo vinculan, con el enlace a la evaluación de 5 preguntas. Guarde antes "
+                          "el cargo si lo cambió."):
+            if nuevo_cargo != str(u.get("Cargo", "")).strip():
+                us.editar(elegido, Cargo=nuevo_cargo)
+            st.success(_enviar_cargo(elegido, u.get("Nombre", ""), nuevo_cargo))
         r1, r2 = st.columns(2)
         if r1.button("Restablecer contraseña", key="adm_reset", icon=":material/lock_reset:", width="stretch"):
             temporal = us.restablecer(elegido)
