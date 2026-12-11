@@ -245,7 +245,8 @@ def pagina() -> None:
     mios = para_mi(todos, u.get("Rol", ""))
     leidos = leidos_por(u.get("Usuario", "")) if u.get("Usuario") else set()
 
-    pestañas = ["Mis comunicados"] + (["Nuevo comunicado", "Seguimiento"] if us.es_admin() else [])
+    pestañas = ["Mis comunicados"] + (["Nuevo comunicado", "Seguimiento", "Socialización de la política"]
+                                      if us.es_admin() else [])
     tabs = st.tabs(pestañas)
     with tabs[0]:
         if mios.empty:
@@ -266,6 +267,9 @@ def pagina() -> None:
             _nuevo()
         with tabs[2]:
             _seguimiento(todos)
+        with tabs[3]:
+            import difusion
+            difusion.panel_admin()
 
 
 def _nuevo() -> None:
