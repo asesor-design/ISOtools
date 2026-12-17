@@ -80,6 +80,8 @@ VIGENCIAS = {
     "Declaración Anual de Confiabilidad": (1, "anios"),
     # Quien presta servicios por factura (sin afiliación IESS)
     "Contrato de Servicios Profesionales": (1, "anios"),
+    # Conductores: la licencia profesional dura 5 años; la fecha real se corrige al cargar
+    "Licencia de Conducir": (5, "anios"),
     "Otros": None,                        # sin vigencia fija: fecha manual
     "Competencias": (1, "anios"),         # tipo heredado
 }
@@ -96,6 +98,7 @@ TIPOS_DOCUMENTO = [
     "Visita Domiciliaria",
     "Declaración Anual de Confiabilidad",
     "Contrato de Servicios Profesionales",
+    "Licencia de Conducir",
     "Otros",
 ]
 
@@ -107,7 +110,7 @@ TIPOS_COMPARTIBLES = ["Afiliación IESS", "Otros"]
 #  Tipos cuya caducidad se propone sola pero se puede corregir a mano al cargar
 #  (la planilla del IESS vence cuando toca pagar la siguiente, que puede variar).
 #  Para ellos manda la fecha guardada, no el recálculo de VIGENCIA_VIVA.
-TIPOS_CADUCIDAD_EDITABLE = ["Afiliación IESS"]
+TIPOS_CADUCIDAD_EDITABLE = ["Afiliación IESS", "Licencia de Conducir"]
 
 # ==========================================================================================
 # ETIQUETA DIEBOLD  ·  ahora es una propiedad del COLABORADOR, no del documento
@@ -152,7 +155,7 @@ SUGERIDOS_POR_ROL = {
     "Guardia de Seguridad": ["Certificado Médico", "Afiliación IESS"],
     "Supervisor": ["Certificado Médico", "Afiliación IESS"],
     "Operador de Monitoreo": ["Certificado Médico", "Afiliación IESS"],
-    "Conductor": ["Certificado Médico", "Afiliación IESS"],
+    "Conductor": ["Certificado Médico", "Afiliación IESS", "Licencia de Conducir"],
     "Jefe de Operaciones": ["Certificado Médico", "Afiliación IESS"],
     "Técnico": ["Certificado Médico", "Afiliación IESS"],
     "Administrativo": ["Afiliación IESS"],
@@ -251,6 +254,7 @@ ABREVIATURAS_TIPO = {
     "Visita Domiciliaria": "VISITA_DOMICILIARIA",
     "Declaración Anual de Confiabilidad": "DECLARACION_ANUAL",
     "Contrato de Servicios Profesionales": "CONTRATO_SERVICIOS",
+    "Licencia de Conducir": "LICENCIA_CONDUCIR",
     "Competencias": "COMPETENCIAS",
     "Otros": "OTROS",
 }
@@ -279,6 +283,8 @@ CLAVES_TIPO = {
         (["DECLARACION", "CONFLICTO", "ORIGEN_LICITO", "CONFIABILIDAD"], ["DAC"]),
     "Contrato de Servicios Profesionales":
         (["SERVICIOS_PROFESIONALES", "CONTRATO_SERVICIO", "HONORARIO"], ["CSP"]),
+    "Licencia de Conducir":
+        (["LICENCIA", "CONDUCIR", "CONDUCCION", "ANT_"], ["LIC", "LC"]),
 }
 
 SIN_TIPO = "⚠ Elegir tipo"
