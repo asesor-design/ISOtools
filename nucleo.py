@@ -227,12 +227,17 @@ def _buscar_carpeta(padre, nombre=None, empieza_por=None):
     if nombre:
         consulta += f" and name = '{nombre}'"
     elif empieza_por:
-        consulta += f" and name contains '{empieza_por}'"
+        #  La hoja guarda la cédula como número y le quita el 0 inicial
+        #  («0927335224» → «927335224»): se busca sin ceros a la izquierda y se
+        #  compara igual, para no crear una segunda carpeta de la misma persona.
+        clave = str(empieza_por).strip().lstrip("0") or str(empieza_por).strip()
+        consulta += f" and name contains '{clave}'"
     hallados = servicio.files().list(
         q=consulta, fields="files(id,name)", pageSize=10,
         supportsAllDrives=True, includeItemsFromAllDrives=True).execute().get("files", [])
     if empieza_por:
-        hallados = [h for h in hallados if h["name"].startswith(empieza_por)]
+        hallados = [h for h in hallados
+                    if h["name"].split(" ")[0].strip().lstrip("0") == clave]
     return hallados[0] if hallados else None
 
 
