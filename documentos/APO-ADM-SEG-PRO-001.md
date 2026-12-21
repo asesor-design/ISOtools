@@ -1,7 +1,7 @@
 ---
 codigo: APO-ADM-SEG-PRO-001
 titulo: Procedimiento de seguridad física y control de acceso
-version: 1.0
+version: 1.1
 fecha: 
 firma_fecha: 
 firma_version: 
@@ -64,7 +64,7 @@ Evitar robos, ingresos no autorizados y el uso indebido de herramientas, uniform
 | Código del registro | Nombre del registro | Responsable del archivo | Retención |
 |---|---|---|---|
 | APO-ADM-SEG-REG-001 | Registro de visitantes | Gestión y Control | 2 años |
-| APO-ADM-SEG-REG-002 | Registro de llaves, carnés y uniformes entregados | Gestión y Control | 5 años |
+| APO-ADM-SEG-REG-002 | Acta de entrega y devolución de bienes (equipo de protección, uniformes, carnés, llaves, herramientas, celulares y equipos), una por persona | Gestión y Control | 5 años después de la devolución |
 | APO-ADM-SEG-REG-003 | Inventario mensual de herramientas | Jefa de Operaciones | 5 años |
 
 ## Bitácora de cambios
@@ -72,3 +72,4 @@ Evitar robos, ingresos no autorizados y el uso indebido de herramientas, uniform
 | Versión | Sección | Descripción del cambio | Fecha |
 |---|---|---|---|
 | 1.0 | — | Emisión inicial | 01/12/2026 |
+| 1.1 | Registros | El registro APO-ADM-SEG-REG-002 pasa a ser el acta de entrega y devolución de todos los bienes, una por persona. | 21/12/2026 |
