@@ -1,7 +1,7 @@
 ---
 codigo: APO-THU-CAP-PRO-001
 titulo: Procedimiento de capacitación y formación
-version: 2.2
+version: 2.3
 fecha: 01/09/2026
 firma_fecha: 
 firma_version: 
@@ -79,6 +79,7 @@ Gestión y Control coordina las sesiones de capacitación. Durante los eventos s
 | Código del registro | Nombre del registro | Responsable del archivo | Retención |
 |---|---|---|---|
 | APO-THU-CAP-REG-001 | Registro de asistencia y plan de capacitación | Gestión y Control | 5 años |
+| APO-THU-CAP-FOR-001 | Acta de capacitación, una por sesión, con la firma de los asistentes | Gestión y Control | 5 años |
 | APO-THU-GDR-REG-001 | Control de documentos habilitantes y certificaciones | Gestión y Control | Vigencia + 3 años |
 
 Nota de revisión (01/09/2026): se actualizaron los dueños de control y las referencias de cargo conforme al organigrama vigente.
@@ -89,3 +90,4 @@ Nota de revisión (01/09/2026): se actualizaron los dueños de control y las ref
 |---|---|---|---|
 | 2.1 | — | Revisión conforme al organigrama vigente (ver nota de revisión) | 01/09/2026 |
 | 2.2 | 5.2 | Temas obligatorios del plan anual, incluida la capacitación en control y seguridad (BASC). Pendiente de aprobación. | 01/12/2026 |
+| 2.3 | Registros | Se agrega el acta de capacitación por sesión (APO-THU-CAP-FOR-001). | 21/12/2026 |
